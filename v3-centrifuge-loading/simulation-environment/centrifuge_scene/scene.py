@@ -196,7 +196,7 @@ def build(seed: int, scenario: str | None = None, awake: bool = False) -> tuple[
             start += len(centres)
 
     # Everything but the arm starts asleep and costs nothing until the arm touches it.
-    free = {*RACKS, *truth.cells}
+    free = set(truth.cells)  # the racks are part of the world (racks.add_rack)
     for body in spec.bodies:
         if body.name in free or body.name.startswith(liquid.BALL_PREFIX):
             body.sleep = (

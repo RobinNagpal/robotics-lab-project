@@ -40,11 +40,15 @@ seed 0). In the whole run it saw all 75 tubes seated (0.6 to 1.5 mm).
 
 ## Results in the whole run (Step 6, 20 seeds, the robot's own readings)
 
+2026-11-30 run (capped balance tubes, racks fixed to the table):
+
 | | Result |
 |---|---|
-| Robot's number against the examiner's | median 0.003 g apart, at most 0.006 g |
-| Same verdict | 20 of 20 |
-| Rotors balanced | 20 of 20 (0.08 to 0.67 g) |
+| Robot's number against the examiner's | median 0.004 g apart, at most 0.011 g |
+| Same verdict | 20 of 20 (seed 13: both say not balanced, 1.29 and 1.28 g) |
+| Rotors balanced | 19 of 20 (0.05 to 0.67 g; seed 13 1.28 g, Step 3 overfilled its balance tube) |
+
+The 2026-11-23 run (before the caps): within 0.006 g, same verdict 20 of 20, balanced 20 of 20 (0.08 to 0.67 g).
 
 ## Results on Step 4's 20 seeds
 

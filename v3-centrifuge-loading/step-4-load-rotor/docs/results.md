@@ -12,6 +12,9 @@ results: `results/evaluation_plain.json` (every tube of every seed).
   where the tubes really are.
 - **No ball spilled, nothing knocked over, no simulation blow-ups.** About 1.5 minutes per job on this Mac.
 - Programmed, like Steps 1 to 3. Nothing here is learned, and Gemini is not used.
+- Measured before two later changes: balance tubes are now capped and loaded by the cap (2026-11-24), and the
+  racks are fixed to the table (2026-11-30). Not rerun here; the whole run with both changes seats 75 of 75
+  ([Step 6 results](../../step-6-whole-run/docs/results.md)).
 
 ## Words used here
 

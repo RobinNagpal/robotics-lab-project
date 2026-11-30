@@ -7,9 +7,10 @@ decide and check, and **Physical Intelligence's π0.5** to move the arm.
 
 ![The scene](simulation-environment/images/front.png)
 
-**Status (2026-11-23):** the whole job runs end to end, programmed (no learned model, no Gemini yet): on 20
-scenes every tube is found (SAM 3), weighed, planned, filled, loaded and the rotor balanced, and the robot's own
-report agrees with the examiner ([Step 6 results](step-6-whole-run/docs/results.md)). The lid is left open: as
+**Status (2026-11-30):** the whole job runs end to end, programmed (no learned model, no Gemini yet): on 20
+scenes every tube is found (SAM 3), weighed, planned, filled, capped and loaded; 19 of 20 rotors are balanced
+(seed 13: Step 3's pour overfilled a small balance tube by 1.28 g), and the robot's own report agrees with the
+examiner on all 20 ([Step 6 results](step-6-whole-run/docs/results.md)). The lid is left open: as
 the centrifuge stands, the arm cannot reach to push it shut ([lid study](step-5-close-and-report/docs/lid-reach.md)).
 Gemini waits for its quota; SmolVLA had one short training run for Step 1. Day-to-day state:
 [docs/where-we-are.md](docs/where-we-are.md).
