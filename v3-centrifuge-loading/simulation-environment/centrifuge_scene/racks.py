@@ -82,9 +82,14 @@ def _boxes() -> list[tuple[list[float], list[float]]]:
 
 
 def add_rack(spec: mujoco.MjSpec, name: str, xy: tuple[float, float]) -> mujoco.MjsBody:
-    """A free rack on the table, so a careless arm can push it."""
+    """A rack standing still on the table (part of the world, no joint).
+
+    It was a free body once, so a careless arm could push it. But then the rack and every tube standing in
+    it were one group to MuJoCo's sleeping: setting one tube back woke them all in the same step, and once
+    (seed 11 of the whole run) a sleeping water tube full of balls woke up and flew off the table. Fixed to
+    the world, each tube sleeps and wakes on its own: only what the arm touches wakes.
+    """
     body = spec.worldbody.add_body(name=name, pos=[xy[0], xy[1], 0])
-    body.add_freejoint(name=f"{name}_joint")
     boxes = _boxes()
     volume = sum(8 * s[0] * s[1] * s[2] for s, _ in boxes)
     for i, (half, pos) in enumerate(boxes):

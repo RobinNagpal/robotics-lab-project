@@ -74,7 +74,9 @@ def load_changes() -> dict[int, dict]:
 def shift_rack(model: mujoco.MjModel, data: mujoco.MjData, truth, rack: str, shift: np.ndarray) -> None:
     """Move a rack and the tubes standing in it (with the balls inside them) sideways by ``shift``."""
     tubes = [n for n, (r, _) in truth.cells.items() if r == rack]
-    bodies = [model.body(rack).id] + [model.body(n).id for n in tubes]
+    # The rack is fixed to the world (no joint): moved in the model; its tubes and balls in the state.
+    model.body_pos[model.body(rack).id][:2] += shift
+    bodies = [model.body(n).id for n in tubes]
     tube_xy = [data.xpos[model.body(n).id][:2].copy() for n in tubes]
     for b in liquid.ball_body_ids(model):
         # A ball goes with the tube it is in (within a tube's radius of its axis).

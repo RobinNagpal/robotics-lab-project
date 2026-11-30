@@ -71,6 +71,12 @@ Ours, built from boxes (drawn and collided the same): a floor plate, a top plate
 four legs. **2 rows x 4 holes, 60 mm apart**, 60 mm tall, 250 g. Under each hole is a small seat for the
 tube's tip, so a heavy tube cannot slide and lean.
 
+The racks stand still: they are part of the world, not free bodies (since 2026-11-30). As free bodies, a rack
+and every tube in it went to sleep and woke together (MuJoCo stops simulating bodies at rest), and once a
+sleeping water tube woke and flew off the table (the whole run's seed 11:
+[Step 6 results](../../step-6-whole-run/docs/results.md#problems-the-whole-run-found-and-their-fixes)). Fixed,
+each tube sleeps and wakes on its own. The price: an arm that hits a rack meets a wall instead of pushing it.
+
 Why not v1's AutoBio rack: its cells are 30 mm, 36 mm apart, built for 25 mm tubes. A 50 ml tube's cap is
 35 mm wide; neighbouring caps would touch, and the fingers would have no room to go in between.
 
