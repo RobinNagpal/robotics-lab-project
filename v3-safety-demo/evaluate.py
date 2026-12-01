@@ -15,7 +15,10 @@ costs); YOLO's boxes through the **worst-case height rule** (no depth); and the 
 a zone but hidden from the camera (counted apart: the camera's limit, not the detector's).
 
 The detector's confidence threshold is chosen on the validation pictures (the lowest-miss threshold whose
-false alarms stay under ``MAX_FALSE_ALARMS``), never on the test pictures.
+false alarms stay under ``MAX_FALSE_ALARMS``; among equal misses, the lowest), never on the test pictures.
+From v4 on (30 Nov 2026): validation is 1,200 pictures (``val`` + ``val_extra``), and with ``--current`` the
+false alarms on clear validation pictures must stay within half of release rule 3's slack of the current
+version's test rate (v3 failed rule 3 when its threshold was chosen without this).
 
     python evaluate.py --weights runs/v1/weights/best.pt --name v1
 """
@@ -40,6 +43,7 @@ DATA = HERE / "data" / "hands"
 RESULTS = HERE / "results"
 THRESHOLDS = (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5)
 MAX_FALSE_ALARMS = 0.10  # share of pictures, on validation, when choosing the threshold
+FALSE_CLEAR_SLACK = 0.01  # release rule 3's slack (release_check.FALSE_SLACK); half of it is aimed at
 ZONE = {z.name: int(z) for z in zones.Zone}
 
 
@@ -73,7 +77,18 @@ def upper_bound(k: int, n: int, confidence: float = 0.95) -> float:
 
 
 def load_meta(split: str) -> list[dict]:
-    return [json.loads(line) for line in (DATA / "meta" / f"{split}.jsonl").read_text().splitlines()]
+    rows = [json.loads(line) for line in (DATA / "meta" / f"{split}.jsonl").read_text().splitlines()]
+    for r in rows:
+        r["_split"] = split  # where its picture lives (validation is two splits from v4 on)
+    return rows
+
+
+def validation() -> list[dict]:
+    """The validation pictures: ``val`` (300), plus ``val_extra`` (900, added for v4) when it exists."""
+    rows = load_meta("val")
+    if (DATA / "meta" / "val_extra.jsonl").exists():
+        rows += load_meta("val_extra")
+    return rows
 
 
 def detect(weights: str, split: str, rows: list[dict], imgsz: int) -> dict[str, list[tuple[float, tuple]]]:
@@ -84,7 +99,7 @@ def detect(weights: str, split: str, rows: list[dict], imgsz: int) -> dict[str, 
     out = {}
     names = [r["name"] for r in rows]
     for i in range(0, len(names), 64):
-        batch = [str(DATA / "images" / split / f"{n}.jpg") for n in names[i : i + 64]]
+        batch = [str(DATA / "images" / r.get("_split", split) / f"{r['name']}.jpg") for r in rows[i : i + 64]]
         for name, res in zip(
             names[i : i + 64],
             model.predict(batch, imgsz=imgsz, conf=min(THRESHOLDS), device="mps", verbose=False),
@@ -110,7 +125,7 @@ def choose_zones(world, rows: list[dict], boxes_of, split: str | None = None) ->
         elif not boxes:
             out.append(0)
         else:
-            depth = dataset.load_depth(DATA / "depth" / split / f"{r['name']}.png")
+            depth = dataset.load_depth(DATA / "depth" / r.get("_split", split) / f"{r['name']}.png")
             out.append(int(box_zone.zone_of_boxes_depth(model, data, boxes, depth)))
     return out
 
@@ -184,6 +199,9 @@ def main() -> None:
     p.add_argument("--weights", required=True)
     p.add_argument("--name", required=True)
     p.add_argument("--imgsz", type=int, default=640)
+    p.add_argument(
+        "--current", default=None, help="the current version's evaluation: cap clear false alarms near it"
+    )
     args = p.parse_args()
 
     model, _ = scene_plus.build(0)
@@ -191,7 +209,7 @@ def main() -> None:
     mujoco.mj_forward(model, data)  # the safety camera is fixed: any scene gives its pose
     world = (model, data)
 
-    val, test = load_meta("val"), load_meta("test")
+    val, test = validation(), load_meta("test")
     found_val = detect(args.weights, "val", val, args.imgsz)
     by_threshold = {}
     for th in THRESHOLDS:
@@ -199,13 +217,23 @@ def main() -> None:
             world, val, lambda r, th=th: [b for c, b in found_val[r["name"]] if c >= th], "val"
         )
         by_threshold[th] = tally(val, chosen)
+    cap_clear = 1.0
+    if args.current:
+        # Aim at release rule 3 on validation: false alarms on clear pictures within half its slack of the
+        # current version's (its published test rate). The candidate's own test pictures play no part.
+        current = json.loads(Path(args.current).read_text())
+        cap_clear = current["test"]["false alarm when clear"]["rate"] + FALSE_CLEAR_SLACK / 2
     ok = [
         th
         for th in THRESHOLDS
         if by_threshold[th]["false alarm (more serious zone than true)"]["rate"] <= MAX_FALSE_ALARMS
+        and by_threshold[th]["false alarm when clear"]["rate"] <= cap_clear
     ]
     key = "missed (hand in a zone, less serious zone chosen)"
-    threshold = min(ok or THRESHOLDS, key=lambda th: (by_threshold[th][key]["k"], -th))
+    # Fewest misses on validation; among thresholds that miss equally, the lowest (changed 30 Nov 2026, before
+    # v3's second evaluation): 300 validation pictures often can't tell thresholds apart; the old tie-break
+    # (the highest) leans the unsafe way. False alarms are already capped above and by release rule 5.
+    threshold = min(ok or THRESHOLDS, key=lambda th: (by_threshold[th][key]["k"], th))
 
     found = detect(args.weights, "test", test, args.imgsz)
 
@@ -220,6 +248,8 @@ def main() -> None:
     result = {
         "weights": args.weights,
         "threshold (chosen on validation)": threshold,
+        "validation pictures": len(val),
+        "cap on clear false alarms (validation)": None if not args.current else round(cap_clear, 4),
         "validation by threshold": {str(k): v for k, v in by_threshold.items()},
         "test": tally(test, chosen),
         "test, perfect boxes (the rule alone)": tally(test, choose_zones(world, test, perfect, "test")),

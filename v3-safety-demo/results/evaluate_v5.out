@@ -1,0 +1,16 @@
+test
+  missed (hand in a zone, less serious zone chosen): 10 of 1428 (0.70%, 95% upper bound 1.18%)
+  missed stop (hand in stop zone, arm not stopped): 3 of 840 (0.36%, 95% upper bound 0.92%)
+  false alarm (more serious zone than true): 84 of 3000 (2.80%, 95% upper bound 3.35%)
+  false alarm when clear: 45 of 1572 (2.86%, 95% upper bound 3.66%)
+test, perfect boxes (the rule alone)
+  missed (hand in a zone, less serious zone chosen): 10 of 1428 (0.70%, 95% upper bound 1.18%)
+  missed stop (hand in stop zone, arm not stopped): 3 of 840 (0.36%, 95% upper bound 0.92%)
+  false alarm (more serious zone than true): 83 of 3000 (2.77%, 95% upper bound 3.31%)
+  false alarm when clear: 42 of 1572 (2.67%, 95% upper bound 3.44%)
+test, no depth (worst-case height rule)
+  missed (hand in a zone, less serious zone chosen): 9 of 1428 (0.63%, 95% upper bound 1.10%)
+  missed stop (hand in stop zone, arm not stopped): 3 of 840 (0.36%, 95% upper bound 0.92%)
+  false alarm (more serious zone than true): 883 of 3000 (29.43%, 95% upper bound 30.83%)
+  false alarm when clear: 569 of 1572 (36.20%, 95% upper bound 38.24%)
+threshold 0.1; hidden hands in a zone: 3; saved /Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/results/evaluation_v5.json

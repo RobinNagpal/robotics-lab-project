@@ -1,0 +1,4932 @@
+[
+ {
+  "seed": 0,
+  "scenario": "pairs",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 38.08,
+   "sample_rack/5": 34.79,
+   "sample_rack/6": 37.7,
+   "sample_rack/7": 35.17
+  },
+  "step1_error_g": {
+   "sample_rack/3": -0.004,
+   "sample_rack/5": -0.004,
+   "sample_rack/6": 0.004,
+   "sample_rack/7": -0.005
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 38.08,
+    "balance": false
+   },
+   {
+    "hole": 1,
+    "name": "sample_rack/5",
+    "grams": 34.79,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/6",
+    "grams": 37.7,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/7",
+    "grams": 35.17,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "1": 1.0,
+   "3": 1.0,
+   "4": 1.1
+  },
+  "report": "Balanced: 0.38 g out (limit 1.0 g), 4 tubes in holes 0, 1, 3, 4; examiner 0.39 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.38,
+  "examiner_g": 0.385,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 216.2,
+  "wall_seconds": 282.7,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.931
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 218.177,
+   "ticks": 216677,
+   "physics_steps": 216677,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 2168,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.8832,
+   "joint_peaks": [
+    0.7002,
+    0.6414,
+    0.7001,
+    0.7001,
+    0.7001,
+    0.7002
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.3979,
+    0.6762,
+    0.6974,
+    0.6974,
+    0.6974
+   ],
+   "measured_tool_peak": 0.8812,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 46692,
+     "q": [
+      -3.0907,
+      -1.6491,
+      1.7302,
+      -1.6519,
+      -1.5708,
+      1.6217
+     ],
+     "q_window_start": [
+      -3.0557,
+      -1.6353,
+      1.7178,
+      -1.6532,
+      -1.5708,
+      1.6567
+     ],
+     "tool": [
+      0.45,
+      0.1571,
+      0.2991
+     ],
+     "elbow": [
+      -0.0336,
+      0.0053,
+      0.5867
+     ]
+    },
+    "tool_speed": {
+     "tick": 122888,
+     "q": [
+      -1.53,
+      -1.7402,
+      0.3047,
+      -3.0107,
+      -1.3212,
+      0.1796
+     ],
+     "q_window_start": [
+      -1.5643,
+      -1.7348,
+      0.3386,
+      -2.9757,
+      -1.3277,
+      0.1823
+     ],
+     "tool": [
+      -0.195,
+      -0.058,
+      1.2358
+     ],
+     "elbow": [
+      -0.0041,
+      -0.0719,
+      0.5819
+     ]
+    },
+    "tool_high": {
+     "tick": 122864,
+     "q": [
+      -1.5465,
+      -1.7376,
+      0.321,
+      -2.9939,
+      -1.3243,
+      0.1809
+     ],
+     "q_window_start": [
+      -1.5808,
+      -1.7322,
+      0.3549,
+      -2.9589,
+      -1.3308,
+      0.1836
+     ],
+     "tool": [
+      -0.1956,
+      -0.0368,
+      1.236
+     ],
+     "elbow": [
+      -0.0053,
+      -0.0707,
+      0.5821
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.3198,
+     -0.61,
+     0.1206
+    ],
+    [
+     0.6173,
+     0.5519,
+     1.236
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0764,
+     -0.2048,
+     0.4509
+    ],
+    [
+     0.2618,
+     0.0702,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 2169,
+   "log_head": "c248ceaa0f46e1c01c955c56c107df774df9f5b90f2a11ac682ec8c942817304",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 1,
+  "scenario": "odd_one",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/1": 45.27,
+   "sample_rack/3": 40.58,
+   "sample_rack/5": 40.22
+  },
+  "step1_error_g": {
+   "sample_rack/1": -0.002,
+   "sample_rack/3": 0.001,
+   "sample_rack/5": 0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 45.45,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/1",
+    "grams": 45.27,
+    "balance": false
+   },
+   {
+    "hole": 1,
+    "name": "sample_rack/3",
+    "grams": 40.58,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/5",
+    "grams": 40.22,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 45.19
+  },
+  "step5_seen_mm": {
+   "3": 0.7,
+   "0": 1.4,
+   "1": 1.2,
+   "4": 1.2
+  },
+  "report": "Balanced: 0.41 g out (limit 1.0 g), 4 tubes in holes 0, 1, 3, 4; examiner 0.41 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.406,
+  "examiner_g": 0.41,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 2,
+  "sim_blew_up": false,
+  "sim_seconds": 400.1,
+  "wall_seconds": 547.0,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.723
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 402.139,
+   "ticks": 400639,
+   "physics_steps": 400639,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 4008,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4726,
+   "peak_tool_speed": 0.6083,
+   "joint_peaks": [
+    0.7002,
+    0.6975,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4726
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6975,
+    0.8397
+   ],
+   "measured_tool_peak": 0.6062,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 202932,
+     "q": [
+      -3.2387,
+      -0.7058,
+      1.0218,
+      -0.3159,
+      -1.6679,
+      -1.3837
+     ],
+     "q_window_start": [
+      -3.2411,
+      -0.7122,
+      1.0144,
+      -0.3022,
+      -1.6703,
+      -1.5573
+     ],
+     "tool": [
+      0.45,
+      0.0659,
+      0.2169
+     ],
+     "elbow": [
+      0.3226,
+      -0.0244,
+      0.4387
+     ]
+    },
+    "tool_speed": {
+     "tick": 396907,
+     "q": [
+      -1.0709,
+      -1.9768,
+      0.5253,
+      -1.9252,
+      -2.9577,
+      -0.1817
+     ],
+     "q_window_start": [
+      -1.0583,
+      -1.987,
+      0.4989,
+      -1.9342,
+      -2.9927,
+      -0.1863
+     ],
+     "tool": [
+      0.1506,
+      -0.0306,
+      1.0508
+     ],
+     "elbow": [
+      0.0743,
+      -0.1507,
+      0.5535
+     ]
+    },
+    "tool_high": {
+     "tick": 378300,
+     "q": [
+      -1.7315,
+      -1.948,
+      0.5407,
+      -1.9576,
+      -2.9478,
+      -1.5067
+     ],
+     "q_window_start": [
+      -1.7602,
+      -1.9374,
+      0.5681,
+      -1.95,
+      -2.9128,
+      -1.5344
+     ],
+     "tool": [
+      0.1048,
+      -0.0847,
+      1.0533
+     ],
+     "elbow": [
+      -0.032,
+      -0.1534,
+      0.5581
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.529,
+     0.0794
+    ],
+    [
+     0.6196,
+     0.532,
+     1.0533
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2205,
+     0.4346
+    ],
+    [
+     0.326,
+     0.0948,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 4009,
+   "log_head": "4fa5da6ac54b8167f9b7a642fb731cff4be239e621c301e19fa097c342ff702d",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 2,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/1": 42.26,
+   "sample_rack/5": 42.3,
+   "sample_rack/7": 42.44
+  },
+  "step1_error_g": {
+   "sample_rack/1": -0.005,
+   "sample_rack/5": -0.004,
+   "sample_rack/7": 0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/1",
+    "grams": 42.26,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 42.3,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/7",
+    "grams": 42.44,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 0.9,
+   "4": 1.1
+  },
+  "report": "Balanced: 0.16 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.16 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.164,
+  "examiner_g": 0.158,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 162.2,
+  "wall_seconds": 223.6,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "dim",
+   "scale": 0.43
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 164.213,
+   "ticks": 162713,
+   "physics_steps": 162713,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 1629,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7001,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7001,
+    0.629,
+    0.6996,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.4068,
+    0.6275,
+    0.6974,
+    0.6975,
+    0.6945
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 47726,
+     "q": [
+      -3.0372,
+      -1.6276,
+      1.7103,
+      -1.6535,
+      -1.5708,
+      1.6752
+     ],
+     "q_window_start": [
+      -3.0021,
+      -1.6117,
+      1.6954,
+      -1.6546,
+      -1.5708,
+      1.7102
+     ],
+     "tool": [
+      0.45,
+      0.1819,
+      0.2991
+     ],
+     "elbow": [
+      -0.0247,
+      0.0044,
+      0.5873
+     ]
+    },
+    "tool_speed": {
+     "tick": 158981,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0313,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 140676,
+     "q": [
+      -1.6279,
+      -1.86,
+      0.4424,
+      -1.9455,
+      -2.9464,
+      0.2531
+     ],
+     "q_window_start": [
+      -1.654,
+      -1.8472,
+      0.4673,
+      -1.9376,
+      -2.9114,
+      0.2258
+     ],
+     "tool": [
+      0.1148,
+      -0.0415,
+      1.0662
+     ],
+     "elbow": [
+      -0.0139,
+      -0.1206,
+      0.5704
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.5032,
+     0.1206
+    ],
+    [
+     0.7004,
+     0.5357,
+     1.0662
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0894,
+     -0.2048,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.0702,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 1630,
+   "log_head": "5533bc6e947e6259b709c62f66e35b6618e8f5a7dc39ceb85cf1363e05cdbcfa",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 3,
+  "scenario": "mismatch",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 25.34,
+   "sample_rack/1": 41.93
+  },
+  "step1_error_g": {
+   "sample_rack/0": -0.006,
+   "sample_rack/1": -0.003
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 25.34,
+    "balance": true
+   },
+   {
+    "hole": 5,
+    "name": "balance B",
+    "grams": 41.93,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 25.34,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/1",
+    "grams": 41.93,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 25.58,
+   "balance B": 42.13
+  },
+  "step5_seen_mm": {
+   "3": 0.9,
+   "5": 1.2,
+   "0": 1.4,
+   "2": 0.8
+  },
+  "report": "Balanced: 0.22 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.22 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.223,
+  "examiner_g": 0.216,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 3,
+  "sim_blew_up": false,
+  "sim_seconds": 511.1,
+  "wall_seconds": 640.0,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.844
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 513.077,
+   "ticks": 511577,
+   "physics_steps": 511577,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 5117,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4726,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7001,
+    0.6979,
+    0.7002,
+    0.7001,
+    0.7001,
+    3.4726
+   ],
+   "measured_joint_peaks": [
+    0.6968,
+    0.5418,
+    0.6881,
+    0.6973,
+    0.6976,
+    0.8404
+   ],
+   "measured_tool_peak": 0.7865,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 301704,
+     "q": [
+      -3.2384,
+      -0.7049,
+      1.0229,
+      -0.318,
+      -1.6676,
+      -1.358
+     ],
+     "q_window_start": [
+      -3.2406,
+      -0.7113,
+      1.0154,
+      -0.3042,
+      -1.6699,
+      -1.5317
+     ],
+     "tool": [
+      0.45,
+      0.0661,
+      0.2158
+     ],
+     "elbow": [
+      0.3229,
+      -0.0243,
+      0.4384
+     ]
+    },
+    "tool_speed": {
+     "tick": 421134,
+     "q": [
+      -1.3196,
+      -1.9971,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      -0.0292
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      -0.0456
+     ],
+     "tool": [
+      -0.341,
+      -0.2379,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 439886,
+     "q": [
+      -0.995,
+      -1.9715,
+      0.593,
+      -1.96,
+      -0.1528,
+      0.3139
+     ],
+     "q_window_start": [
+      -0.9808,
+      -1.9814,
+      0.5689,
+      -1.9696,
+      -0.1179,
+      0.3217
+     ],
+     "tool": [
+      -0.2851,
+      -0.2712,
+      1.0448
+     ],
+     "elbow": [
+      0.0844,
+      -0.1429,
+      0.5543
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6861,
+     0.0793
+    ],
+    [
+     0.7026,
+     0.5729,
+     1.0448
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2039,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 5118,
+   "log_head": "32a2eb5d607314bd562001e2037f6c38bc73ab3fd3caaebb61cdd5303ec5a267",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 4,
+  "scenario": "pairs",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 35.14,
+   "sample_rack/1": 35.28,
+   "sample_rack/3": 44.86,
+   "sample_rack/5": 45.29
+  },
+  "step1_error_g": {
+   "sample_rack/0": -0.002,
+   "sample_rack/1": -0.0,
+   "sample_rack/3": -0.001,
+   "sample_rack/5": 0.005
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 35.14,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/3",
+    "grams": 44.86,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/1",
+    "grams": 35.28,
+    "balance": false
+   },
+   {
+    "hole": 5,
+    "name": "sample_rack/5",
+    "grams": 45.29,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 0.8,
+   "3": 0.8,
+   "5": 1.2
+  },
+  "report": "Balanced: 0.38 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.38 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.38,
+  "examiner_g": 0.375,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 220.9,
+  "wall_seconds": 297.7,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.591
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 222.887,
+   "ticks": 221387,
+   "physics_steps": 221387,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 2215,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.7811,
+   "joint_peaks": [
+    0.7001,
+    0.6119,
+    0.6997,
+    0.7002,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6968,
+    0.4848,
+    0.6329,
+    0.6625,
+    0.6978,
+    0.6993
+   ],
+   "measured_tool_peak": 0.7794,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 195585,
+     "q": [
+      -0.3768,
+      -2.166,
+      -0.8608,
+      -2.0042,
+      1.4823,
+      -5.6726
+     ],
+     "q_window_start": [
+      -0.3794,
+      -2.1451,
+      -0.8893,
+      -1.9692,
+      1.4888,
+      -5.6774
+     ],
+     "tool": [
+      0.5401,
+      -0.3821,
+      0.2865
+     ],
+     "elbow": [
+      0.219,
+      -0.0942,
+      0.5149
+     ]
+    },
+    "tool_speed": {
+     "tick": 191281,
+     "q": [
+      -1.559,
+      -1.7518,
+      0.1382,
+      -1.6263,
+      0.0983,
+      -4.2575
+     ],
+     "q_window_start": [
+      -1.5862,
+      -1.7472,
+      0.1691,
+      -1.6269,
+      0.0633,
+      -4.2227
+     ],
+     "tool": [
+      -0.387,
+      -0.1327,
+      1.0697
+     ],
+     "elbow": [
+      -0.0061,
+      -0.0766,
+      0.5811
+     ]
+    },
+    "tool_high": {
+     "tick": 191159,
+     "q": [
+      -1.6255,
+      -1.7405,
+      0.2138,
+      -1.6279,
+      0.013,
+      -4.1726
+     ],
+     "q_window_start": [
+      -1.6528,
+      -1.7359,
+      0.2448,
+      -1.6285,
+      -0.0221,
+      -4.1378
+     ],
+     "tool": [
+      -0.3924,
+      -0.0377,
+      1.0735
+     ],
+     "elbow": [
+      -0.0109,
+      -0.0713,
+      0.5819
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6732,
+     0.1206
+    ],
+    [
+     0.6179,
+     0.5686,
+     1.0735
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.125,
+     -0.1691,
+     0.4441
+    ],
+    [
+     0.2967,
+     0.0564,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 2216,
+   "log_head": "86e2991478f746dce04d80d02d4dc933ad0806dfc22b757c2f71de3d9bd08b83",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 5,
+  "scenario": "odd_one",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 38.28,
+   "sample_rack/6": 41.84,
+   "sample_rack/7": 38.51
+  },
+  "step1_error_g": {
+   "sample_rack/3": -0.002,
+   "sample_rack/6": -0.004,
+   "sample_rack/7": 0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 4,
+    "name": "balance A",
+    "grams": 41.73,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 38.28,
+    "balance": false
+   },
+   {
+    "hole": 1,
+    "name": "sample_rack/6",
+    "grams": 41.84,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/7",
+    "grams": 38.51,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 41.95
+  },
+  "step5_seen_mm": {
+   "4": 1.0,
+   "0": 1.4,
+   "1": 1.0,
+   "3": 0.8
+  },
+  "report": "Balanced: 0.30 g out (limit 1.0 g), 4 tubes in holes 0, 1, 3, 4; examiner 0.30 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.3,
+  "examiner_g": 0.298,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 2,
+  "sim_blew_up": false,
+  "sim_seconds": 404.3,
+  "wall_seconds": 553.7,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 1.014
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 406.343,
+   "ticks": 404843,
+   "physics_steps": 404843,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 4050,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4726,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7002,
+    0.6975,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4726
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6974,
+    0.8412
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 159170,
+     "q": [
+      -3.2385,
+      -0.7053,
+      1.0223,
+      -0.317,
+      -1.6677,
+      -1.3704
+     ],
+     "q_window_start": [
+      -3.2409,
+      -0.7117,
+      1.0149,
+      -0.3032,
+      -1.6701,
+      -1.544
+     ],
+     "tool": [
+      0.45,
+      0.066,
+      0.2163
+     ],
+     "elbow": [
+      0.3227,
+      -0.0244,
+      0.4385
+     ]
+    },
+    "tool_speed": {
+     "tick": 301306,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0313,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 301340,
+     "q": [
+      -1.0791,
+      -1.9701,
+      0.5421,
+      -1.9189,
+      -2.9342,
+      0.6665
+     ],
+     "q_window_start": [
+      -1.0665,
+      -1.9803,
+      0.5157,
+      -1.9279,
+      -2.9692,
+      0.6836
+     ],
+     "tool": [
+      0.1395,
+      -0.0141,
+      1.0512
+     ],
+     "elbow": [
+      0.0718,
+      -0.1489,
+      0.5546
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.4999,
+     0.0773
+    ],
+    [
+     0.6244,
+     0.5357,
+     1.0512
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2213,
+     0.4346
+    ],
+    [
+     0.326,
+     0.0948,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 4051,
+   "log_head": "011d177c982b8a8923c0c046143caccc9e44fa1280e0a0dd446fd8cea2018d1a",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 6,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/2": 33.56,
+   "sample_rack/5": 33.46,
+   "sample_rack/7": 33.47
+  },
+  "step1_error_g": {
+   "sample_rack/2": -0.005,
+   "sample_rack/5": 0.002,
+   "sample_rack/7": -0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/2",
+    "grams": 33.56,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 33.46,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/7",
+    "grams": 33.47,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.3,
+   "2": 1.0,
+   "4": 1.1
+  },
+  "report": "Balanced: 0.10 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.10 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.095,
+  "examiner_g": 0.101,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 167.9,
+  "wall_seconds": 186.9,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.914
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 169.896,
+   "ticks": 168396,
+   "physics_steps": 168396,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 1685,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.6077,
+   "joint_peaks": [
+    0.7002,
+    0.6284,
+    0.6997,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.3979,
+    0.6275,
+    0.6974,
+    0.6974,
+    0.699
+   ],
+   "measured_tool_peak": 0.6062,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 66553,
+     "q": [
+      -2.1549,
+      -1.7665,
+      1.7846,
+      -1.589,
+      -1.5708,
+      0.0354
+     ],
+     "q_window_start": [
+      -2.1199,
+      -1.7646,
+      1.781,
+      -1.5871,
+      -1.5708,
+      0.0349
+     ],
+     "tool": [
+      0.1139,
+      0.4153,
+      0.317
+     ],
+     "elbow": [
+      -0.0514,
+      -0.0651,
+      0.5799
+     ]
+    },
+    "tool_speed": {
+     "tick": 142266,
+     "q": [
+      -1.537,
+      -1.9043,
+      0.3556,
+      -1.973,
+      -3.0681,
+      -3.7293
+     ],
+     "q_window_start": [
+      -1.5631,
+      -1.8916,
+      0.3805,
+      -1.9651,
+      -3.0332,
+      -3.698
+     ],
+     "tool": [
+      0.1261,
+      -0.1459,
+      1.0563
+     ],
+     "elbow": [
+      -0.0023,
+      -0.1393,
+      0.5646
+     ]
+    },
+    "tool_high": {
+     "tick": 142092,
+     "q": [
+      -1.6279,
+      -1.86,
+      0.4424,
+      -1.9455,
+      -2.9464,
+      -3.6206
+     ],
+     "q_window_start": [
+      -1.654,
+      -1.8473,
+      0.4673,
+      -1.9375,
+      -2.9114,
+      -3.5893
+     ],
+     "tool": [
+      0.1148,
+      -0.0416,
+      1.0662
+     ],
+     "elbow": [
+      -0.0139,
+      -0.1206,
+      0.5704
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.5032,
+     0.1206
+    ],
+    [
+     0.7003,
+     0.5357,
+     1.0662
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0764,
+     -0.2048,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.0702,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 1686,
+   "log_head": "0eb3286d810dd4fa44bf1c21ef59de06b64d1d15289f1fed09285fa497d825d9",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 7,
+  "scenario": "mismatch",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 37.75,
+   "sample_rack/6": 45.09
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.004,
+   "sample_rack/6": -0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 37.75,
+    "balance": true
+   },
+   {
+    "hole": 5,
+    "name": "balance B",
+    "grams": 45.09,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 37.75,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/6",
+    "grams": 45.09,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 37.43,
+   "balance B": 44.7
+  },
+  "step5_seen_mm": {
+   "3": 0.7,
+   "5": 1.3,
+   "0": 1.2,
+   "2": 0.8
+  },
+  "report": "Balanced: 0.36 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.36 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.36,
+  "examiner_g": 0.359,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 7,
+  "sim_blew_up": false,
+  "sim_seconds": 539.8,
+  "wall_seconds": 717.8,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "dim",
+   "scale": 0.505
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 541.849,
+   "ticks": 540349,
+   "physics_steps": 540349,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 5405,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4654,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7002,
+    0.6979,
+    1.3149,
+    0.9136,
+    0.7001,
+    3.4654
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6977,
+    0.8412
+   ],
+   "measured_tool_peak": 0.7865,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 119937,
+     "q": [
+      -3.2384,
+      -0.7044,
+      1.0234,
+      -0.3189,
+      -1.6676,
+      -1.3465
+     ],
+     "q_window_start": [
+      -3.2404,
+      -0.7108,
+      1.0159,
+      -0.3051,
+      -1.6696,
+      -1.5197
+     ],
+     "tool": [
+      0.45,
+      0.0661,
+      0.2153
+     ],
+     "elbow": [
+      0.323,
+      -0.0243,
+      0.4382
+     ]
+    },
+    "tool_speed": {
+     "tick": 446553,
+     "q": [
+      -1.3196,
+      -1.9971,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      0.6162
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      0.6151
+     ],
+     "tool": [
+      -0.341,
+      -0.2378,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 467136,
+     "q": [
+      -0.995,
+      -1.9715,
+      0.5932,
+      -1.96,
+      -0.1528,
+      0.3139
+     ],
+     "q_window_start": [
+      -0.9808,
+      -1.9814,
+      0.5691,
+      -1.9696,
+      -0.1178,
+      0.3217
+     ],
+     "tool": [
+      -0.2851,
+      -0.2712,
+      1.0448
+     ],
+     "elbow": [
+      0.0844,
+      -0.1429,
+      0.5543
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6861,
+     0.0793
+    ],
+    [
+     0.6179,
+     0.5729,
+     1.0448
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.1943,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 5406,
+   "log_head": "815931bfe99299b444dd18997d046fcd80ecfab9e0e2865d52e9424c6c887b01",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 8,
+  "scenario": "pairs",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/1": 46.03,
+   "sample_rack/2": 26.85,
+   "sample_rack/5": 46.12,
+   "sample_rack/6": 27.2
+  },
+  "step1_error_g": {
+   "sample_rack/1": -0.006,
+   "sample_rack/2": 0.0,
+   "sample_rack/5": -0.001,
+   "sample_rack/6": 0.004
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/1",
+    "grams": 46.03,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/2",
+    "grams": 26.85,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/5",
+    "grams": 46.12,
+    "balance": false
+   },
+   {
+    "hole": 5,
+    "name": "sample_rack/6",
+    "grams": 27.2,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.2,
+   "2": 0.9,
+   "3": 0.9,
+   "5": 1.4
+  },
+  "report": "Balanced: 0.32 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.31 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.315,
+  "examiner_g": 0.312,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 215.1,
+  "wall_seconds": 280.9,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.81
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 219.574,
+   "ticks": 215584,
+   "physics_steps": 218074,
+   "held_seconds": 1.5,
+   "slow_seconds": 0.6,
+   "catch_up_seconds": 0.689,
+   "frames": 2182,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.7781,
+   "joint_peaks": [
+    0.7002,
+    0.6121,
+    0.6999,
+    0.7002,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6968,
+    0.433,
+    0.6327,
+    0.6626,
+    0.6974,
+    0.6976
+   ],
+   "measured_tool_peak": 0.7695,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 113824,
+     "q": [
+      -2.1556,
+      -1.7641,
+      1.7827,
+      -1.5894,
+      -1.5708,
+      0.0347
+     ],
+     "q_window_start": [
+      -2.1206,
+      -1.7622,
+      1.779,
+      -1.5876,
+      -1.5708,
+      0.0341
+     ],
+     "tool": [
+      0.1148,
+      0.4161,
+      0.317
+     ],
+     "elbow": [
+      -0.0509,
+      -0.0642,
+      0.5801
+     ]
+    },
+    "tool_speed": {
+     "tick": 190929,
+     "q": [
+      -1.5276,
+      -1.71,
+      0.1194,
+      -1.6235,
+      0.0724,
+      0.3548
+     ],
+     "q_window_start": [
+      -1.5537,
+      -1.7045,
+      0.1494,
+      -1.624,
+      0.0375,
+      0.35
+     ],
+     "tool": [
+      -0.3848,
+      -0.1092,
+      1.0742
+     ],
+     "elbow": [
+      -0.0044,
+      -0.0592,
+      0.5839
+     ]
+    },
+    "tool_high": {
+     "tick": 190843,
+     "q": [
+      -1.5725,
+      -1.7005,
+      0.171,
+      -1.6244,
+      0.0123,
+      0.3465
+     ],
+     "q_window_start": [
+      -1.5985,
+      -1.695,
+      0.2011,
+      -1.625,
+      -0.0228,
+      0.3417
+     ],
+     "tool": [
+      -0.3899,
+      -0.0425,
+      1.076
+     ],
+     "elbow": [
+      -0.0071,
+      -0.055,
+      0.5844
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6647,
+     0.1206
+    ],
+    [
+     0.6179,
+     0.598,
+     1.076
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0894,
+     -0.1691,
+     0.4444
+    ],
+    [
+     0.2964,
+     0.0501,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 191.7010000005513,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.18271386492589523,
+     "peak_speed": 0.7055
+    },
+    {
+     "t": 194.8010000005661,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33200000000158525,
+     "distance": 0.16846069538466643,
+     "peak_speed": 0.6864
+    }
+   ],
+   "log_entries": 2183,
+   "log_head": "61d416d49039d0f9c3cffe49065e83f808cba6f9dd7834eded670d895ba55053",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 3,
+   "saved": [
+    {
+     "t": 191.6010000005508,
+     "frame": 1903,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.14637793600559235,
+     "boxes": [
+      [
+       168.5064239501953,
+       524.744384765625,
+       232.6707763671875,
+       555.869873046875
+      ]
+     ],
+     "file": "frame001903_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 194.7010000005656,
+     "frame": 1934,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1848025619983673,
+     "boxes": [
+      [
+       623.0438842773438,
+       507.4850769042969,
+       659.2232666015625,
+       531.011962890625
+      ]
+     ],
+     "file": "frame001934_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 194.8010000005661,
+     "frame": 1935,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.40932098031044006,
+     "boxes": [
+      [
+       603.9535522460938,
+       483.0623474121094,
+       657.9934692382812,
+       509.90972900390625
+      ]
+     ],
+     "file": "frame001935_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "sim_seconds: v3 215.2, guarded 215.1"
+  ]
+ },
+ {
+  "seed": 9,
+  "scenario": "odd_one",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 33.18,
+   "sample_rack/6": 43.28,
+   "sample_rack/7": 32.89
+  },
+  "step1_error_g": {
+   "sample_rack/3": 0.005,
+   "sample_rack/6": 0.0,
+   "sample_rack/7": -0.0
+  },
+  "step2_plan": [
+   {
+    "hole": 4,
+    "name": "balance A",
+    "grams": 43.43,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 33.18,
+    "balance": false
+   },
+   {
+    "hole": 1,
+    "name": "sample_rack/6",
+    "grams": 43.28,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/7",
+    "grams": 32.89,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 43.21
+  },
+  "step5_seen_mm": {
+   "4": 1.0,
+   "0": 1.4,
+   "1": 1.0,
+   "3": 0.8
+  },
+  "report": "Balanced: 0.33 g out (limit 1.0 g), 4 tubes in holes 0, 1, 3, 4; examiner 0.33 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.331,
+  "examiner_g": 0.325,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 10,
+  "sim_blew_up": false,
+  "sim_seconds": 408.7,
+  "wall_seconds": 527.1,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 1.146
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 410.707,
+   "ticks": 409207,
+   "physics_steps": 409207,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 4094,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4706,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7002,
+    0.6975,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4706
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6975,
+    0.8359
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 207707,
+     "q": [
+      -3.2388,
+      -0.7064,
+      1.0212,
+      -0.3148,
+      -1.668,
+      -1.3978
+     ],
+     "q_window_start": [
+      -3.2414,
+      -0.7127,
+      1.0139,
+      -0.3012,
+      -1.6706,
+      -1.5713
+     ],
+     "tool": [
+      0.45,
+      0.0658,
+      0.2175
+     ],
+     "elbow": [
+      0.3225,
+      -0.0244,
+      0.4389
+     ]
+    },
+    "tool_speed": {
+     "tick": 300682,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 300716,
+     "q": [
+      -1.0791,
+      -1.9701,
+      0.5421,
+      -1.9189,
+      -2.9342,
+      0.6665
+     ],
+     "q_window_start": [
+      -1.0665,
+      -1.9803,
+      0.5157,
+      -1.9278,
+      -2.9692,
+      0.6836
+     ],
+     "tool": [
+      0.1395,
+      -0.0141,
+      1.0512
+     ],
+     "elbow": [
+      0.0718,
+      -0.1489,
+      0.5546
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.4999,
+     0.0789
+    ],
+    [
+     0.6244,
+     0.5357,
+     1.0512
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2213,
+     0.4346
+    ],
+    [
+     0.326,
+     0.0948,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 4095,
+   "log_head": "29c2b199e93bcfb07a3e3c0663de46c2708d28abb25cfb00baf6c3a9546c7343",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 10,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/2": 40.82,
+   "sample_rack/4": 41.15,
+   "sample_rack/5": 41.59
+  },
+  "step1_error_g": {
+   "sample_rack/2": 0.0,
+   "sample_rack/4": -0.0,
+   "sample_rack/5": 0.004
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/2",
+    "grams": 40.82,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 41.15,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/5",
+    "grams": 41.59,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 1.0,
+   "4": 1.2
+  },
+  "report": "Balanced: 0.67 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.67 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.669,
+  "examiner_g": 0.666,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 160.1,
+  "wall_seconds": 209.1,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.912
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 162.113,
+   "ticks": 160613,
+   "physics_steps": 160613,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 1608,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7002,
+    0.6352,
+    0.6996,
+    0.7001,
+    0.7001,
+    0.7002
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.373,
+    0.6275,
+    0.6973,
+    0.6975,
+    0.6917
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 64644,
+     "q": [
+      -2.1556,
+      -1.7664,
+      1.7847,
+      -1.589,
+      -1.5708,
+      0.0353
+     ],
+     "q_window_start": [
+      -2.1206,
+      -1.7646,
+      1.781,
+      -1.5872,
+      -1.5708,
+      0.0348
+     ],
+     "tool": [
+      0.1142,
+      0.4153,
+      0.3169
+     ],
+     "elbow": [
+      -0.0514,
+      -0.065,
+      0.5799
+     ]
+    },
+    "tool_speed": {
+     "tick": 156881,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0313,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 138557,
+     "q": [
+      -1.7315,
+      -1.948,
+      0.5407,
+      -1.9576,
+      -2.9478,
+      0.8182
+     ],
+     "q_window_start": [
+      -1.7602,
+      -1.9374,
+      0.5681,
+      -1.95,
+      -2.9128,
+      0.8046
+     ],
+     "tool": [
+      0.1048,
+      -0.0847,
+      1.0533
+     ],
+     "elbow": [
+      -0.032,
+      -0.1534,
+      0.5581
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.529,
+     0.1206
+    ],
+    [
+     0.7011,
+     0.5252,
+     1.0533
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.1066,
+     -0.2205,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.0505,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 1609,
+   "log_head": "963909a7da39a5717e11d8211b11c212f1c49c277781c541bbe1b2ee21f2570c",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 11,
+  "scenario": "mismatch",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 34.62,
+   "sample_rack/4": 41.44
+  },
+  "step1_error_g": {
+   "sample_rack/3": 0.001,
+   "sample_rack/4": -0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 34.62,
+    "balance": true
+   },
+   {
+    "hole": 5,
+    "name": "balance B",
+    "grams": 41.44,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 34.62,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 41.44,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 34.61,
+   "balance B": 41.39
+  },
+  "step5_seen_mm": {
+   "3": 0.8,
+   "5": 1.3,
+   "0": 1.4,
+   "2": 0.9
+  },
+  "report": "Balanced: 0.05 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.05 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.046,
+  "examiner_g": 0.048,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 23,
+  "sim_blew_up": false,
+  "sim_seconds": 550.5,
+  "wall_seconds": 715.9,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.903
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 552.503,
+   "ticks": 551003,
+   "physics_steps": 551003,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 5512,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4675,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7001,
+    0.6979,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4675
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5417,
+    0.6881,
+    0.6974,
+    0.6976,
+    0.8402
+   ],
+   "measured_tool_peak": 0.7865,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 354169,
+     "q": [
+      -3.2388,
+      -0.7064,
+      1.0212,
+      -0.3148,
+      -1.668,
+      -1.3985
+     ],
+     "q_window_start": [
+      -3.2414,
+      -0.7127,
+      1.0138,
+      -0.3011,
+      -1.6706,
+      -1.5719
+     ],
+     "tool": [
+      0.45,
+      0.0658,
+      0.2175
+     ],
+     "elbow": [
+      0.3225,
+      -0.0244,
+      0.4389
+     ]
+    },
+    "tool_speed": {
+     "tick": 459110,
+     "q": [
+      -1.3196,
+      -1.9972,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      0.4872
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      0.483
+     ],
+     "tool": [
+      -0.341,
+      -0.2379,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 477811,
+     "q": [
+      -0.9953,
+      -1.9715,
+      0.5929,
+      -1.9597,
+      -0.1533,
+      0.3139
+     ],
+     "q_window_start": [
+      -0.9811,
+      -1.9814,
+      0.5687,
+      -1.9693,
+      -0.1183,
+      0.3216
+     ],
+     "tool": [
+      -0.2852,
+      -0.271,
+      1.0448
+     ],
+     "elbow": [
+      0.0844,
+      -0.1429,
+      0.5543
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4305,
+     -0.6861,
+     0.0786
+    ],
+    [
+     0.7028,
+     0.5729,
+     1.0448
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2039,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 5513,
+   "log_head": "51bd04d2cd23c4ebaa759d42d193f724562ced6f015d0ac4f5b1ae17ca5bb504",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 12,
+  "scenario": "pairs",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/1": 28.97,
+   "sample_rack/5": 45.39,
+   "sample_rack/6": 45.88,
+   "sample_rack/7": 29.09
+  },
+  "step1_error_g": {
+   "sample_rack/1": 0.004,
+   "sample_rack/5": 0.005,
+   "sample_rack/6": 0.002,
+   "sample_rack/7": -0.003
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/1",
+    "grams": 28.97,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 45.39,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/7",
+    "grams": 29.09,
+    "balance": false
+   },
+   {
+    "hole": 5,
+    "name": "sample_rack/6",
+    "grams": 45.88,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 0.9,
+   "3": 0.8,
+   "5": 1.3
+  },
+  "report": "Balanced: 0.44 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.44 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.442,
+  "examiner_g": 0.444,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 224.1,
+  "wall_seconds": 307.7,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 1.039
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 228.544,
+   "ticks": 224649,
+   "physics_steps": 227044,
+   "held_seconds": 1.4,
+   "slow_seconds": 0.6,
+   "catch_up_seconds": 0.694,
+   "frames": 2272,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.7562,
+   "joint_peaks": [
+    0.7001,
+    0.648,
+    0.7001,
+    0.7002,
+    0.6804,
+    0.7002
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.4283,
+    0.6329,
+    0.6974,
+    0.6714,
+    0.6993
+   ],
+   "measured_tool_peak": 0.7489,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 198790,
+     "q": [
+      -0.3768,
+      -2.166,
+      -0.8608,
+      -2.0042,
+      1.4823,
+      -5.6726
+     ],
+     "q_window_start": [
+      -0.3794,
+      -2.1451,
+      -0.8893,
+      -1.9692,
+      1.4888,
+      -5.6774
+     ],
+     "tool": [
+      0.5401,
+      -0.3821,
+      0.2865
+     ],
+     "elbow": [
+      0.219,
+      -0.0942,
+      0.5149
+     ]
+    },
+    "tool_speed": {
+     "tick": 194359,
+     "q": [
+      -1.5279,
+      -1.7099,
+      0.1197,
+      -1.6235,
+      0.0721,
+      -4.1799
+     ],
+     "q_window_start": [
+      -1.5532,
+      -1.7046,
+      0.1489,
+      -1.624,
+      0.0381,
+      -4.1449
+     ],
+     "tool": [
+      -0.3848,
+      -0.1088,
+      1.0742
+     ],
+     "elbow": [
+      -0.0045,
+      -0.0592,
+      0.5839
+     ]
+    },
+    "tool_high": {
+     "tick": 194271,
+     "q": [
+      -1.5725,
+      -1.7005,
+      0.171,
+      -1.6244,
+      0.0122,
+      -4.1183
+     ],
+     "q_window_start": [
+      -1.5978,
+      -1.6951,
+      0.2002,
+      -1.625,
+      -0.0218,
+      -4.0833
+     ],
+     "tool": [
+      -0.3899,
+      -0.0425,
+      1.076
+     ],
+     "elbow": [
+      -0.0071,
+      -0.0549,
+      0.5844
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6647,
+     0.1206
+    ],
+    [
+     0.7027,
+     0.598,
+     1.076
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0894,
+     -0.2039,
+     0.4444
+    ],
+    [
+     0.2964,
+     0.0702,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 195.10100000056752,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.17741596327170464,
+     "peak_speed": 0.6853
+    },
+    {
+     "t": 198.20100000058233,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33200000000158525,
+     "distance": 0.16679160862762948,
+     "peak_speed": 0.6773
+    }
+   ],
+   "log_entries": 2273,
+   "log_head": "7df6c36bf9bffe243da1399ce90890a1391dfa347a13d5ca8d288f61b081660c",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 2,
+   "saved": [
+    {
+     "t": 195.00100000056705,
+     "frame": 1937,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10061846673488617,
+     "boxes": [
+      [
+       168.62445068359375,
+       524.0642700195312,
+       232.3461456298828,
+       553.1829223632812
+      ]
+     ],
+     "file": "frame001937_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 198.10100000058185,
+     "frame": 1968,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.13636066019535065,
+     "boxes": [
+      [
+       627.5972290039062,
+       533.6654663085938,
+       657.6875,
+       549.27001953125
+      ]
+     ],
+     "file": "frame001968_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "sim_seconds: v3 224.5, guarded 224.1"
+  ]
+ },
+ {
+  "seed": 13,
+  "scenario": "odd_one",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 24.64,
+   "sample_rack/5": 24.78,
+   "sample_rack/7": 42.03
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.004,
+   "sample_rack/5": 0.0,
+   "sample_rack/7": -0.002
+  },
+  "step2_plan": [
+   {
+    "hole": 1,
+    "name": "balance A",
+    "grams": 17.32,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 24.64,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 24.78,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/7",
+    "grams": 42.03,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 18.6
+  },
+  "step5_seen_mm": {
+   "1": 1.1,
+   "0": 1.3,
+   "2": 0.7,
+   "4": 1.2
+  },
+  "report": "NOT balanced: 1.29 g out (limit 1.0 g), 4 tubes in holes 0, 1, 2, 4; examiner 1.28 g; lid left open (out of the arm's reach)",
+  "robot_g": 1.286,
+  "examiner_g": 1.282,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": false,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 337.6,
+  "wall_seconds": 407.0,
+  "robot_says_done": false,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.884
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 339.58,
+   "ticks": 338080,
+   "physics_steps": 338080,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 3382,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4706,
+   "peak_tool_speed": 0.6086,
+   "joint_peaks": [
+    0.7001,
+    0.6974,
+    1.2481,
+    0.9242,
+    0.7001,
+    3.4706
+   ],
+   "measured_joint_peaks": [
+    0.6957,
+    0.5416,
+    0.6881,
+    0.6974,
+    0.6975,
+    0.8352
+   ],
+   "measured_tool_peak": 0.6065,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 134905,
+     "q": [
+      -3.238,
+      -0.7019,
+      1.0263,
+      -0.3243,
+      -1.6672,
+      -1.2795
+     ],
+     "q_window_start": [
+      -3.2394,
+      -0.7084,
+      1.0186,
+      -0.3103,
+      -1.6686,
+      -1.453
+     ],
+     "tool": [
+      0.45,
+      0.0663,
+      0.2125
+     ],
+     "elbow": [
+      0.3237,
+      -0.0243,
+      0.4374
+     ]
+    },
+    "tool_speed": {
+     "tick": 334348,
+     "q": [
+      -1.0703,
+      -1.9771,
+      0.5244,
+      -1.9251,
+      -2.9581,
+      0.6782
+     ],
+     "q_window_start": [
+      -1.0577,
+      -1.9873,
+      0.498,
+      -1.934,
+      -2.9931,
+      0.6954
+     ],
+     "tool": [
+      0.151,
+      -0.0311,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 314062,
+     "q": [
+      -1.6279,
+      -1.86,
+      0.4424,
+      -1.9455,
+      -2.9464,
+      -0.0146
+     ],
+     "q_window_start": [
+      -1.654,
+      -1.8472,
+      0.4673,
+      -1.9376,
+      -2.9114,
+      -0.0485
+     ],
+     "tool": [
+      0.1148,
+      -0.0415,
+      1.0662
+     ],
+     "elbow": [
+      -0.0139,
+      -0.1206,
+      0.5704
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.5032,
+     0.0796
+    ],
+    [
+     0.7026,
+     0.5357,
+     1.0662
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2048,
+     0.4346
+    ],
+    [
+     0.326,
+     0.0948,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 3383,
+   "log_head": "726b3ecd7b8d368d76042a569c94e4a46e2f41291651aa2615ffa1eae0cd8734",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 14,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 26.6,
+   "sample_rack/4": 26.9,
+   "sample_rack/6": 26.67
+  },
+  "step1_error_g": {
+   "sample_rack/0": -0.004,
+   "sample_rack/4": -0.002,
+   "sample_rack/6": 0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 26.6,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 26.9,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/6",
+    "grams": 26.67,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 1.0,
+   "4": 1.2
+  },
+  "report": "Balanced: 0.27 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.27 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.272,
+  "examiner_g": 0.272,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 158.9,
+  "wall_seconds": 172.3,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.898
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 160.888,
+   "ticks": 159388,
+   "physics_steps": 159388,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 1595,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7001,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7001,
+    0.6475,
+    0.7001,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.5539,
+    0.6574,
+    0.6973,
+    0.6974,
+    0.68
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 93447,
+     "q": [
+      -2.2964,
+      -1.8788,
+      1.8663,
+      -1.5583,
+      -1.5708,
+      -0.1113
+     ],
+     "q_window_start": [
+      -2.2614,
+      -1.8754,
+      1.8623,
+      -1.5577,
+      -1.5708,
+      -0.1029
+     ],
+     "tool": [
+      0.1407,
+      0.3606,
+      0.3171
+     ],
+     "elbow": [
+      -0.0907,
+      -0.0917,
+      0.568
+     ]
+    },
+    "tool_speed": {
+     "tick": 155656,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 137320,
+     "q": [
+      -1.6769,
+      -1.9067,
+      0.4966,
+      -1.9539,
+      -2.9471,
+      0.7393
+     ],
+     "q_window_start": [
+      -1.7042,
+      -1.8951,
+      0.5228,
+      -1.9462,
+      -2.9121,
+      0.7238
+     ],
+     "tool": [
+      0.1109,
+      -0.0633,
+      1.0596
+     ],
+     "elbow": [
+      -0.0218,
+      -0.1385,
+      0.5643
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.5157,
+     0.1206
+    ],
+    [
+     0.7026,
+     0.5252,
+     1.0596
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.125,
+     -0.2126,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.051,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 1596,
+   "log_head": "c3f759182aa1197715cbe025cafcd8e6df9da9c6839ea78b5193c66a5d956288",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 15,
+  "scenario": "mismatch",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 44.71,
+   "sample_rack/5": 39.25
+  },
+  "step1_error_g": {
+   "sample_rack/3": -0.001,
+   "sample_rack/5": 0.0
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 44.71,
+    "balance": true
+   },
+   {
+    "hole": 5,
+    "name": "balance B",
+    "grams": 39.25,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 44.71,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 39.25,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 44.8,
+   "balance B": 39.04
+  },
+  "step5_seen_mm": {
+   "3": 0.9,
+   "5": 1.2,
+   "0": 1.3,
+   "2": 0.9
+  },
+  "report": "Balanced: 0.27 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.27 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.267,
+  "examiner_g": 0.271,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 9,
+  "sim_blew_up": false,
+  "sim_seconds": 527.3,
+  "wall_seconds": 705.7,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.937
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 529.259,
+   "ticks": 527759,
+   "physics_steps": 527759,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 5279,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4702,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7002,
+    0.6979,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4702
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5417,
+    0.6881,
+    0.6974,
+    0.6976,
+    0.8421
+   ],
+   "measured_tool_peak": 0.7865,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 308539,
+     "q": [
+      -3.2383,
+      -0.7043,
+      1.0235,
+      -0.3193,
+      -1.6675,
+      -1.3422
+     ],
+     "q_window_start": [
+      -3.2404,
+      -0.7107,
+      1.0161,
+      -0.3054,
+      -1.6696,
+      -1.5157
+     ],
+     "tool": [
+      0.45,
+      0.0661,
+      0.2151
+     ],
+     "elbow": [
+      0.323,
+      -0.0243,
+      0.4382
+     ]
+    },
+    "tool_speed": {
+     "tick": 436868,
+     "q": [
+      -1.3196,
+      -1.9972,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      0.229
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      0.2187
+     ],
+     "tool": [
+      -0.341,
+      -0.2379,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 455620,
+     "q": [
+      -0.995,
+      -1.9715,
+      0.593,
+      -1.96,
+      -0.1528,
+      0.3139
+     ],
+     "q_window_start": [
+      -0.9808,
+      -1.9814,
+      0.5689,
+      -1.9696,
+      -0.1179,
+      0.3217
+     ],
+     "tool": [
+      -0.2851,
+      -0.2712,
+      1.0448
+     ],
+     "elbow": [
+      0.0844,
+      -0.1429,
+      0.5543
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6861,
+     0.079
+    ],
+    [
+     0.7004,
+     0.5729,
+     1.0448
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2021,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 5280,
+   "log_head": "c6809930528aa1a8becd6e4bb9d666d00ef872ac116ddf1e1f56b26b47be8e28",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 16,
+  "scenario": "pairs",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 36.47,
+   "sample_rack/3": 42.42,
+   "sample_rack/5": 36.46,
+   "sample_rack/7": 42.09
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.0,
+   "sample_rack/3": -0.005,
+   "sample_rack/5": -0.004,
+   "sample_rack/7": -0.002
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 36.47,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/3",
+    "grams": 42.42,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/5",
+    "grams": 36.46,
+    "balance": false
+   },
+   {
+    "hole": 5,
+    "name": "sample_rack/7",
+    "grams": 42.09,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.3,
+   "2": 0.9,
+   "3": 0.8,
+   "5": 1.2
+  },
+  "report": "Balanced: 0.33 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.33 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.325,
+  "examiner_g": 0.33,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 220.4,
+  "wall_seconds": 313.0,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.729
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 222.363,
+   "ticks": 220863,
+   "physics_steps": 220863,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 2210,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 1.2813,
+   "peak_tool_speed": 0.7767,
+   "joint_peaks": [
+    0.7001,
+    0.612,
+    1.2813,
+    0.8969,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6968,
+    0.5537,
+    0.6572,
+    0.6625,
+    0.6978,
+    0.6976
+   ],
+   "measured_tool_peak": 0.7749,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 208493,
+     "q": [
+      -0.3682,
+      -2.2576,
+      -0.9362,
+      -2.1125,
+      1.4184,
+      0.6516
+     ],
+     "q_window_start": [
+      -0.3713,
+      -2.238,
+      -1.0003,
+      -2.0676,
+      1.4167,
+      0.649
+     ],
+     "tool": [
+      0.4997,
+      -0.3781,
+      0.2057
+     ],
+     "elbow": [
+      0.2489,
+      -0.1035,
+      0.4916
+     ]
+    },
+    "tool_speed": {
+     "tick": 194340,
+     "q": [
+      -1.4989,
+      -1.6621,
+      0.0885,
+      -1.616,
+      0.048,
+      -0.8706
+     ],
+     "q_window_start": [
+      -1.5239,
+      -1.6556,
+      0.1174,
+      -1.6164,
+      0.013,
+      -0.9035
+     ],
+     "tool": [
+      -0.3844,
+      -0.0847,
+      1.0775
+     ],
+     "elbow": [
+      -0.0042,
+      -0.0392,
+      0.5862
+     ]
+    },
+    "tool_high": {
+     "tick": 194288,
+     "q": [
+      -1.5249,
+      -1.6553,
+      0.1185,
+      -1.6164,
+      0.0116,
+      -0.9048
+     ],
+     "q_window_start": [
+      -1.5499,
+      -1.6488,
+      0.1474,
+      -1.6168,
+      -0.0235,
+      -0.9378
+     ],
+     "tool": [
+      -0.3881,
+      -0.0445,
+      1.0782
+     ],
+     "elbow": [
+      -0.0053,
+      -0.0362,
+      0.5865
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.656,
+     0.1206
+    ],
+    [
+     0.6179,
+     0.6292,
+     1.0782
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.125,
+     -0.1691,
+     0.4444
+    ],
+    [
+     0.2964,
+     0.0702,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 2211,
+   "log_head": "12cb35809bbd4f0c80989afd251bb096c8ce28ef846f970338c8f84b7cce4dea",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 17,
+  "scenario": "odd_one",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 31.86,
+   "sample_rack/2": 31.49,
+   "sample_rack/7": 40.91
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.003,
+   "sample_rack/2": -0.003,
+   "sample_rack/7": 0.003
+  },
+  "step2_plan": [
+   {
+    "hole": 4,
+    "name": "balance A",
+    "grams": 41.1,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 31.86,
+    "balance": false
+   },
+   {
+    "hole": 1,
+    "name": "sample_rack/7",
+    "grams": 40.91,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/2",
+    "grams": 31.49,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 40.8
+  },
+  "step5_seen_mm": {
+   "4": 1.0,
+   "0": 1.4,
+   "1": 0.9,
+   "3": 0.8
+  },
+  "report": "Balanced: 0.44 g out (limit 1.0 g), 4 tubes in holes 0, 1, 3, 4; examiner 0.42 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.436,
+  "examiner_g": 0.425,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 6,
+  "sim_blew_up": false,
+  "sim_seconds": 381.5,
+  "wall_seconds": 485.4,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 1.113
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 383.504,
+   "ticks": 382004,
+   "physics_steps": 382004,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 3822,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4702,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7002,
+    0.6972,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4702
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.5539,
+    0.6881,
+    0.6698,
+    0.6974,
+    0.8406
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 150320,
+     "q": [
+      -3.2386,
+      -0.7058,
+      1.0218,
+      -0.3161,
+      -1.6678,
+      -1.382
+     ],
+     "q_window_start": [
+      -3.2411,
+      -0.7121,
+      1.0145,
+      -0.3024,
+      -1.6703,
+      -1.5556
+     ],
+     "tool": [
+      0.45,
+      0.0659,
+      0.2168
+     ],
+     "elbow": [
+      0.3226,
+      -0.0244,
+      0.4387
+     ]
+    },
+    "tool_speed": {
+     "tick": 273277,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 273311,
+     "q": [
+      -1.0791,
+      -1.9701,
+      0.5421,
+      -1.9189,
+      -2.9342,
+      0.6665
+     ],
+     "q_window_start": [
+      -1.0665,
+      -1.9803,
+      0.5157,
+      -1.9279,
+      -2.9692,
+      0.6836
+     ],
+     "tool": [
+      0.1395,
+      -0.0141,
+      1.0512
+     ],
+     "elbow": [
+      0.0718,
+      -0.1489,
+      0.5546
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.4999,
+     0.0791
+    ],
+    [
+     0.6199,
+     0.5357,
+     1.0512
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2213,
+     0.4346
+    ],
+    [
+     0.326,
+     0.0948,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 3823,
+   "log_head": "b3e47533f12b8814cf9f83d91a37b1bf7116b1cb983cdc1414d03369674ad470",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 18,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/1": 43.74,
+   "sample_rack/3": 43.68,
+   "sample_rack/5": 43.89
+  },
+  "step1_error_g": {
+   "sample_rack/1": -0.003,
+   "sample_rack/3": -0.002,
+   "sample_rack/5": 0.003
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/1",
+    "grams": 43.74,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/3",
+    "grams": 43.68,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/5",
+    "grams": 43.89,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 0.7,
+   "4": 1.1
+  },
+  "report": "Balanced: 0.19 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.18 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.187,
+  "examiner_g": 0.182,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 165.9,
+  "wall_seconds": 229.3,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.58
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 167.925,
+   "ticks": 166425,
+   "physics_steps": 166425,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 1666,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7001,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7001,
+    0.6119,
+    0.6997,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.4329,
+    0.6276,
+    0.6195,
+    0.6975,
+    0.6976
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 55029,
+     "q": [
+      -3.1118,
+      -1.6568,
+      1.7374,
+      -1.6514,
+      -1.5708,
+      -1.541
+     ],
+     "q_window_start": [
+      -3.1468,
+      -1.6684,
+      1.7481,
+      -1.6506,
+      -1.5708,
+      -1.576
+     ],
+     "tool": [
+      0.45,
+      0.1475,
+      0.2991
+     ],
+     "elbow": [
+      -0.0367,
+      0.0059,
+      0.5864
+     ]
+    },
+    "tool_speed": {
+     "tick": 162693,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 144419,
+     "q": [
+      -1.7315,
+      -1.948,
+      0.5407,
+      -1.9576,
+      -2.9478,
+      0.8182
+     ],
+     "q_window_start": [
+      -1.7602,
+      -1.9374,
+      0.5681,
+      -1.95,
+      -2.9128,
+      0.8046
+     ],
+     "tool": [
+      0.1048,
+      -0.0847,
+      1.0533
+     ],
+     "elbow": [
+      -0.032,
+      -0.1534,
+      0.5581
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.529,
+     0.1206
+    ],
+    [
+     0.6179,
+     0.5314,
+     1.0533
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0894,
+     -0.2205,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.0564,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 1667,
+   "log_head": "199348b0c76bb7d91489767dd93f2332cd8fa549cf3fd9e414fc71a95a18ec27",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 19,
+  "scenario": "mismatch",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 32.7,
+   "sample_rack/6": 36.55
+  },
+  "step1_error_g": {
+   "sample_rack/3": 0.002,
+   "sample_rack/6": -0.002
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 32.7,
+    "balance": true
+   },
+   {
+    "hole": 5,
+    "name": "balance B",
+    "grams": 36.55,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 32.7,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/6",
+    "grams": 36.55,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 33.18,
+   "balance B": 36.7
+  },
+  "step5_seen_mm": {
+   "3": 0.9,
+   "5": 1.1,
+   "0": 1.4,
+   "2": 0.7
+  },
+  "report": "Balanced: 0.42 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.42 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.425,
+  "examiner_g": 0.425,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 11,
+  "sim_blew_up": false,
+  "sim_seconds": 477.5,
+  "wall_seconds": 561.5,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "dim",
+   "scale": 0.469
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 479.496,
+   "ticks": 477996,
+   "physics_steps": 477996,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 4781,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4678,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7002,
+    0.6979,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4678
+   ],
+   "measured_joint_peaks": [
+    0.6968,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6976,
+    0.8408
+   ],
+   "measured_tool_peak": 0.7864,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 121737,
+     "q": [
+      -3.2383,
+      -0.7043,
+      1.0235,
+      -0.3192,
+      -1.6675,
+      -1.3437
+     ],
+     "q_window_start": [
+      -3.2404,
+      -0.7107,
+      1.016,
+      -0.3053,
+      -1.6696,
+      -1.5171
+     ],
+     "tool": [
+      0.45,
+      0.0661,
+      0.2152
+     ],
+     "elbow": [
+      0.323,
+      -0.0243,
+      0.4382
+     ]
+    },
+    "tool_speed": {
+     "tick": 386428,
+     "q": [
+      -1.3196,
+      -1.9972,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      -0.0292
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      -0.0456
+     ],
+     "tool": [
+      -0.341,
+      -0.2379,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 405220,
+     "q": [
+      -0.9951,
+      -1.9715,
+      0.5928,
+      -1.9599,
+      -0.1529,
+      0.3139
+     ],
+     "q_window_start": [
+      -0.9809,
+      -1.9814,
+      0.5687,
+      -1.9695,
+      -0.1179,
+      0.3217
+     ],
+     "tool": [
+      -0.2851,
+      -0.2713,
+      1.0448
+     ],
+     "elbow": [
+      0.0844,
+      -0.1429,
+      0.5543
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6861,
+     0.0794
+    ],
+    [
+     0.6179,
+     0.5729,
+     1.0448
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.1943,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 4782,
+   "log_head": "52dade90027c039ba3bbc3ad41147a0dc113c75e9cec537b6998509c921b93fc",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ }
+]

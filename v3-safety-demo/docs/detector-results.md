@@ -75,3 +75,91 @@ and be checked against the same frozen test set: released only if it is no worse
 (plan.md, the update test).
 
 Numbers: `results/evaluation_v1.json` (`python evaluate.py --weights runs/v1/weights/best.pt --name v1`).
+
+## Detectors v2, v3 and v4 (the update test)
+
+27 to 30 November 2026. Each new version must pass the update test against the version in use, on the same
+3,000 frozen test pictures (`release_check.py`, rules fixed before each candidate was evaluated):
+
+1. no more missed hands in the stop zone; 2. no more missed hands in any zone; 3. false alarms on clear pictures
+at most 1 point higher; 4. under every condition (lighting, glove, sleeve, hand size, height, how much shows) at
+most 1 more miss; 5. (added after v2's closed-loop failure) no more false alarms with nobody there, over every
+other recorded moment of the 4 test jobs (2,570 pictures).
+
+| Version | What changed | Threshold | Missed (in a zone) | Missed stop | False alarm when clear | Nobody there | Update test |
+|---|---|---|---|---|---|---|---|
+| v1 | first release, 1,200 pictures | 0.2 | 28 of 1,428 | 21 of 840 | 42 of 1,572 (2.7%) | 3 of 2,570 | (first) |
+| v2 | +600 hands near the robot, dark gloves | 0.1 | 12 | 5 | 50 (3.2%) | 8 | passed rules 1-4 |
+| v3, first try | +472 "no hand" pictures of the robot in awkward poses | 0.4 | 21 | 13 | 40 (2.5%) | 2 | **failed** (rule 4: partly hidden hands 4 → 12 of 30, low hands, all hand sizes) |
+| v3, second try | same model, new tie-break (below) | 0.05 | 10 | 3 | 69 (4.4%) | 5 | **failed** (rule 3: +1.2 points) |
+| **v4** | from v3: +600 more hands near the robot; threshold on 1,200 validation pictures | 0.05 | **10** | **2** | **45 (2.9%)** | **3** | **passed rules 1-5; released and active** |
+
+**v4 in one line:** on the 3,000 test pictures, YOLO v4 + depth missed 10 of 1,428 hands in a zone, as few as
+the rule alone with perfect boxes (10: the hands hidden under the robot and the arm-only reaches), and 2 of 840
+in the stop zone (at most 0.7% at 95% confidence); with nobody there it raised 3 false alarms in 2,570 pictures,
+against v2's 8 that stalled the closed-loop job. Against v2, it misses fewer black gloves (4 → 2), low hands
+(3 → 2) and small hands (6 → 5); partly hidden hands stay at 4 of 30.
+
+Training v4: from v3's weights, 2,872 pictures (train 1,200, train_extra 600, train_extra2 600, train_negatives
+472), 10 epochs, 19.9 minutes on the M5 GPU. v3: from v2's, 2,272 pictures, 10 epochs, 22.4 minutes.
+
+### Deviation from the plan: how the threshold is chosen
+
+The confidence threshold is chosen on validation pictures, never on test pictures. v3 showed two flaws in how:
+
+- **Too few validation pictures.** With 300, v3 missed the same one hand at every threshold from 0.05 to 0.4,
+  with the same false alarms. The rule broke the tie by taking the **highest**, 0.4, just before the cliff
+  (0.5 missed 4), and on the test v3 missed 13 stop-zone hands. For a safety function that tie-break leans the
+  wrong way.
+- **A cap that didn't match the release rule.** Validation false alarms were capped at 10%, while rule 3 allows
+  only 1 point more than the version in use. Taking the lowest threshold instead then failed rule 3.
+
+Changed on 30 November, before v3's second evaluation (the tie-break) and before v4 was trained (the rest): ties
+go to the **lowest** threshold; validation is **1,200 pictures** (`val` + the new `val_extra`, from the
+training jobs); with `--current`, false alarms on clear validation pictures must stay within **half of rule 3's
+slack** above the current version's published test rate (for v4: 3.18% + 0.5 = 3.68%). The candidate's own test
+pictures play no part. There was no git commit at that point, so the procedure's files were fingerprinted with
+a timestamp before v4 was trained: `results/v4_procedure.json`.
+
+Both failed v3 results are kept: `results/evaluation_v3_first.json`, `results/release_v3_first.json` (0.4) and
+`results/evaluation_v3.json`, `results/release_v3.json` (0.05). Even on 1,200 validation pictures, v4 missed the
+same 8 hands at every threshold from 0.05 to 0.3: a larger validation set of hard cases is a known gap for the
+report.
+
+## Detector v5: the gripper false alarm (1 December 2026)
+
+**Why:** with v4 in the closed loop and nobody there, 5 of 20 jobs failed because v4 took the robot's gripper
+holding a tube for a hand (docs/where-we-are.md, 30 November).
+
+**What was done:** v3's jobs 0 to 7 were recorded again after v3's rack fix (the old recordings are kept in
+`data/jobs_oldracks/`). v4 looked at every moment of the 4 training jobs, two lighting levels each (10,336
+pictures, nobody there) and saw even a weak "hand" (score 0.01 or more) in only **39**, every one the gripper
+holding a tube. Those 39 were repeated 5 times (`train_negatives2x5`, 195 pictures: no new rendering) and v5
+was trained from v4's weights on v4's pictures plus these: 3,067 pictures, 10 epochs, 19.9 minutes on the M5
+GPU. The threshold was chosen on the 1,200 validation pictures by the procedure above: **0.1** (0.05 would
+have put false alarms on clear validation pictures above the cap, 3.36%).
+
+**The update test** (`results/release_v5.json`; rule 5 on the recorded test jobs after the rack fix, 2,671
+pictures, with v4 rerun on them: `results/nobody_test_v4_newracks.json`):
+
+| Version | Threshold | Missed (in a zone) | Missed stop | False alarm when clear | Nobody there | Update test |
+|---|---|---|---|---|---|---|
+| v4 | 0.05 | 10 of 1,428 | 2 of 840 | 45 (2.86%) | 1 of 2,671 | (in use) |
+| **v5** | 0.1 | **10** | **3** | **45 (2.86%)** | **0** (no box at all) | rules 2-5 passed; **rule 1 failed (2 → 3)** |
+
+### Deviation: v5 released although it failed rule 1 by one picture
+
+The one extra miss is `test_02467`: a hand in the stop zone with **1 pixel** showing, hidden under the robot.
+It has no true box, so the rule with perfect boxes misses it too (the perfect-box misses are test_02467,
+test_02490 and test_02874). v4 "found" it only by drawing a box (score 0.13) on the robot's own body where the
+hand was hidden: the same habit, boxes on the robot, that stopped the closed-loop jobs. v5 no longer does that
+(score 0.05 there, below its threshold). The other two stop-zone misses are the same pictures for both
+versions (test_00598, test_02377).
+
+Decision (1 December, the project owner asked for a decision between v4 and v5, accepting 2 or 3 failing
+cases): **release v5**, because it removes the false alarms that cost 5 of 20 jobs, and its one extra miss is a
+hand the camera cannot see, which no detector can be asked to find. The hidden-hand gap belongs to the camera
+placement (see the open question on a second camera), not to the model. Rule 1 itself is not changed. The
+closed-loop runs with a person reaching in are the check that this costs no safety.
+
+Numbers: `results/evaluation_v*.json`, `results/nobody_test_v*.json`, `results/release_v*.json`.

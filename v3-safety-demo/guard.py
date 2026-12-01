@@ -9,9 +9,14 @@ targets into ``data.ctrl`` and calls ``scene.step(model, data, n)``, looked up t
   same to the last bit);
 - **slow**: the tick is spread over 4 physics steps (25% speed), the targets moving a quarter of the way each
   step;
-- **hold**: the targets are set to where the arm is at that moment, so it stops at once (in about 20 ms in the
-  simulation), and physics keeps running; the call does not return until the arm may move again. Then the arm
-  eases back onto v3's path (at most 0.5 rad/s) and v3's script carries on exactly where it was paused.
+- **hold**: a controlled stop along v3's path (IEC 60204-1 stop category 2): the speed along the path eases
+  down to zero at a fixed rate (``STOP_RAMP``: 0.3 s from full speed, 0.075 s from the reduced speed), so the
+  arm brakes at about 3 m/s^2 at most (v3's fastest move is 0.88 m/s) and stays on its path, and physics keeps
+  running; at the end of the ramp the arm is held where it stands (standstill). The call does not return
+  until the arm may move again; then it eases back onto v3's path (a few millimetres away), speeding up at
+  the same rate, and v3's script carries on exactly where it was paused. Slowing down and speeding up use
+  the same ramp. (Until 30 Nov the hold set the targets to where the arm stood at once, which stopped it in
+  10 to 40 ms at up to 15 m/s^2: harder than a real arm stops, and it spilled an open tube on one job.)
 
 After each call ``data.ctrl`` again holds v3's own targets, so v3's code reads back what it wrote. Any other
 ``data`` (v3's scratch copies) passes straight through.
@@ -21,7 +26,9 @@ After each call ``data.ctrl`` again holds v3's own targets, so v3's code reads b
 - The **normal layer** (no ML) checks every arm command (each tick's joint targets): joint speed and gripper
   speed over the last 50 ms within limits, and the gripper and elbow inside the work-area box. Any breach, and
   the emergency stop, latch a **stop**: the arm holds and ``SafetyStop`` is raised out of v3's script. It
-  needs an operator's reset (``reset_stop``). Nothing from the ML side can change or skip it.
+  needs an operator's reset (``reset_stop``). Nothing from the ML side can change or skip it. This stop is
+  immediate (the targets go to where the arm is), as an emergency stop is; the arm then eases back onto v3's
+  path (at most 0.5 rad/s) after the reset.
 - The **ML layer** reads camera frames (10 a second) and asks the detector for the zone: warning gives slow,
   stop zone gives hold, and the arm carries on only after 1 s with no hand (``Behaviour``). The **watchdog**
   holds the arm whenever a frame is missing, late (older than 150 ms), frozen (its number or time not moving
@@ -40,7 +47,7 @@ import math
 import time
 from collections import deque
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import mujoco
 import numpy as np
@@ -51,6 +58,7 @@ from detector import ZONES, Detection, Frame, image_digest
 # --- settings ----------------------------------------------------------------------------------------------
 
 SLOW = 0.25  # speed in the warning zone
+STOP_RAMP = 0.3  # s for the speed along the path to go from full to zero (and back): the controlled stop
 CLEAR_FOR = 1.0  # s with no hand (and good frames) before the arm carries on
 FRAME_HZ = 10.0  # camera frames per simulated second
 MAX_FRAME_AGE = 0.15  # s: a newer frame than this must have been checked, or the arm holds
@@ -68,6 +76,11 @@ MEASURED_WINDOW = 0.01  # s the measured speeds are averaged over (one physics s
 STOPPED = 0.01  # rad/s: the arm counts as stopped when no joint turns faster than this
 STOP_WATCH = 3.0  # s: the longest a stop is timed
 CATCH_UP_SPEED = 0.5  # rad/s: easing back onto v3's path after a hold (v3's own moves go up to 0.7)
+# s the arm is given to get down to reduced speed once told to slow (its ramp-down). Measured with the speed
+# ramp: up to 0.31 s (the base joint swinging at 1.25 rad/s, the gripper at 0.64 m/s). Until it is over,
+# the arm counts as at full speed for the separation distances (``ssm.speed_of``); after it, the normal layer
+# checks the reduced speed.
+SLOW_RAMP = 0.4
 
 RUN, SLOWED, HOLD, STOP = "run", "slow", "hold", "stop"
 SPEED = {RUN: 1.0, SLOWED: SLOW, HOLD: 0.0, STOP: 0.0}
@@ -113,6 +126,13 @@ def loose(**changes) -> Limits:
 class SafetyStop(RuntimeError):
     """The normal layer stopped the arm (a limit was broken, or the emergency stop). Needs an operator's
     reset.
+    """
+
+
+class HoldTimeout(RuntimeError):
+    """The arm stayed held longer than the run allows (``Guard(max_hold=...)``): a test-run cut-off so that a
+    hold that never clears (the detector seeing a hand that isn't there while the arm stands still) ends the
+    job instead of the batch. Not a safety function.
     """
 
 
@@ -290,11 +310,19 @@ class Guard:
         latency: float = LATENCY,
         clock: Callable[[], float] = time.perf_counter,
         trace: bool = False,
+        scanner=None,
+        max_hold: float | None = None,
     ):
         self.model, self.data = model, data
         self.camera, self.detector, self.log = camera, detector, log
+        # A conventional presence sensor (the floor scanner, ``sensing.FloorScanner``): someone at the bench
+        # keeps the arm at reduced speed at most. None: no scanner.
+        self.scanner = scanner
+        self.someone_at_bench = False
         self.frame_period = 1.0 / frame_hz
         self.max_frame_age = max_frame_age
+        self.max_hold = max_hold  # s held without a break before HoldTimeout; None: no limit
+        self.hold_started = 0.0
         self.frozen_frames = frozen_frames
         self.detector_budget = detector_budget
         self.latency = latency
@@ -309,10 +337,12 @@ class Guard:
         self.behaviour = Behaviour()
         self.ml_action = RUN
         self.action = RUN
+        self.slow_since: float | None = None  # when the arm was last told to go at less than full speed
         self.fault: str | None = None
         self.applied = data.ctrl[self.act].copy()  # what the actuators are being given
         self.last = self.applied.copy()  # v3's targets at the end of the last tick
         self.progress = 0.0
+        self.s = 1.0  # the speed along v3's path being applied now (eases towards SPEED[action])
         self.holding = False
         self.resume: tuple[np.ndarray, float] | None = (
             None  # (where the arm stopped, how far back on the path)
@@ -342,6 +372,7 @@ class Guard:
         self.trace: list[tuple] | None = [] if trace else None
         self.log.append(kind="guard", t=float(data.time), action=RUN, reason="started", model=self.version)
         self._start_up()
+        self.s = SPEED[self.action]  # the arm stands still before the job starts: no ramp needed
 
     def _start_up(self) -> None:
         """The check before the job starts: one frame, judged at once.
@@ -358,6 +389,15 @@ class Guard:
         # The next frame is due so that its decision lands one frame period after this one (decisions keep
         # coming every period, the watchdog's rhythm), but no sooner than the first physics step.
         self.next_frame = t + max(self.dt, self.frame_period - self.latency)
+
+    def speed_setting(self) -> str:
+        """The speed the separation distances are sized for now: "reduced" once the arm has been told to go
+        slower than full speed for at least ``SLOW_RAMP``, else "full".
+        """
+        import ssm
+
+        slowed_for = None if self.slow_since is None else float(self.data.time) - self.slow_since
+        return ssm.speed_of(self.action, slowed_for)
 
     @property
     def version(self) -> str:
@@ -382,11 +422,18 @@ class Guard:
                 self._latch(f"normal layer: {why}")
         while True:
             self._sense()
-            s = SPEED[self.action]
-            if s == 0.0:
+            if self.action == STOP:  # the normal layer's stop: immediate
+                self.s = 0.0
                 self._hold_step()
                 if self.normal.latched:
                     raise SafetyStop(self.normal.latched)
+                continue
+            self._ramp()
+            s = self.s
+            if s <= 0.0:
+                # The controlled stop's ramp is over: held where the arm stands (it lags its targets a little,
+                # and would otherwise creep the last centimetres into them).
+                self._hold_step()
                 continue
             if self.resume is not None:
                 # Back from a hold: ease from where the arm stopped onto v3's path before v3's script carries
@@ -417,18 +464,27 @@ class Guard:
         self.last = desired
         d.ctrl[self.act] = desired  # v3 reads back the targets it wrote
 
+    def _ramp(self) -> None:
+        """Move the speed along the path towards what the action asks, by at most one step of the ramp."""
+        target = SPEED[self.action]
+        step = self.dt / STOP_RAMP
+        self.s = min(target, self.s + step) if self.s < target else max(target, self.s - step)
+
     def _hold_step(self) -> None:
         """One physics step with the arm held where it is (the gripper keeps its last command: a held tube
         stays held).
         """
         if not self.holding:
             self.holding = True
+            self.hold_started = float(self.data.time)
             self.applied = self.applied.copy()
             self.applied[:6] = self.data.qpos[self.joints]
         self.resume = None
         self.data.ctrl[self.act] = self.applied
         self._physics()
         self.held_steps += 1
+        if self.max_hold is not None and self.data.time - self.hold_started > self.max_hold:
+            raise HoldTimeout(f"held {self.data.time - self.hold_started:.0f} s without a break")
 
     def hold(self, seconds: float) -> None:
         """Keep the simulation running with the arm held (after a SafetyStop, to see it come to rest)."""
@@ -478,6 +534,16 @@ class Guard:
         elif tool > self.normal.limits.tool_speed * MEASURED_MARGIN:
             limit_tool = self.normal.limits.tool_speed * MEASURED_MARGIN
             self._latch(f"normal layer: gripper measured at {tool:.2f} m/s (limit {limit_tool:.2f})")
+        elif (
+            self.slow_since is not None
+            and self.data.time - self.slow_since > SLOW_RAMP
+            and tool > SLOW * self.normal.limits.tool_speed * MEASURED_MARGIN
+        ):
+            # Safety-rated reduced speed: the separation distances at reduced speed count on it.
+            limit_tool = SLOW * self.normal.limits.tool_speed * MEASURED_MARGIN
+            self._latch(
+                f"normal layer: gripper measured at {tool:.2f} m/s at reduced speed (limit {limit_tool:.2f})"
+            )
 
     # --- the operator's buttons ----------------------------------------------------------------------------
 
@@ -514,6 +580,11 @@ class Guard:
                 self.next_frame = t + self.frame_period
             self.frame_no += 1
             self.pending.append((t + self.latency, self.frame_no, self._capture()))
+        if self.scanner is not None:
+            here = bool(self.scanner.tripped(t))
+            if here != self.someone_at_bench:
+                self.someone_at_bench = here
+                self.log.append(kind="scanner", t=t, event="on" if here else "off", reason="floor scanner")
         while self.pending and self.pending[0][0] <= t + 1e-9:
             _, number, captured = self.pending.popleft()
             self._frame(t, number, captured)
@@ -526,9 +597,16 @@ class Guard:
         error, to be handled then (the fault shows when the frame's answer was due).
         """
         try:
-            return self.camera.capture(self.model, self.data, self.frame_no)
+            frame = self.camera.capture(self.model, self.data, self.frame_no)
         except Exception as e:  # noqa: BLE001 - any camera failure is a fault, never a crash of the guard
             return e
+        if isinstance(frame, Frame):
+            # Speed and separation monitoring: the robot's outline from its joint readings, and the speed
+            # setting the arm has, at the moment the frame is taken.
+            import ssm
+
+            frame = replace(frame, robot=ssm.robot_points(self.model, self.data), speed=self.speed_setting())
+        return frame
 
     def _frame(self, t: float, number: int, frame) -> None:
         if isinstance(frame, Exception):
@@ -564,6 +642,9 @@ class Guard:
         self.ml_action = self.behaviour.update(t, det.zone)
         action = self._effective(self.ml_action)
         extra = {"boxes": [[round(float(v), 1) for v in b] for b in det.boxes]} if det.boxes else {}
+        if det.distance is not None:
+            extra.update(gap=round(float(det.distance), 4) if math.isfinite(det.distance) else None)
+            extra.update(speed=frame.speed)
         self.log.append(
             kind="detector",
             t=t,
@@ -645,6 +726,8 @@ class Guard:
             return STOP
         if self.fault:
             return HOLD
+        if self.someone_at_bench and ml_action == RUN:
+            return SLOWED
         return ml_action
 
     def _set_action(self, t: float, reason: str) -> None:
@@ -661,6 +744,10 @@ class Guard:
         if SPEED[new] > 0.0 and self.holding:
             self.holding = False
             self.resume = (self.applied.copy(), 0.0)
+        if new == RUN:
+            self.slow_since = None
+        elif self.slow_since is None:
+            self.slow_since = t
         self.action = new
 
     def summary(self) -> dict:
@@ -734,11 +821,15 @@ def replay(entries: list[dict], clear_for: float = CLEAR_FOR) -> list[str]:
     """Rebuild every logged decision from the log's own zones and events; return where they disagree."""
     b = Behaviour(clear_for)
     latched = False
+    at_bench = False
     wrong = []
     for e in entries:
         kind = e.get("kind")
         if kind == "normal":
             latched = e.get("event") == "stop"
+            continue
+        if kind == "scanner":
+            at_bench = e.get("event") == "on"
             continue
         zone = e.get("zone")
         if zone is None:
@@ -746,6 +837,8 @@ def replay(entries: list[dict], clear_for: float = CLEAR_FOR) -> list[str]:
         action = b.update(e["t"], zone)
         if zone == FAULT:
             action = HOLD
+        elif at_bench and action == RUN:
+            action = SLOWED
         if latched:
             action = STOP
         if action != e.get("action"):

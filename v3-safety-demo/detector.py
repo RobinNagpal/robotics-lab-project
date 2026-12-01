@@ -45,6 +45,10 @@ class Frame:
     truth: dict[str, Any] | None = field(default=None, compare=False)
     camera: str = "overhead"
     depth: np.ndarray | None = field(default=None, compare=False)  # metres per pixel, for an RGB-D camera
+    # Added by the guard when the frame is taken (speed and separation monitoring, ``ssm.py``): the robot's
+    # outline from its joint readings at that moment, and the speed setting the arm had ("full" or "reduced").
+    robot: np.ndarray | None = field(default=None, compare=False)
+    speed: str = "full"
 
 
 @dataclass(frozen=True)
@@ -55,6 +59,8 @@ class Detection:
     # Where the hands were found, (x0, y0, x1, y1) pixels each: logged with the decision, so a reviewer can
     # see what the zone was based on. Empty for the perfect detector.
     boxes: tuple = field(default=(), compare=False)
+    # With speed and separation monitoring: the hand's smallest gap to the robot, m (logged; None otherwise).
+    distance: float | None = field(default=None, compare=False)
 
 
 class Detector(Protocol):

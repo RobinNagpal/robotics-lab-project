@@ -13,7 +13,14 @@ judged by a detector.
   turns each box and the depth inside it into a zone. Built only from registry-approved bytes and settings.
 - ``perfect_detector()``: the baseline, the zone straight from the truth.
 
-The zones are the fixed ones in ``zones.py``: stop closer than 0.85 m to the arm's base, warning to 1.15 m.
+Two rules turn a hand into a decision (``rule``):
+
+- ``"ssm"``, speed and separation monitoring (``ssm.py``): by the hand's gap to the robot as it is now,
+  against ISO/TS 15066's protective separation distance for the arm's speed setting. The closed-loop runs use
+  it.
+- ``"fixed"``: the fixed zones in ``zones.py`` (stop closer than 0.85 m to the arm's base, warning to 1.15 m).
+  The picture tests (``evaluate.py``, ``nobody_scan.py``) keep it, so every detector version is measured the
+  same way.
 """
 
 from __future__ import annotations
@@ -29,6 +36,7 @@ from centrifuge_scene import scene
 import box_zone
 import cameras
 import hand
+import ssm
 import zones
 from detector import CLEAR, Detection, Frame, PerfectDetector
 
@@ -38,6 +46,14 @@ NEAR = 1.0  # m: the gap to the robot is measured while the person comes this cl
 # fingers) moves faster than this. Below it the robot is at a standstill in all but name (braking, or settling
 # by a few millimetres). Every contact's robot speed is recorded as well, whichever side of this it falls.
 MOVING = 0.01
+ZONE_RANK = {"clear": 0, "warning": 1, "stop": 2}
+# The person walks up to the bench before reaching, through the floor scanner's strip in front of it
+# (``FloorScanner``): 1 m deep at ISO 13855's walking speed, 1.6 m/s, so they are in it 0.625 s before their
+# hand can start.
+WALK_SPEED = 1.6  # m/s
+SCANNER_DEPTH = 1.0  # m: the floor strip the scanner watches, in front of the bench (and its sides)
+WALK_UP = SCANNER_DEPTH / WALK_SPEED  # s
+SCANNER_RESPONSE = 0.1  # s: a safety laser scanner's response time (typical: 60 to 100 ms)
 RGB_NOISE = 2.0  # standard deviation of the colour noise, in 0-255 steps
 DEPTH_NOISE = 0.002  # m, standard deviation of the depth noise (a good time-of-flight camera at 2 m)
 
@@ -54,6 +70,7 @@ class Visit:
     look: dict
     deepest: str = CLEAR  # the most serious zone the person was in (truth)
     reach: float = float("inf")  # the closest the person came to the arm's base, m
+    separation: float = float("inf")  # with "ssm": the closest the person came to the robot's outline, m
     gap: float = float("inf")  # the smallest gap to the robot, m
     gap_moving: float = float("inf")  # the smallest gap to the robot while it was moving, m
     contact_moving: int = 0  # 10 ms samples touching the robot while it moved (faster than MOVING)
@@ -68,7 +85,7 @@ class Visit:
         out = {k: v for k, v in self.__dict__.items()}
         out["contact_speed"] = round(out["contact_speed"], 4)
         out["hand_speed"] = round(out["hand_speed"], 3)
-        for k in ("reach", "gap", "gap_moving"):
+        for k in ("reach", "separation", "gap", "gap_moving"):
             out[k] = None if not np.isfinite(out[k]) else round(out[k], 4)
         if self.entered_stop is not None and self.stopped is not None:
             out["stop_after"] = round(self.stopped - self.entered_stop, 3)
@@ -92,8 +109,19 @@ class Person:
         pause: tuple[float, float] = (6.0, 20.0),
         goals: tuple[str, ...] | None = None,
         reaches: bool = True,
+        rule: str = "fixed",
+        walk_up: bool = False,
     ):
         self.rng = rng
+        self.rule = rule
+        # walk_up=True: the person walks into the floor scanner's strip ``WALK_UP`` s before each reach, and
+        # out again after it. False: the hand appears at the bench's edge (the runs before 30 Nov).
+        self.walk_up = walk_up
+        self.arrived: float | None = None  # when the person stepped into the strip for the reach due next
+        self.at_bench: list[list[float]] = []  # [stepped in, stepped out] (inf while still there)
+        # With "ssm": the arm's speed setting now ("full" or "reduced"), for the truth of which zone the
+        # person is in. Set by whoever made the guard.
+        self.speed = lambda: ssm.FULL
         self.pause = pause
         self.goals = goals
         # reaches=False: nobody comes (runs that check the feature leaves a job alone with nobody there).
@@ -111,9 +139,19 @@ class Person:
         self.steps = 0
         hand.place(model, data, None, np.array([1.0, 0, 0, 0]))
 
+    def present(self, t: float) -> bool:
+        """Whether the person stands in the floor strip in front of the bench at time ``t``."""
+        return any(a <= t < b for a, b in self.at_bench)
+
     def before_physics(self, model: mujoco.MjModel, data: mujoco.MjData) -> None:
         t = float(data.time)
+        if self.walk_up and self.reach is None and self.arrived is None and t >= self.next_start:
+            # The person steps into the scanner's strip; the reach starts when they get to the bench.
+            self.arrived = t
+            self.at_bench.append([t, float("inf")])
+            self.next_start = t + WALK_UP
         if self.reach is None and t >= self.next_start:
+            self.arrived = None
             look = hand.Look.draw(self.rng)
             hand.set_look(model, look)
             goal = str(self.rng.choice(self.goals)) if self.goals else None
@@ -128,6 +166,8 @@ class Person:
             self.visits.append(self.visit)
             self.reach, self.visit = None, None
             self.next_start = t + float(self.rng.uniform(*self.pause))
+            if self.walk_up and self.at_bench:
+                self.at_bench[-1][1] = t + WALK_UP  # walks back out of the strip
             return
         hand.place(model, data, wrist, self.reach.quat())
         self.steps += 1
@@ -139,12 +179,18 @@ class Person:
         truth = zones.truth(model, data)
         if not truth.visible:
             return
-        if truth.zone > {"clear": 0, "warning": 1, "stop": 2}[v.deepest]:
-            v.deepest = zones.ZONE_NAMES[truth.zone]
+        if self.rule == "ssm":
+            sep = ssm.distance(zones.person_points(model, data), ssm.robot_points(model, data))
+            v.separation = min(v.separation, sep)
+            zone = ssm.zone(sep, self.speed())
+        else:
+            zone = zones.ZONE_NAMES[truth.zone]
+        if ZONE_RANK[zone] > ZONE_RANK[v.deepest]:
+            v.deepest = zone
         v.reach = min(v.reach, truth.reach)
         speed = self.robot_speed(model, data)
         moving = speed > MOVING
-        if truth.zone == zones.Zone.STOP and v.entered_stop is None:
+        if zone == "stop" and v.entered_stop is None:
             v.entered_stop = t
         if v.entered_stop is not None and v.stopped is None and not moving:
             v.stopped = t
@@ -188,6 +234,25 @@ class Person:
             self.visit = None
 
 
+# --- the floor scanner -------------------------------------------------------------------------------------
+
+
+class FloorScanner:
+    """A safety laser scanner near the floor, watching a strip ``SCANNER_DEPTH`` deep in front of the bench.
+
+    Conventional (no ML), as used in real cells: it sees legs, any legs, and reports "someone at the bench"
+    ``SCANNER_RESPONSE`` s after they step in (and after they step out). The guard then keeps the arm at
+    reduced speed, so that by the time a hand can reach the bench the smaller reduced-speed distance applies.
+    """
+
+    def __init__(self, person: Person, response: float = SCANNER_RESPONSE):
+        self.person = person
+        self.response = response
+
+    def tripped(self, t: float) -> bool:
+        return self.person.present(t - self.response)
+
+
 # --- the camera ---------------------------------------------------------------------------------------------
 
 
@@ -208,8 +273,12 @@ class SafetyCamera:
     def capture(self, model: mujoco.MjModel, data: mujoco.MjData, number: int) -> Frame:
         points = self.person.points(model, data)
         zone, reach = zones.zone_of_points(points)
-        self.last_distance = None if not np.isfinite(reach) else round(reach, 4)
-        truth = {"hand": points, "arm": None, "zone": zone, "reach": reach}
+        separation = ssm.distance(points, ssm.robot_points(model, data))
+        if self.person.rule == "ssm":
+            self.last_distance = None if not np.isfinite(separation) else round(separation, 4)
+        else:
+            self.last_distance = None if not np.isfinite(reach) else round(reach, 4)
+        truth = {"hand": points, "arm": None, "zone": zone, "reach": reach, "separation": separation}
         image = depth = None
         if self.render:
             if self._rgb is None:
@@ -236,9 +305,33 @@ class SafetyCamera:
 # --------------------------------------------------------------------------------------------
 
 
-def perfect_detector() -> PerfectDetector:
-    """The baseline: the zone straight from the simulation's truth, with the fixed zones."""
+def perfect_detector(rule: str = "fixed"):
+    """The baseline: the zone straight from the simulation's truth (every point of the person's arm and
+    hand).
+    """
+    if rule == "ssm":
+        return PerfectSsmDetector()
     return PerfectDetector(zones.zone_of_points)
+
+
+class PerfectSsmDetector:
+    """The truth with speed and separation monitoring: the person's true gap to the robot's outline."""
+
+    version = PerfectDetector.version
+
+    def detect(self, frame: Frame) -> Detection:
+        if frame.truth is None or frame.robot is None:
+            raise ValueError("needs a frame with the truth and the robot's outline")
+        gap = ssm.distance(frame.truth.get("hand"), frame.robot)
+        return Detection(ssm.zone(gap, frame.speed), 1.0, self.version, distance=gap)
+
+
+def true_zone(frame: Frame) -> str | None:
+    """The zone the person is truly in for this frame, by the same rule the frame is judged by."""
+    truth = frame.truth or {}
+    if frame.robot is not None and "separation" in truth:
+        return ssm.zone(truth["separation"], frame.speed)
+    return truth.get("zone")
 
 
 class YoloDetector:
@@ -249,9 +342,12 @@ class YoloDetector:
     the zone, or 1 when no hand was found.
     """
 
-    def __init__(self, blob: bytes, version: str, settings: dict, device: str = "mps"):
+    def __init__(self, blob: bytes, version: str, settings: dict, device: str = "mps", rule: str = "fixed"):
         from ultralytics import YOLO
 
+        if rule not in ("fixed", "ssm"):
+            raise ValueError(f"unknown rule {rule!r}")
+        self.rule = rule
         self.version = version
         self.device = device
         self.threshold = float(settings["threshold"])
@@ -285,6 +381,8 @@ class YoloDetector:
         if frame.image is None:
             raise ValueError("the trained detector needs a picture")
         boxes, confs = self._predict(frame.image)
+        if self.rule == "ssm":
+            return self._detect_ssm(frame, boxes, confs)
         if not boxes:
             return Detection(CLEAR, 1.0, self.version)
         found = []
@@ -303,12 +401,31 @@ class YoloDetector:
             boxes=tuple(tuple(float(v) for v in b) for b in boxes),
         )
 
+    def _detect_ssm(self, frame: Frame, boxes: list, confs: list) -> Detection:
+        """Each hand box -> its points in space (from depth) -> the smallest gap to the robot's outline."""
+        if frame.robot is None:
+            raise ValueError("speed and separation monitoring needs the robot's outline in the frame")
+        boxes_out = tuple(tuple(float(v) for v in b) for b in boxes)
+        if not boxes:
+            return Detection(CLEAR, 1.0, self.version, distance=float("inf"))
+        best, score = float("inf"), 1.0
+        for box, conf in zip(boxes, confs, strict=True):
+            pts = np.zeros((0, 3))
+            if frame.depth is not None:
+                pts = box_zone.depth_points(self.cam_model, self.cam_data, box, frame.depth)
+            if len(pts) == 0:  # no depth inside the box: the hand could be anywhere along its rays
+                pts = box_zone.frustum_points(self.cam_model, self.cam_data, box)
+            gap = ssm.distance(pts, frame.robot)
+            if gap < best:
+                best, score = gap, float(conf)
+        return Detection(ssm.zone(best, frame.speed), score, self.version, boxes=boxes_out, distance=best)
 
-def yolo_builder(device: str = "mps"):
+
+def yolo_builder(device: str = "mps", rule: str = "fixed"):
     """The ``build`` for ``detector.load``: approved bytes, version and settings -> a ``YoloDetector``."""
 
     def build(blob: bytes, version: str, settings: dict) -> YoloDetector:
-        return YoloDetector(blob, version, settings, device=device)
+        return YoloDetector(blob, version, settings, device=device, rule=rule)
 
     return build
 
@@ -329,7 +446,7 @@ class DisagreementRecorder:
 
     def detect(self, frame: Frame) -> Detection:
         det = self.inner.detect(frame)
-        truth = (frame.truth or {}).get("zone")
+        truth = true_zone(frame)
         if truth is not None and det.zone != truth:
             self.disagreements += 1
             if len(self.saved) < self.limit and frame.image is not None:

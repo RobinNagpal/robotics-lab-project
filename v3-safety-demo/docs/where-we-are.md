@@ -1,103 +1,147 @@
-# Where we are (Friday 27 November 2026, evening)
+# Where we are (Tuesday 1 December 2026)
 
-A note to pick up from on Monday 30 November. The details are in the other docs; this page says what is done,
-what is waiting, and exactly what to run next.
+A note to pick up from. The details are in the other docs; this page says what is done, what is waiting, and
+what to do next.
 
 ## In one paragraph
 
-Phases 1 to 3 of [steps.md](steps.md) are done except one step. The person, the RGB-D safety camera and the YOLO
-hand detector (Track A) are joined with the safety layer (Track B) and run inside v3's real jobs. With the
-perfect detector the joined system works: 93 reaches by a person on the 4 test jobs, the arm stopped within
-0.20 s every time, no contact while the robot moved, every job balanced. With the trained detector, the closed
-loop found that YOLO v2 can take the robot's own gripper for a dark glove and hold a job for good. The fix is
-ready but not trained: **v3 of the detector, waiting for a go-ahead to train (about 18 minutes).**
+The safety feature is built the way a real collaborative cell would be: **speed and separation monitoring**
+(ISO/TS 15066) stops the arm by the hand's distance to the robot as it is now, a hold is a **controlled stop**,
+and a **floor scanner** (non-ML) slows the arm before someone can reach the bench. On 1 December the hand
+detector was updated to **YOLO v5**, which no longer takes the robot's own gripper (holding a tube) for a hand.
+With a person reaching in on the 4 test jobs **the robot never touched them while moving**, and with nobody
+there **19 of 20 jobs finish as in plain v3** (the 20th, seed 13, fails in plain v3 too).
 
-## What is done
+## What was done on 1 December
 
-| Part | State | Numbers | Doc |
-|---|---|---|---|
-| Person, zones, safety camera (phase 1, A) | done | the safety camera sees 100% of both zones | [camera-check.md](camera-check.md) |
-| Safety layer (phase 1, B) | done | 51 unit tests at the time; all faults caught | [safety-layer.md](safety-layer.md) |
-| Dataset + detector v1 (phase 2) | done | missed 21 of 840 stop-zone hands; false alarm on 2.7% of clear pictures | [detector-results.md](detector-results.md) |
-| Depth camera + fixed rule | done | without depth, false alarms on 36% of clear pictures | [detector.md](detector.md) |
-| Tracks joined (phase 3) | done | fixed zones; person, camera, YOLO plug into the guard (`sensing.py`) | [integration.md](integration.md) |
-| Track B's simplifications closed | done | 0.1 s detection delay + start-up check; measured-speed limits; signed log; signed registry with settings | [integration.md](integration.md) |
-| Detector v2 | released (registry) | missed 5 of 840 stop-zone hands; passed the update test (rules 1 to 4) | [integration.md](integration.md) |
-| 20 v3 jobs, guard on, nobody there | done | identical to plain v3 on 20 of 20; never slowed or held; 19 of 20 balanced (seed 11 is v3's own failure) | [integration.md](integration.md) |
-| Test jobs 4 to 7, a person, perfect detector | done | 93 reaches (40 into the stop zone); 0 contacts while moving; closest 13 cm; 4 of 4 balanced | [integration.md](integration.md) |
-| Closed loop with YOLO v2 | **failed, explained** | v2 boxed the robot's gripper; the arm held 236 s; job unfinished | [integration.md](integration.md#the-closed-loop-failure-with-yolo-v2) |
-| False alarms with nobody there (new test) | done | v1: 3, v2: 8 of 2,570 pictures | `results/nobody_test_v*.json` |
-| Release rule 5 (nobody false alarms) | committed before v3 | under it, v2 would not have replaced v1 | `release_check.py` |
-| Hard negatives for v3 | mined | 472 pictures with no hand (the robot in awkward poses) | `data/hands/images/train_negatives/` |
+| Part | Result | Doc |
+|---|---|---|
+| v3's jobs 0-7 recorded again after the rack fix | same outcomes as before; old recordings kept in `data/jobs_oldracks/` | README |
+| Hard pictures mined with v4 | v4 saw a weak "hand" in 39 of 10,336 nobody pictures of the training jobs, all the gripper holding a tube; repeated 5 times | [detector-results.md](detector-results.md#detector-v5-the-gripper-false-alarm-1-december-2026) |
+| **Detector v5** (from v4's weights, 10 epochs, 20 min) | 0 false alarms with nobody there (v4: 1 of 2,671); rules 2-5 passed; **rule 1 failed by one picture** (stop-zone misses 2 → 3 of 840), a hand with 1 pixel showing that the rule misses even with perfect boxes | [detector-results.md](detector-results.md#deviation-v5-released-although-it-failed-rule-1-by-one-picture) |
+| v5 released by documented deviation | approved and active in the signed registry (threshold 0.1); v4 kept for rollback | same |
 
-All 82 tests pass (`pixi run python -m pytest tests`, about 40 s); the code passes ruff.
+## The latest runs (YOLO v5, separation monitoring, the floor scanner, v3's rack fix)
 
-## Waiting for a decision
+**Nobody there, all 20 jobs** (`results/nobody_yolo_v5_20/`):
 
-1. **Train detector v3** (asked, not yet answered). From v2, on 2,272 pictures (1,200 + 600 + the 472 hard
-   negatives), 10 epochs, about 18 minutes on the Mac's GPU.
+| | v4 (30 Nov) | **v5** |
+|---|---|---|
+| Loaded and balanced | 14 of 20 | **19 of 20** (seed 13 is v3's own Step 3 overfill) |
+| Jobs failed by false stops on the gripper | 5 (seeds 3, 7, 8, 15, 19) | **0** |
+| Jobs stuck by a false hand | 3 | **0** |
 
-## Next steps, in order (Monday)
+18 jobs match plain v3 exactly; seeds 8 and 12 had one short stop (1.5 s) and finish 0.1 to 0.4 s apart from v3.
 
-Run from `v3-safety-demo/`. Keep to 2 workers per job (4 cores in all); say before any job over 10 minutes.
+**A person reaching in, test jobs 4 to 7** (`results/person_yolo_v5/`): 96 reaches, **0 touches while the robot
+moved**, logs verify and decisions replay. **3 of 4 balanced** (v4: 2 of 4; seed 4 is now seated). Seed 7 was
+ended by the normal layer: about 2 s after a slow-down ended, v3 asked joint 3 for 1.75 rad/s (limit 1.6); the
+arm's measured speeds stayed below 0.84 rad/s. Likely the catch-up after a slow-down asking for one big step;
+not investigated (left open on 1 December: availability, not safety).
 
-```bash
-# 1. Train v3 (about 18 min, GPU) -- after the go-ahead
-pixi run python train_yolo.py --name v3 --epochs 10 --train train train_extra train_negatives \
-    --weights runs/v2/weights/best.pt
+93 tests pass (`pixi run python -m pytest tests`); ruff is clean.
 
-# 2. The update test, rules 1 to 5 (about 3 min)
-pixi run python evaluate.py --weights runs/v3/weights/best.pt --name v3
-cp runs/v3/weights/best.pt models/hand_v3.pt
-#    (approve it first under a temporary name, or scan with the weights directly; see the note below)
-pixi run python nobody_scan.py --version v3 --jobs 4 5 6 7 --name test_v3
-pixi run python release_check.py results/evaluation_v2.json results/evaluation_v3.json \
-    --nobody results/nobody_test_v2.json results/nobody_test_v3.json --out results/release_v3.json
+## Next steps
 
-# 3. If it passes: approve and activate v3 in the signed registry (threshold from evaluation_v3.json)
-pixi run python registry.py models/registry.json approve models/hand_v3.pt v3 \
-    --note "update: +472 hard negatives (the robot's gripper); passed rules 1-5" --threshold <T> --imgsz 640
-pixi run python registry.py models/registry.json activate v3
+1. **The next phase:** the manufacturer file, the 3 test packages, the sample report and the short video
+   ([test-plan.md](test-plan.md) is written).
+2. Open, not blocking: seed 7's speed stop after a slow-down (above); [separation.md](separation.md)'s results
+   still show the runs before the rack fix (`*_oldracks`).
 
-# 4. The closed loop with YOLO v3: a person on the 4 test jobs, then nobody on all 20 (about 25 + 60 min)
-pixi run python run_guarded.py --hand person --detector yolo --seeds 4 5 6 7 --name person_yolo_v3
-pixi run python run_guarded.py --hand none --detector yolo --name nobody_yolo_v3_20
-```
+## Open questions (not blocking)
 
-Note on step 2: `nobody_scan.py` loads a version through the registry, so v3 has to be in the registry to be
-scanned. Either approve it (without activating) before the scan and revoke it if it fails, or add a
-`--weights` option to the scan for candidates. The second is cleaner: a candidate should not enter the
-registry before it passes.
-
-Then, for the closed-loop results with YOLO v3, compare against the perfect detector's run
-(`results/person_perfect/`): contacts while moving, time to stop, false holds, jobs balanced. Write them into
-[integration.md](integration.md) and [detector-results.md](detector-results.md) (v2 and v3 sections are still
-to write there), and update this page.
-
-## Open questions (for later, not blocking)
-
-- **Zone sizing.** The stop zone ends at the arm's reach. From a hand entering it to the arm standing still
-  takes up to 0.20 s; ISO 13855 sizing would make the whole bench a stop zone. The better design is speed and
-  separation monitoring (ISO/TS 15066): stop by the hand's distance to where the robot is now, which the depth
-  camera makes possible. A design decision, written up in [integration.md](integration.md#still-open).
-- **v3 (the centrifuge project) is 19 of 20 today, not 20 of 20.** Seed 11 fails in Step 4 in plain v3 too ("no
-  tube stands at [0.23 0.39]"); v3's saved results predate its Step 3 changes of 24 November. PR #8's
-  description and v3's docs still say 20 of 20.
-- **Holding at awkward moments** (mid-pour; a long false hold) costs availability, never safety. Worth a rule
-  later, such as "tilt the tube back upright when held mid-pour" (a v3 decision).
-- Later phases (manufacturer file, Packages 1 to 3, report, video) are to be done separately, as agreed.
+- **Holding at awkward moments** (mid-pour, mid-insert) costs jobs, never safety. A rule such as "finish
+  seating the tube, or tilt it back upright, before holding" would be a v3 decision.
+- **The camera's view near the bench's edge:** 16 of 78 reaches had the hand already inside the reduced-speed
+  stop distance when it first appeared, and v5's one extra missed picture is a hand hidden under the robot.
+  None touched; a wider view or a second camera would close it.
 
 ## State of the machine and the repo
 
-- **Branch `v3-safety-demo`**, local only (30 commits on top of `main`, not pushed). Made from
-  `v3-centrifuge-loading`, whose own work is pushed to PR #8.
-- **Worktree** `../robotics-lab-project-guard` (branch `v3-safety-demo-guard`) was Track B's; its work is merged.
-  It can be removed: `git worktree remove ../robotics-lab-project-guard`.
-- **Not in git, on this Mac only** (remade by the scripts in the README, except the key):
-  - `keys/safety.key`: the secret key that signs the log and the registry. **Without it the registry and the
-    logs can't be verified or changed**; keep it, and don't commit it.
-  - `models/hand_v1.pt`, `hand_v2.pt` (the registry holds their fingerprints), `runs/` (training output).
-  - `data/jobs/` (8 recorded v3 jobs, 19 MB), `data/hands/` (all pictures: train, train_extra,
-    train_negatives, val, test; about 430 MB).
-  - Raw run logs and example pictures under `results/` (summaries are committed).
+- **Branch `v3-safety-demo`** (PR #9 into `v3-centrifuge-loading`), with v3's rack fix (commit caae490)
+  brought in.
+- **Registry** (`models/registry.json`): v5 approved (threshold 0.1, imgsz 640) and active; v4 kept.
+- **Not in git, on this Mac only**: `keys/safety.key` (signs the log and the registry: keep it, never commit
+  it), `models/hand_v*.pt`, `runs/`, `data/jobs/`, `data/jobs_oldracks/`, `data/hands/`, raw run logs under
+  `results/`.
+
+---
+
+# Before: 30 November 2026
+
+## What was done on 30 November
+
+| Part | Result | Doc |
+|---|---|---|
+| Speed and separation monitoring (`ssm.py`) | stop at 1.92 m from the robot's outline at full speed, 0.82 m at reduced speed; slow at 2.12 m | [separation.md](separation.md) |
+| Controlled stop (IEC 60204-1 category 2) | stops in 0.32 s from full speed (allowed 0.35 s); the hard stop had spilled a tube | [separation.md](separation.md#the-controlled-stop) |
+| Reduced speed checked by the normal layer | after a 0.4 s ramp-down | [separation.md](separation.md#two-speeds-and-which-one-counts) |
+| Floor scanner + person walking up | fixed the one touch YOLO v4 had without it | [separation.md](separation.md#the-floor-scanner-someone-walking-up-to-the-bench) |
+| Detector v3 | failed the update test twice; the threshold procedure was flawed (documented deviation) | [detector-results.md](detector-results.md) |
+| **Detector v4** | missed 10 of 1,428 zone hands on the test set; 3 false alarms in 2,570 nobody pictures; passed rules 1-5; **released and active** | [detector-results.md](detector-results.md) |
+| v3 rack fix brought in (v3 commit caae490, not committed here) | v3's racks fixed to the table; v3's own whole run 19 of 20 | v3's docs |
+| Test-run cut-off (`run_guarded.py --max-hold`, default 120 s) | a hold that never clears ends the job instead of stalling the batch; results saved as each job finishes | `run_guarded.py` |
+
+93 tests pass (`pixi run python -m pytest tests`, about 50 s); ruff is clean.
+
+## The latest runs (YOLO v4, the new rule, the floor scanner, v3's rack fix)
+
+**A person reaching in, test jobs 4 to 7** (`results/person_yolo_v4_scanner/`):
+
+- 109 reaches, **0 touches while the robot moved**, every stop within the time the distances assume;
+  logs verify and decisions replay.
+- **2 of 4 jobs balanced.** Seeds 4 and 7 left a tube not pushed fully into the rotor (seed 4: two tubes 25 mm
+  high and about 70 g spilled; seed 7: one tube 7 mm high). The robot's own camera check caught both and
+  reported "NOT done". Likely cause: a stop or slow-down while pushing an open tube in. Not yet confirmed: the
+  trace doesn't mark which step the robot is on.
+
+**Nobody there, all 20 jobs** (seeds 0-6: `results/nobody_yolo_v4_20/`, printout in `run_seeds_0_to_5.out`,
+seed 6's line lost but its log has no stops; seeds 7-19: `results/nobody_yolo_v4_rest/`):
+
+| Result | Jobs | Seeds |
+|---|---|---|
+| Job done as in plain v3 (some 0.1 mm / 0.1 s differences) | 14 | 0, 1, 2, 4, 5, 6, 9, 10, 11, 12, 14, 16, 17, 18 |
+| Fails in plain v3 too (its own Step 3 overfill) | 1 | 13 |
+| **Failed because of false stops on the gripper** | **5** | 3, 7, 8, 15, 19 |
+
+- Every false stop was the detector seeing a "hand" 11 to 13 cm from the point between the fingers, which is
+  where the held tube is, mostly late in the job (loading the rotor).
+- Seeds 7, 8, 19: **stuck**. The false hand stops the arm, the arm stands still, the camera sees the same
+  picture, so the detector repeats the mistake. Ended by the 2-minute cut-off.
+- Seed 15: a 57 s false stop mid-rotor, after which v3's next move failed ("no clear finger turn at hole 0").
+- Seed 3: short false stops (6.6 s) during pouring changed the fills; unbalanced.
+
+## Next steps (to decide tomorrow)
+
+1. **The gripper false alarm** (the biggest problem now). Two choices:
+   - fix it: a new dataset of the gripper holding tubes with no hand there (hard negatives from these exact
+     moments: the disagreement pictures are saved under each run's `disagreements_seed*`), train v5 (report
+     the dataset and wait for the go-ahead), the update test, then re-run the person and nobody jobs. About
+     half a day of machine time.
+   - or keep it as a documented finding for the report: safe, but it costs availability, and by how much.
+2. **Seeds 4 and 7 tubes not seated.** Re-run seed 4 alone with tube tracking to see which stop happened while
+   pushing which tube in (about 15 minutes). Probably related to point 1 and to the open question below.
+3. **Update the docs** with the rack-fix runs: [separation.md](separation.md)'s results still show the runs
+   before the rack fix (`*_oldracks`); [integration.md](integration.md).
+4. **Review and commit** (the user reviews first). Do not commit `keys/safety.key`.
+5. Then the next phase, in a separate session: the manufacturer file, the 3 test packages, the sample report
+   and the short video ([test-plan.md](test-plan.md) is written).
+
+## Open questions (not blocking)
+
+- **Holding at awkward moments** (mid-pour, mid-insert) costs jobs, never safety. A rule such as "finish
+  seating the tube, or tilt it back upright, before holding" would be a v3 decision.
+- **The camera's view near the bench's edge:** 16 of 78 reaches had the hand already inside the reduced-speed
+  stop distance when it first appeared. None touched; a wider view or a second camera would close it.
+- **v3's recorded jobs are stale** after the rack fix (4,132 against 4,118 state values): re-run
+  `record_jobs.py` before using `nobody_scan.py` or `dataset.py` again (needed for v5).
+
+## State of the machine and the repo
+
+- **Branch `v3-safety-demo`**: 30 commits on `main`, in step with `origin/v3-safety-demo`. **All of 30
+  November's work is uncommitted**, including the 11 v3 files of the rack fix (checked out from
+  `v3-centrifuge-loading`, commit caae490).
+- **Registry** (`models/registry.json`): v4 approved (threshold 0.05, imgsz 640) and active.
+- **Not in git, on this Mac only**: `keys/safety.key` (signs the log and the registry: keep it, never commit
+  it), `models/hand_v*.pt`, `runs/`, `data/jobs/`, `data/hands/`, raw run logs under `results/`.
 - Nothing is running.

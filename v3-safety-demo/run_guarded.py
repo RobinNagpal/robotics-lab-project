@@ -16,6 +16,11 @@ GB model again, its answer is taken as the bench's truth, which is what SAM 3 ga
     --detector perfect the zone from the simulation's truth (no pictures are rendered)
     --detector yolo    the trained detector of ``--version``, loaded through the signed model registry
     --limits loose     the normal layer's limits wide open (to measure what v3's jobs need)
+    --no-scanner       no floor scanner, and the person's hand appears at the bench's edge with no walk-up
+    --rule ssm         speed and separation monitoring (ssm.py; the default): stop or slow by the hand's gap
+                       to the robot as it is now; --rule fixed: the fixed zones around the arm's base
+    --max-hold 120     end a job held this long without a break (a false hold that never clears, so it can't
+                       stall the batch; recorded as the job's error); 0: no limit
 
     cd v3-safety-demo
     pixi run python run_guarded.py --seeds 4 5 --workers 2 --hand person --detector yolo --version v2
@@ -29,7 +34,7 @@ import json
 import sys
 import time
 import traceback
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -83,7 +88,7 @@ def step0_from_truth(seed: int) -> dict:
 
 
 def job(args: tuple) -> dict:
-    seed, hand_kind, limits_kind, name, detector_kind, version, rng_seed = args
+    seed, hand_kind, limits_kind, name, detector_kind, version, rng_seed, rule, use_scanner, max_hold = args
     import numpy as np
     import test_scenes
 
@@ -92,6 +97,7 @@ def job(args: tuple) -> dict:
     import keys
     import scene_plus
     import sensing
+    import ssm
     from registry import Registry
     from safety_log import SafetyLog, read, verify
 
@@ -110,7 +116,12 @@ def job(args: tuple) -> dict:
         model, data, truth = plain_build(seed_, changed)
         scene_plus.set_lighting(model, light_scale)
         person = sensing.Person(
-            model, data, np.random.default_rng([rng_seed, seed, 1]), reaches=hand_kind == "person"
+            model,
+            data,
+            np.random.default_rng([rng_seed, seed, 1]),
+            reaches=hand_kind == "person",
+            rule=rule,
+            walk_up=use_scanner,
         )
         camera = sensing.SafetyCamera(
             person, np.random.default_rng([rng_seed, seed, 2]), render=detector_kind == "yolo"
@@ -118,12 +129,16 @@ def job(args: tuple) -> dict:
         if detector_kind == "yolo":
             registry = Registry(MODELS / "registry.json", key=key)
             path = MODELS / registry.models[version]["file"]
-            det = D.load(path, registry, log, sensing.yolo_builder())
+            det = D.load(path, registry, log, sensing.yolo_builder(rule=rule))
             det = sensing.DisagreementRecorder(det, OUT / name / f"disagreements_seed{seed:02d}")
         else:
-            det = sensing.perfect_detector()
-        guard = G.Guard(model, data, camera, det, log, limits=limits, trace=True)
+            det = sensing.perfect_detector(rule)
+        scanner = sensing.FloorScanner(person) if use_scanner else None
+        guard = G.Guard(
+            model, data, camera, det, log, limits=limits, trace=True, scanner=scanner, max_hold=max_hold
+        )
         guard.before_physics.append(person.before_physics)
+        person.speed = guard.speed_setting
         made.update(person=person, camera=camera, guard=G.attach(guard))
         return model, data, truth
 
@@ -151,6 +166,10 @@ def job(args: tuple) -> dict:
     out["wall_seconds"] = round(time.time() - t0, 1)
     out["lighting"] = {"level": lighting, "scale": round(light_scale, 3)}
     out["detector"] = g.version if g is not None else None
+    out["rule"] = rule
+    out["floor_scanner"] = use_scanner
+    if rule == "ssm":
+        out["ssm"] = ssm.settings()
     if g is not None:
         out["guard"] = g.summary()
         person = made["person"]
@@ -190,6 +209,19 @@ def main() -> None:
     p.add_argument("--version", default=None, help="the registry's model version (default: the active one)")
     p.add_argument("--limits", choices=("set", "loose"), default="set")
     p.add_argument("--rng", type=int, default=0, help="the person's and the lighting's random numbers")
+    p.add_argument("--rule", choices=("ssm", "fixed"), default="ssm")
+    p.add_argument(
+        "--scanner",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="the floor scanner in front of the bench, and the person walking up through it (default: on)",
+    )
+    p.add_argument(
+        "--max-hold",
+        type=float,
+        default=120.0,
+        help="end a job held this many seconds without a break (a hold that never clears); 0: no limit",
+    )
     p.add_argument("--name", default=None)
     a = p.parse_args()
     version = a.version
@@ -202,15 +234,21 @@ def main() -> None:
     (OUT / name).mkdir(parents=True, exist_ok=True)
     v3_rows = {r["seed"]: r for r in json.loads(V3_RESULTS.read_text())}
     rows = []
-    work = [(s, a.hand, a.limits, name, a.detector, version, a.rng) for s in a.seeds]
+    max_hold = a.max_hold or None
+    work = [
+        (s, a.hand, a.limits, name, a.detector, version, a.rng, a.rule, a.scanner, max_hold) for s in a.seeds
+    ]
     with ProcessPoolExecutor(a.workers) as pool:
-        for r in pool.map(job, work):
+        # Each job is reported, and the results file rewritten, as soon as it finishes.
+        for future in as_completed([pool.submit(job, w) for w in work]):
+            r = future.result()
             if a.hand == "none":
                 r["same_as_v3"] = compare(r, v3_rows)
             rows.append(r)
             g = r.get("guard", {})
             visits = r.get("visits", [])
             touch = sum(v["contact_moving"] > 0 for v in visits)
+            stop_s = [x["seconds"] for x in g.get("stops", []) if x.get("seconds") is not None]
             ok = r.get("success") or (r.get("all_samples_loaded") and r.get("balanced"))
             same = ""
             if a.hand == "none":
@@ -219,11 +257,13 @@ def main() -> None:
                 f"{'ok ' if ok else 'BAD'} seed {r['seed']:2d} {r.get('scenario', ''):8s} "
                 f"reaches {len(visits)} touched-while-moving {touch} "
                 f"held {g.get('held_seconds')} s slow {g.get('slow_seconds')} s "
+                f"longest stop {max(stop_s, default=0):.3f} s "
                 f"log ok {not g.get('log_problems')} replay ok {not g.get('replay_disagrees')} "
                 f"{same} {r.get('error', '')} {r['wall_seconds']:.0f} s",
                 flush=True,
             )
-    (OUT / name / "results.json").write_text(json.dumps(rows, indent=1, default=str))
+            rows.sort(key=lambda row: row["seed"])
+            (OUT / name / "results.json").write_text(json.dumps(rows, indent=1, default=str))
     if a.hand == "none":
         same = sum(not r["same_as_v3"] for r in rows)
         print(f"\nsame as v3's own results: {same} of {len(rows)}")

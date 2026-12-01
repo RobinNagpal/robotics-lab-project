@@ -124,17 +124,22 @@ the pictures were not. `scene_plus` now keeps v3's own scene statistics, and a n
 (colour and depth) in both scenes and requires them to match; it fails without the fix. The safety camera's own
 depth moved by at most 0.1 mm either way, so the detector's evaluations stand.
 
-## Still open
+## Still open (updated 30 November)
 
-- **The zones are not sized for the worst case.** The stop zone's edge is the arm's reach. From a hand entering
-  it to the arm standing still takes up to 0.20 s here (a frame every 0.1 s, the 0.1 s delay, about 20 ms of
-  braking); a hand at 2 m/s covers 40 cm in that time. ISO 13855 sizes a protective field as S = K x T + C (hand
-  speed times response time, plus an intrusion allowance): about 0.4 to 0.5 m beyond the arm's reach, which here
-  would make the whole bench a stop zone. The runs above kept a 13 cm gap at the closest because the warning zone
-  slows the arm first and the arm is rarely at its full reach where the person comes in. The alternative is speed
-  and separation monitoring (ISO/TS 15066): stop by the distance from the hand to where the robot is now, which
-  the depth camera makes possible. A design decision for the manufacturer file.
-- **Holding at an awkward moment.** A hold mid-pour leaves the tube tilted (safety-layer.md); a long hold with a
-  false "hand" stalled a job. Both are about availability, not safety: the arm was always held, never let move
-  into the person.
-- **v3 of the detector** and the closed-loop runs with it.
+- **Zone sizing: done differently.** The fixed zones are replaced by speed and separation monitoring
+  (ISO/TS 15066): the arm stops or slows by the hand's gap to the robot as it is now, against distances worked
+  out from the reaction and stopping times; a hold is now a controlled stop along the path; a floor scanner in
+  front of the bench puts the arm at reduced speed before a person can reach. Design and results:
+  [separation.md](separation.md). The fixed zones stay only for the picture tests, so every detector version is
+  measured the same way.
+- **v3 of the detector: not released** (failed the update test twice); v4 released on 30 November; **v5
+  released and active on 1 December** by a documented deviation from rule 1
+  ([detector-results.md](detector-results.md#detector-v5-the-gripper-false-alarm-1-december-2026)).
+- **A false "hand" holding a job for good: fixed by v5.** With YOLO v4 and no scanner, the gripper at the
+  picture's edge (score 0.19, threshold 0.05) held seed 7 for 620 s, and with the scanner false stops on the
+  gripper still cost 5 of 20 jobs with nobody there. v5, trained on 39 such pictures mined with v4, finished
+  19 of 20 (the 20th is v3's own seed 13) with no false stop longer than 1.5 s
+  ([where-we-are.md](where-we-are.md)).
+- **Holding at an awkward moment** (mid-pour) still leaves the tube tilted; the controlled stop made it gentler.
+- **Frame rate**: 10 frames per simulated second (`guard.FRAME_HZ`). A faster camera would shrink every
+  separation distance ([separation.md](separation.md#the-formula-with-our-numbers)).

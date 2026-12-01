@@ -179,7 +179,9 @@ def load_depth(path: Path) -> np.ndarray:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--split", required=True, choices=["train", "val", "test", "train_extra"])
+    p.add_argument(
+        "--split", required=True, choices=["train", "val", "test", "train_extra", "val_extra", "train_extra2"]
+    )
     p.add_argument("--jobs", type=int, nargs="+", required=True, help="recorded job seeds to draw from")
     p.add_argument("--n", type=int, required=True)
     p.add_argument("--workers", type=int, default=2)
@@ -198,7 +200,11 @@ def main() -> None:
     )
     args = p.parse_args()
     rng_seed = (
-        args.rng if args.rng is not None else {"train": 1, "val": 2, "test": 3, "train_extra": 4}[args.split]
+        args.rng
+        if args.rng is not None
+        else {"train": 1, "val": 2, "test": 3, "train_extra": 4, "val_extra": 5, "train_extra2": 6}[
+            args.split
+        ]
     )
     chunk = 50
     work = [

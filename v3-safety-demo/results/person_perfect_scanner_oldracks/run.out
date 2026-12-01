@@ -1,0 +1,5 @@
+ok  seed  4 pairs    reaches 17 touched-while-moving 0 held 43.4 s slow 44.642 s longest stop 0.088 s log ok True replay ok True   240 s
+ok  seed  5 odd_one  reaches 30 touched-while-moving 0 held 94.45 s slow 57.116 s longest stop 0.089 s log ok True replay ok True   434 s
+ok  seed  6 triangle reaches 12 touched-while-moving 0 held 45.5 s slow 15.219 s longest stop 0.103 s log ok True replay ok True   145 s
+BAD seed  7 mismatch reaches 20 touched-while-moving 0 held 40.675 s slow 37.136 s longest stop 0.087 s log ok True replay ok True  Step 3: no tube stands at [0.23 0.45] 250 s
+loaded and balanced: 3 of 4

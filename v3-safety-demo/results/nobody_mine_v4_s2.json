@@ -1,0 +1,68 @@
+{
+ "version": "v4",
+ "jobs": [
+  2
+ ],
+ "every": 1,
+ "pictures": 1302,
+ "pictures with a box": 3,
+ "false alarms (zone not clear)": {
+  "k": 3,
+  "n": 1302,
+  "rate": 0.002304147465437788,
+  "upper95": 0.00594432586298544
+ },
+ "by job": {
+  "2": 3
+ },
+ "alarms": [
+  {
+   "seed": 2,
+   "snapshot": 563,
+   "t": 142.00000000031397,
+   "lighting": "bright",
+   "zone": "stop",
+   "score": 0.066,
+   "boxes": [
+    [
+     307.7,
+     408.5,
+     325.9,
+     453.3
+    ]
+   ]
+  },
+  {
+   "seed": 2,
+   "snapshot": 567,
+   "t": 143.00000000031875,
+   "lighting": "bright",
+   "zone": "stop",
+   "score": 0.104,
+   "boxes": [
+    [
+     545.6,
+     456.3,
+     585.9,
+     504.7
+    ]
+   ]
+  },
+  {
+   "seed": 2,
+   "snapshot": 567,
+   "t": 143.00000000031875,
+   "lighting": "bright",
+   "zone": "stop",
+   "score": 0.155,
+   "boxes": [
+    [
+     545.5,
+     456.8,
+     585.5,
+     504.5
+    ]
+   ]
+  }
+ ]
+}

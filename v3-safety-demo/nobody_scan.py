@@ -19,6 +19,8 @@ pictures where the zone is not clear. Two uses:
   with a lower threshold; it never feeds the safety function.
 
     python nobody_scan.py --version v2 --jobs 4 5 6 7 --name test_v2
+    python nobody_scan.py --version v3 --weights runs/v3/weights/best.pt --threshold 0.1 \
+        --jobs 4 5 6 7 --name test_v3       # a candidate, before it is approved
     python nobody_scan.py --version v2 --jobs 0 1 2 3 --every 1 --lightings 2 --mine-conf 0.01 \
         --save train_negatives --name mine_v2
 """
@@ -57,7 +59,19 @@ def scan(
     name: str,
     lightings: int = 1,
     mine_conf: float | None = None,
+    weights: str | None = None,
+    threshold: float | None = None,
 ) -> dict:
+    if weights:
+        # A candidate under test: not in the registry yet (it enters only after passing the update test).
+        # Never used by the safety function; the closed-loop runs load models only through the registry.
+        if threshold is None:
+            raise ValueError("a candidate needs the --threshold chosen on validation (evaluate.py)")
+        blob = Path(weights).read_bytes()
+        det = sensing.YoloDetector(blob, version, {"threshold": threshold, "imgsz": 640})
+        if save and mine_conf is not None:
+            raise ValueError("mine with an approved version, not a candidate")
+        return _scan(det, None, version, jobs, every, rng_seed, save, name, lightings)
     key = keys.load()
     registry = Registry(MODELS / "registry.json", key=key)
     det = D.load(MODELS / registry.models[version]["file"], registry, SafetyLog(), sensing.yolo_builder())
@@ -65,6 +79,10 @@ def scan(
     if save and mine_conf is not None:
         blob, entry = registry.read_approved(MODELS / registry.models[version]["file"])
         miner = sensing.YoloDetector(blob, version, {**entry["settings"], "threshold": mine_conf})
+    return _scan(det, miner, version, jobs, every, rng_seed, save, name, lightings)
+
+
+def _scan(det, miner, version, jobs, every, rng_seed, save, name, lightings) -> dict:
     rng = np.random.default_rng(rng_seed)
     examples = RESULTS / f"nobody_{name}"
     examples.mkdir(parents=True, exist_ok=True)
@@ -145,9 +163,13 @@ def main() -> None:
     p.add_argument(
         "--mine-conf", type=float, default=None, help="when saving: also keep near-misses this sure"
     )
+    p.add_argument("--weights", default=None, help="a candidate's weights, not yet in the registry")
+    p.add_argument("--threshold", type=float, default=None, help="with --weights: the chosen threshold")
     p.add_argument("--name", required=True)
     a = p.parse_args()
-    r = scan(a.version, a.jobs, a.every, a.rng, a.save, a.name, a.lightings, a.mine_conf)
+    r = scan(
+        a.version, a.jobs, a.every, a.rng, a.save, a.name, a.lightings, a.mine_conf, a.weights, a.threshold
+    )
     f = r["false alarms (zone not clear)"]
     print(
         f"{a.version} on jobs {a.jobs}: {f['k']} false alarms in {f['n']} pictures with nobody there "

@@ -93,6 +93,39 @@ DEPTH_MARGIN = 0.02
 STRIDE = 2  # use every second pixel of the box (the hand is hundreds of pixels; this halves the work twice)
 
 
+def depth_points(
+    model: mujoco.MjModel, data: mujoco.MjData, box, depth: np.ndarray, camera: str = cameras.SAFETY.name
+) -> np.ndarray:
+    """The points in space that ``box``'s pixels see, from the depth picture, without the bare table (n, 3).
+
+    ``depth`` is in metres along the camera's axis. Empty if every pixel in the box is bare table.
+    """
+    h, w = depth.shape
+    x0, y0, x1, y1 = (int(round(v)) for v in box)
+    x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, w), min(y1, h)
+    ys, xs = np.mgrid[y0:y1:STRIDE, x0:x1:STRIDE]
+    if xs.size == 0:
+        return np.zeros((0, 3))
+    px = np.stack([xs.ravel() + 0.5, ys.ravel() + 0.5], axis=1)
+    pos, rays = cameras.pixel_rays(model, data, camera, px, w, h)
+    points = pos + depth[ys.ravel(), xs.ravel()][:, None] * rays  # rays have length 1 along the camera's axis
+    return points[points[:, 2] > TABLE_SKIP]
+
+
+def frustum_points(
+    model: mujoco.MjModel, data: mujoco.MjData, box, camera: str = cameras.SAFETY.name, step: float = 0.02
+) -> np.ndarray:
+    """Where a hand in ``box`` could be with no depth: points along the rays of the box's edges and centre,
+    from the table up to ``HAND_TOP``, every ``step`` m of height (n, 3). The worst case, as ``box_reach``.
+    """
+    x0, y0, x1, y1 = box
+    xs, ys = np.linspace(x0, x1, 5), np.linspace(y0, y1, 5)
+    px = np.array([[x, y] for x in xs for y in ys], dtype=float)
+    pos, rays = cameras.pixel_rays(model, data, camera, px, cameras.SAFETY.width, cameras.SAFETY.height)
+    out = [pos + (z - pos[2]) / rays[:, 2:3] * rays for z in np.arange(0.0, HAND_TOP + 1e-9, step)]
+    return np.concatenate(out)
+
+
 def depth_reach(
     model: mujoco.MjModel, data: mujoco.MjData, box, depth: np.ndarray, camera: str = cameras.SAFETY.name
 ) -> float:
@@ -101,16 +134,7 @@ def depth_reach(
     ``depth`` is in metres along the camera's axis. Falls back to the worst-case rule if every pixel in the
     box is bare table.
     """
-    h, w = depth.shape
-    x0, y0, x1, y1 = (int(round(v)) for v in box)
-    x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, w), min(y1, h)
-    ys, xs = np.mgrid[y0:y1:STRIDE, x0:x1:STRIDE]
-    if xs.size == 0:
-        return box_reach(model, data, box, camera)
-    px = np.stack([xs.ravel() + 0.5, ys.ravel() + 0.5], axis=1)
-    pos, rays = cameras.pixel_rays(model, data, camera, px, w, h)
-    points = pos + depth[ys.ravel(), xs.ravel()][:, None] * rays  # rays have length 1 along the camera's axis
-    points = points[points[:, 2] > TABLE_SKIP]
+    points = depth_points(model, data, box, depth, camera)
     if len(points) == 0:
         return box_reach(model, data, box, camera)
     return float(np.linalg.norm(points[:, :2] - zones.ARM_BASE, axis=1).min()) - DEPTH_MARGIN

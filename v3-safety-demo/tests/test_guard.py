@@ -130,10 +130,11 @@ def test_stop_zone_holds_then_carries_on_after_one_second(model, data):
     # The last stop-zone frame is at 0.7 s: the arm carries on at the first frame 1 s after it.
     back = next(e for e in g.log.entries if e.get("t", 0) > 0.8 and e.get("action") == G.RUN)
     assert back["t"] == pytest.approx(1.7, abs=0.002)
-    assert g.held_steps * model.opt.timestep == pytest.approx(1.4, abs=0.01)
-    # While held, the arm came to rest, and only after being told.
+    # Held from the end of the controlled stop's ramp (0.3 s after 0.3 s) until 1.7 s.
+    assert g.held_steps * model.opt.timestep == pytest.approx(1.4 - G.STOP_RAMP, abs=0.01)
+    # While held, the arm came to rest, and only after being told: within the ramp and a little settling.
     stop = g.stops[0]
-    assert stop.seconds is not None and stop.seconds < 0.05 and stop.distance < 0.005
+    assert stop.seconds is not None and stop.seconds < G.STOP_RAMP + 0.1
     assert np.allclose(data.ctrl[scene.arm_actuator_ids(model)], GOAL)
     assert G.replay(g.log.entries) == []
     assert verify(g.log.entries, head=g.log.head) == []
@@ -148,10 +149,10 @@ def test_held_call_returns_only_when_the_arm_may_move(model, data):
     scene.step(model, data)  # one tick of v3's script
     assert g.ticks == 1
     assert g.held_steps == pytest.approx(1400, abs=2)  # held until 1 s after the last stop-zone frame (0.4 s)
-    # The arm stayed put while held. The hold came before the tick began, so the arm eased back to where it
-    # stood (the shortest ease, 50 ms), then the tick itself ran.
+    # The arm stayed put while held. The hold came before the tick began (the start-up check), so the arm
+    # eased back to where it stood (the shortest ease, 50 ms, at the ramp's rising speed), then the tick ran.
     assert np.abs(np.array(held) - before).max() < 1e-3
-    assert g.catch_up_steps * model.opt.timestep == pytest.approx(0.05, abs=0.002)
+    assert 0 < g.catch_up_steps * model.opt.timestep < 0.05 + G.STOP_RAMP
     assert np.array_equal(g.applied[:6], GOAL)
 
 
@@ -210,8 +211,8 @@ def test_camera_faults_hold_the_arm(model, data, how):
     first = faults[0]["t"]
     assert first <= 0.6 + 0.002  # caught within two frames
     assert all(e["action"] == G.HOLD for e in faults)
-    # The arm was held: no tick of the script ran between the fault and 1 s after the last fault.
-    assert g.held_steps * model.opt.timestep >= 1.0
+    # The arm was held (after the controlled stop's ramp) until 1 s after the last fault.
+    assert g.held_steps * model.opt.timestep >= 1.0 - G.STOP_RAMP
     assert G.replay(g.log.entries) == []
     assert np.allclose(data.ctrl[scene.arm_actuator_ids(model)], GOAL)  # and the job carried on after
 
@@ -227,6 +228,16 @@ def test_dead_camera_from_the_start_never_lets_the_arm_move(model, data):
         scene.step(model, data)
     assert np.abs(joints(model, data) - before).max() < 1e-3
     assert g.ticks == 1 and g.held_steps >= 499
+
+
+def test_hold_that_never_clears_ends_the_job_when_asked(model, data):
+    """The test-run cut-off: a hold longer than ``max_hold`` raises HoldTimeout (not a SafetyStop)."""
+    g = make_guard(model, data, camera=Faulty("dead", start=1), max_hold=0.5)
+    act = scene.arm_actuator_ids(model)
+    data.ctrl[act] = joints(model, data) + 0.05
+    with pytest.raises(G.HoldTimeout):
+        scene.step(model, data)
+    assert 0.5 <= g.held_steps * g.dt <= 0.6
 
 
 class BadDetector:
@@ -346,12 +357,13 @@ def test_normal_layer_works_when_the_detector_is_broken(model, data):
     )
 
 
-def test_hold_mid_move_eases_back_onto_the_path(model, data):
-    """A hold in the middle of a move: the arm stops where it is, then eases forward to v3's targets."""
+def test_hold_mid_move_stops_along_the_path(model, data):
+    """A hold in the middle of a move: a controlled stop along v3's path, then on to v3's targets."""
     g = make_guard(model, data, ScriptedHand([Visit(0.45, 0.55, 0.05)]))  # one stop-zone frame at 0.5 s
     move(model, data, GOAL, 1.0)
-    assert 0.05 < g.catch_up_steps * model.opt.timestep < 0.5
-    assert g.stops[0].seconds < 0.05
+    assert 0 < g.catch_up_steps * model.opt.timestep < 0.5  # back from where it stood, a few mm off the path
+    assert g.held_steps > 0
+    assert g.stops[0].seconds < G.STOP_RAMP + 0.1
     scene.step(model, data, 1000)  # the arm's servo settles slowly, guarded or not
     assert np.allclose(joints(model, data), GOAL, atol=0.002)
 

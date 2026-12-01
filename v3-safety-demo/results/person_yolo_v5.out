@@ -1,0 +1,13 @@
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+ok  seed  6 triangle reaches 13 touched-while-moving 0 held 45.5 s slow 16.372 s longest stop 0.085 s log ok True replay ok True   258 s
+ok  seed  4 pairs    reaches 17 touched-while-moving 0 held 49.825 s slow 39.495 s longest stop 0.332 s log ok True replay ok True   397 s
+ok  seed  5 odd_one  reaches 32 touched-while-moving 0 held 86.275 s slow 76.335 s longest stop 0.085 s log ok True replay ok True   714 s
+BAD seed  7          reaches 34 touched-while-moving 0 held 77.076 s slow 67.242 s longest stop 0.083 s log ok True replay ok True  SafetyStop: normal layer: joint 3 would turn at 1.75 rad/s (limit 1.6) 723 s
+loaded and balanced: 3 of 4
