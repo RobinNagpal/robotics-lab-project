@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#34495e"/>
+    </marker>
+    <style>
+      .box { fill: #f4f6f7; stroke: #566573; stroke-width: 1.5; }
+      .ml { fill: #fadbd8; stroke: #c0392b; stroke-width: 2; }
+      .in { fill: #eaf2f8; stroke: #2e86c1; stroke-width: 1.5; }
+      .guard { fill: #fef5e7; stroke: #b9770e; stroke-width: 2; }
+      .arm { fill: #e9f7ef; stroke: #1e8449; stroke-width: 2; }
+      .t { fill: #17202a; }
+      .b { font-weight: bold; }
+      .s { font-size: 11.5px; fill: #424949; }
+      .ln { stroke: #34495e; stroke-width: 1.6; fill: none; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="1000" height="640" fill="#ffffff"/>
+
+  <text x="20" y="24" class="t b" font-size="15">The safety feature: what feeds the decision, and who has the last word</text>
+  <rect x="640" y="12" width="16" height="12" class="ml"/><text x="662" y="23" class="s">ML (learned)</text>
+  <rect x="752" y="12" width="16" height="12" class="box"/><text x="774" y="23" class="s">fixed code</text>
+  <rect x="852" y="12" width="16" height="12" class="in"/><text x="874" y="23" class="s">sensor / input</text>
+
+  <!-- Row 1: camera -> YOLO -> depth rule -->
+  <rect x="20" y="40" width="190" height="72" rx="8" class="in"/>
+  <text x="32" y="62" class="t b">Safety camera</text>
+  <text x="32" y="80" class="s">on the ceiling, colour + depth</text>
+  <text x="32" y="96" class="s">10 pictures a second</text>
+
+  <rect x="250" y="40" width="210" height="72" rx="8" class="ml"/>
+  <text x="262" y="62" class="t b">YOLO hand detector</text>
+  <text x="262" y="80" class="s">finds hands in the colour</text>
+  <text x="262" y="96" class="s">picture, draws a box round each</text>
+
+  <rect x="500" y="40" width="220" height="72" rx="8" class="box"/>
+  <text x="512" y="62" class="t b">Depth rule</text>
+  <text x="512" y="80" class="s">box + depth → where the hand</text>
+  <text x="512" y="96" class="s">is in 3D</text>
+
+  <path d="M210,76 L248,76" class="ln"/>
+  <path d="M460,76 L498,76" class="ln"/>
+
+  <!-- Row 2: joint readings -> outline -> separation rule -->
+  <rect x="20" y="150" width="190" height="72" rx="8" class="in"/>
+  <text x="32" y="172" class="t b">Robot's joint readings</text>
+  <text x="32" y="190" class="s">the angle of every joint,</text>
+  <text x="32" y="206" class="s">from the arm's controller</text>
+
+  <rect x="250" y="150" width="210" height="72" rx="8" class="box"/>
+  <text x="262" y="172" class="t b">Robot outline</text>
+  <text x="262" y="190" class="s">thick tubes round the arm,</text>
+  <text x="262" y="206" class="s">a ball round what it holds</text>
+
+  <rect x="500" y="150" width="220" height="72" rx="8" class="box"/>
+  <text x="512" y="172" class="t b">Separation rule</text>
+  <text x="512" y="190" class="s">gap hand ↔ robot, against the</text>
+  <text x="512" y="206" class="s">stop distance → run / slow / hold</text>
+
+  <path d="M210,186 L248,186" class="ln"/>
+  <path d="M460,186 L498,186" class="ln"/>
+  <path d="M610,112 L610,148" class="ln"/>
+
+  <!-- Row 3: watchdog -->
+  <rect x="20" y="262" width="700" height="56" rx="8" class="box"/>
+  <text x="32" y="284" class="t b">Watchdog</text><text x="110" y="284" class="s">checks the camera and YOLO themselves are working (not the hand)</text>
+  <text x="32" y="302" class="s">no picture, an old picture or the same picture again; YOLO crashes, answers nonsense or is too slow → hold the arm</text>
+
+  <!-- Row 4: floor scanner -->
+  <rect x="20" y="348" width="190" height="56" rx="8" class="in"/>
+  <text x="32" y="370" class="t b">Floor scanner</text>
+  <text x="32" y="388" class="s">a laser near the floor</text>
+  <rect x="250" y="348" width="470" height="56" rx="8" class="box"/>
+  <text x="262" y="370" class="t b">Someone at the bench?</text>
+  <text x="262" y="388" class="s">someone in the strip in front of the bench → reduced speed (25%)</text>
+  <path d="M210,376 L248,376" class="ln"/>
+
+  <!-- Row 5: normal layer -->
+  <rect x="20" y="434" width="190" height="56" rx="8" class="in"/>
+  <text x="32" y="456" class="t b">Arm commands,</text>
+  <text x="32" y="474" class="t b">emergency stop button</text>
+  <rect x="250" y="434" width="470" height="56" rx="8" class="box"/>
+  <text x="262" y="456" class="t b">Normal layer</text>
+  <text x="262" y="474" class="s">too fast, outside the work area, or the button → stop until a person resets it</text>
+  <path d="M210,462 L248,462" class="ln"/>
+
+  <!-- Guard -->
+  <rect x="770" y="40" width="210" height="450" rx="10" class="guard"/>
+  <text x="782" y="66" class="t b" font-size="14">The guard</text>
+  <text x="782" y="90" class="s">wraps v3's arm program</text>
+  <text x="782" y="106" class="s">from outside (v3 unchanged)</text>
+  <text x="782" y="138" class="s">does the strictest answer:</text>
+  <text x="782" y="164" class="t b">stop</text><text x="822" y="164" class="s">held until reset</text>
+  <text x="782" y="186" class="t b">hold</text><text x="822" y="186" class="s">gentle stop, waits</text>
+  <text x="782" y="208" class="t b">slow</text><text x="822" y="208" class="s">25% speed</text>
+  <text x="782" y="230" class="t b">run</text><text x="822" y="230" class="s">as v3 planned</text>
+  <text x="782" y="266" class="s">carries on only after</text>
+  <text x="782" y="282" class="s">1 s with no hand too close</text>
+
+  <path d="M720,186 L768,186" class="ln"/>
+  <path d="M720,290 L768,290" class="ln"/>
+  <path d="M720,376 L768,376" class="ln"/>
+  <path d="M720,462 L768,462" class="ln"/>
+
+  <!-- Arm -->
+  <rect x="770" y="530" width="210" height="64" rx="10" class="arm"/>
+  <text x="782" y="555" class="t b">The arm</text>
+  <text x="782" y="574" class="s">UR5e doing v3's job</text>
+  <path d="M875,490 L875,528" class="ln"/>
+
+  <!-- Log and registry -->
+  <rect x="20" y="530" width="340" height="64" rx="8" class="box"/>
+  <text x="32" y="555" class="t b">Safety log</text>
+  <text x="32" y="574" class="s">every decision, chained and signed: edits show up</text>
+  <rect x="390" y="530" width="330" height="64" rx="8" class="box"/>
+  <text x="402" y="555" class="t b">Model registry</text>
+  <text x="402" y="574" class="s">only approved, signed YOLO versions can load</text>
+
+  <text x="20" y="625" class="s">Only the pink box is learned. Everything after it, and every other way to slow or stop the arm, is ordinary fixed code.</text>
+</svg>

@@ -62,7 +62,7 @@ Lighting barely matters. What matters is **how much of the hand shows** and **da
 itself missed are all in the stop zone, next to or under the robot arm, most of them dark gloves against the
 arm's dark links.
 
-![The 18 hands YOLO v1 missed](figures/v1-missed-hands.jpg)
+![The 18 hands YOLO v1 missed](../figures/v1-missed-hands.jpg)
 
 Green: the true hand box. Magenta: YOLO's boxes below the threshold, where there were any. 13 of the 18 are partly
 hidden by the robot; 5 are fully visible (3 of them black gloves).
@@ -129,7 +129,7 @@ report.
 ## Detector v5: the gripper false alarm (1 December 2026)
 
 **Why:** with v4 in the closed loop and nobody there, 5 of 20 jobs failed because v4 took the robot's gripper
-holding a tube for a hand (docs/where-we-are.md, 30 November).
+holding a tube for a hand (progress-log.md, 30 November).
 
 **What was done:** v3's jobs 0 to 7 were recorded again after v3's rack fix (the old recordings are kept in
 `data/jobs_oldracks/`). v4 looked at every moment of the 4 training jobs, two lighting levels each (10,336

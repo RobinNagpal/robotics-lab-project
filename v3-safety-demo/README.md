@@ -1,20 +1,36 @@
-# v3 safety demo
+# v3 Safety Demo: an ML Safety Function, Tested
 
-A sample ML safety evaluation on the v3 centrifuge simulation: a camera model spots a person's hand reaching
-into the robot's area and slows or stops the arm, and we test it the way a notified body would ask us to.
+A camera on the ceiling watches v3's lab bench. When a person's hand comes too close to the moving robot, an
+ML model (YOLO) spots it and the arm slows down or stops. Then we test it the way a notified body would ask
+us to. It is a sample of the ML safety testing DoDAO offers notified bodies. Everything runs in v3's MuJoCo
+simulation, and v3 itself is not changed.
 
-- [docs/where-we-are.md](docs/where-we-are.md): **start here**: what is done, what is waiting, what to run next
-- [docs/plan.md](docs/plan.md): the plan (what, why, what we test, what we deliver)
-- [docs/steps.md](docs/steps.md): the work broken into steps and two parallel tracks, and where each stands
-- [docs/camera-check.md](docs/camera-check.md): which camera the safety feature uses, with the go / no-go pictures
-- [docs/detector.md](docs/detector.md): the hand detector (YOLO + depth + a fixed rule), its data, and the known
-  limitations found so far; results in [docs/detector-results.md](docs/detector-results.md)
-- [docs/safety-layer.md](docs/safety-layer.md): the safety layer (Track B)
-- [docs/integration.md](docs/integration.md): the two joined, in real v3 jobs with a person reaching in
-- [docs/separation.md](docs/separation.md): **how the arm reacts** (from 30 Nov): speed and separation
-  monitoring (ISO/TS 15066), the controlled stop, the floor scanner, and their results
+![A person reaching in while the robot works](docs/2-solution/images/scene-person.jpg)
 
-v3 is not changed: everything here imports v3's code and adds to its scene from outside.
+## Status (2 Dec 2026)
+
+**Built and working in simulation.** A person reached in 96 times during real v3 jobs, and the robot never
+touched them while it was moving. With nobody there, 19 of 20 jobs finish exactly as v3 does without the
+safety feature (the 20th fails in v3 too). **The tests for notified bodies are planned, not run yet.** Details:
+[docs/0-where-we-are.md](docs/0-where-we-are.md).
+
+## Where to read (in this order)
+
+| # | Page | What it covers |
+|---|---|---|
+| 0 | [Where we are](docs/0-where-we-are.md) | **start here**: what is done and what is not |
+| 1 | [Problem statement](docs/1-problem-statement.md) | the problem, why we built this, what counts as success, the words used |
+| 2.0 | [How it works: overview](docs/2-solution/2.0-overview.md) | the whole system at a glance (diagram), the main ideas, how we built it |
+| 2.1 | [Simulation environment](docs/2-solution/2.1-simulation-environment.md) | the person, the camera, the floor scanner we added to v3's scene |
+| 2.2 | [Safety camera](docs/2-solution/2.2-safety-camera.md) | which camera, where, and why it needs depth |
+| 2.3 | [Hand detector](docs/2-solution/2.3-hand-detector.md) | the ML part: YOLO, its pictures, versions v1 to v5, what it gets wrong |
+| 2.4 | [Safety layer](docs/2-solution/2.4-safety-layer.md) | slowing and stopping the arm without changing v3; watchdog, limits, log, registry |
+| 2.5 | [Stop distance and floor scanner](docs/2-solution/2.5-separation-and-floor-scanner.md) | how close a hand may come, the gentle stop, the floor scanner |
+| 2.6 | [Whole system runs](docs/2-solution/2.6-whole-system-runs.md) | everything together in real jobs, and what that found |
+| 3.0 | [Testing overview](docs/3-testing/3.0-testing-overview.md) | the tests for a notified body in plain words: the law, the three packages, what is left |
+| 3.1 | [Test plan](docs/3-testing/3.1-test-plan.md) | the full plan: every test, clause, number and source |
+
+The full working notes behind each page are in [docs/details/](docs/details/README.md).
 
 ## What is here
 
@@ -35,6 +51,8 @@ The person, the camera and the detector (Track A):
 | `nobody_scan.py` | false alarms with nobody there over recorded jobs; mining them as training pictures |
 | `release_check.py` | the update test: may a new detector version replace the current one |
 | `compare_runs.py` | the closed-loop runs side by side: contacts, gaps, stop times, time held and slowed |
+| `doc_figures.py` | the pictures in the overview docs (`docs/2-solution/images/`) |
+| `demo_video.py` | a short video of one job: a person reaches in, the arm slows, holds and carries on |
 
 The safety layer (Track B):
 
@@ -55,7 +73,7 @@ Joined (phase 3):
 | `sensing.py` | the person during a job (with the walk-up), the floor scanner, the RGB-D camera with sensor noise, the YOLO and perfect detectors (either rule), contact measuring |
 | `run_guarded.py` | v3's whole job with the guard on, and a person reaching in if asked |
 | `models/registry.json` | the signed registry: v1, v2, v4 and v5, v5 active (the model files themselves are not committed) |
-| `tests/` | 92 tests: v3's scene, physics and cameras unchanged; zones, hand, reaches; guard, watchdog, normal layer; log, registry, signing; the joined parts; separation distances, the robot's outline, the controlled stop, the floor scanner |
+| `tests/` | 93 tests: v3's scene, physics and cameras unchanged; zones, hand, reaches; guard, watchdog, normal layer; log, registry, signing; the joined parts; separation distances, the robot's outline, the controlled stop, the floor scanner |
 
 ## How to run
 
@@ -64,7 +82,7 @@ folder and v3's simulation code.
 
 ```bash
 cd v3-safety-demo
-pixi run python -m pytest tests                                              # about 20 s
+pixi run python -m pytest tests                                              # about 50 s
 pixi run python render.py --sheet docs/figures/go-no-go-sheet.jpg --n 16 --rng 1
 
 # Phase 2 (2 workers, as the Mac's limit allows while another job runs)
@@ -108,11 +126,14 @@ pixi run python nobody_scan.py --version v5 --weights runs/v5/weights/best.pt --
     --jobs 4 5 6 7 --name test_v5
 pixi run python release_check.py results/evaluation_v4.json results/evaluation_v5.json \
     --nobody results/nobody_test_v4_newracks.json results/nobody_test_v5.json --out results/release_v5.json
-# failed rule 1 by one hidden hand: released by documented deviation (docs/detector-results.md)
+# failed rule 1 by one hidden hand: released by documented deviation (docs/details/detector-results.md)
 pixi run python registry.py models/registry.json approve models/hand_v5.pt v5 --threshold 0.1 --imgsz 640
 pixi run python registry.py models/registry.json activate v5
 pixi run python run_guarded.py --hand person --detector yolo --seeds 4 5 6 7 --workers 4 --name person_yolo_v5
 pixi run python run_guarded.py --hand none --detector yolo --workers 4 --name nobody_yolo_v5_20  # about 45 min
+
+# A short video: one job, a person reaches in, the arm slows, holds and carries on (about 2 min, one process)
+pixi run python demo_video.py              # docs/2-solution/images/demo-stop-and-resume.mp4 and .gif
 ```
 
 `run_guarded.py` now defaults to `--rule ssm --scanner`; `--rule fixed --no-scanner` gives the 27 November set-up.

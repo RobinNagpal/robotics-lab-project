@@ -12,7 +12,8 @@ new version is released only if, on the 3,000 test pictures,
 
 5. with nobody there, over the recorded test jobs (``nobody_scan.py``, the same pictures for both versions),
    it raises no more false alarms than the current version. Added after v2's closed-loop run (a false alarm
-   on the robot's own gripper held the arm for good: docs/integration.md), and before v3 was evaluated.
+   on the robot's own gripper held the arm for good: docs/details/integration.md), and before v3 was
+   evaluated.
 
     python release_check.py results/evaluation_v1.json results/evaluation_v2.json
     python release_check.py results/evaluation_v2.json results/evaluation_v3.json \

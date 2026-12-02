@@ -44,7 +44,7 @@ not investigated (left open on 1 December: availability, not safety).
 ## Next steps
 
 1. **The next phase:** the manufacturer file, the 3 test packages, the sample report and the short video
-   ([test-plan.md](test-plan.md) is written).
+   ([test-plan.md](../3-testing/3.1-test-plan.md) is written).
 2. Open, not blocking: seed 7's speed stop after a slow-down (above); [separation.md](separation.md)'s results
    still show the runs before the rack fix (`*_oldracks`).
 
@@ -125,7 +125,7 @@ seed 6's line lost but its log has no stops; seeds 7-19: `results/nobody_yolo_v4
    before the rack fix (`*_oldracks`); [integration.md](integration.md).
 4. **Review and commit** (the user reviews first). Do not commit `keys/safety.key`.
 5. Then the next phase, in a separate session: the manufacturer file, the 3 test packages, the sample report
-   and the short video ([test-plan.md](test-plan.md) is written).
+   and the short video ([test-plan.md](../3-testing/3.1-test-plan.md) is written).
 
 ## Open questions (not blocking)
 

@@ -86,7 +86,7 @@ robot's gripper: its dark fingers around a tube, seen side-on, look like a dark 
 nothing in the picture changed, so neither did the answer: the arm was held for 236 s of a 424 s job, and the job
 did not finish (2 of 3 tubes seated). The same seed with the perfect detector finished and balanced.
 
-![The robot's gripper taken for a hand](figures/v2-gripper-false-alarm.jpg)
+![The robot's gripper taken for a hand](../figures/v2-gripper-false-alarm.jpg)
 
 The frame from 132.9 s: nobody in the cell, YOLO v2's box (magenta) on the gripper holding a tube over the
 balance; enlarged on the right.
@@ -102,7 +102,7 @@ What was done about it:
    extra training on dark gloves near the robot made it slightly worse at this. All but one are the gripper
    seen from the side (the other is a corner of the centrifuge):
 
-   ![v2's false alarms with nobody there](figures/v2-nobody-false-alarms.jpg)
+   ![v2's false alarms with nobody there](../figures/v2-nobody-false-alarms.jpg)
 2. **A fifth release rule** (`release_check.py`, committed before v3 was evaluated): a new version may raise no
    more false alarms with nobody there than the current one. Under it, v2 would not have replaced v1.
 3. **Hard-negative mining** for v3: the same scan over every recorded moment of the 4 *training* jobs, two
@@ -139,7 +139,7 @@ depth moved by at most 0.1 mm either way, so the detector's evaluations stand.
   picture's edge (score 0.19, threshold 0.05) held seed 7 for 620 s, and with the scanner false stops on the
   gripper still cost 5 of 20 jobs with nobody there. v5, trained on 39 such pictures mined with v4, finished
   19 of 20 (the 20th is v3's own seed 13) with no false stop longer than 1.5 s
-  ([where-we-are.md](where-we-are.md)).
+  ([progress-log.md](progress-log.md)).
 - **Holding at an awkward moment** (mid-pour) still leaves the tube tilted; the controlled stop made it gentler.
 - **Frame rate**: 10 frames per simulated second (`guard.FRAME_HZ`). A faster camera would shrink every
   separation distance ([separation.md](separation.md#the-formula-with-our-numbers)).

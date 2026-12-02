@@ -70,7 +70,8 @@ def check_seed(log_path: Path) -> dict:
 def main() -> None:
     folder = Path(sys.argv[1])
     rows = {r["seed"]: r for r in json.loads((folder / "results.json").read_text())}
-    # The same jobs with the guard on and no hand: identical to v3 as it is today (docs/safety-layer.md).
+    # The same jobs with the guard on and no hand: identical to v3 as it is today
+    # (docs/details/safety-layer.md).
     base = Path(sys.argv[2]) if len(sys.argv) > 2 else folder.parent / "calibrate_no_hand"
     v3 = {r["seed"]: r for r in json.loads((base / "results.json").read_text())}
     total = {"visits": 0, "slowed": 0, "held": 0, "carried_on": 0}

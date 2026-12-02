@@ -2,7 +2,7 @@
 
 27 November 2026
 
-This is Track B of [steps.md](steps.md): the layer that sits between v3's scripts and the arm and slows or holds
+This is Track B of [build-steps.md](build-steps.md): the layer that sits between v3's scripts and the arm and slows or holds
 the arm when a hand is near. It was built with a "perfect" detector, one that reads the hand's true position from
 the simulation; the perfect detector stays as the baseline the trained model is compared with.
 
@@ -222,7 +222,7 @@ Seeds 0 to 3 (one of each job type), the set limits on, a scripted hand every 30
 - The scripted hand is a single point with no body, so "smallest distance" here is only to the stand-in's arm
   lines (0 cm when the wrist passes right through the point). Contact events come with Track A's hand.
 
-**Done-when for Track B** (steps.md): a v3 job runs with a scripted hand and the arm slows, holds and carries on
+**Done-when for Track B** (build-steps.md): a v3 job runs with a scripted hand and the arm slows, holds and carries on
 as planned. Met on 4 of 4 jobs.
 
 ### 4. Unit tests

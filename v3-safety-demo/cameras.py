@@ -6,7 +6,7 @@ camera hangs higher (1.9 m above the bench, about 2.8 m above the floor: a lab c
 centred over the zones, so it sees the whole warning zone even where a hand is high up at the bench's sides.
 
 It is an RGB-D camera: a colour picture and a depth picture (MuJoCo renders both). The depth is what tells how
-high a hand is (docs/detector.md). ``docs/camera-check.md`` compares the two.
+high a hand is (docs/details/detector.md). ``docs/details/camera-check.md`` compares the two.
 """
 
 from __future__ import annotations

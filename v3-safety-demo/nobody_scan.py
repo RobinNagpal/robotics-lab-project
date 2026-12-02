@@ -4,8 +4,8 @@ False alarms with nobody there: the detector over every recorded moment of real 
 
 The closed-loop run found what the picture test had missed: in one pose, the robot's own gripper (dark fingers
 around a tube) looked like a dark glove to YOLO v2. The arm held, the scene stood still, the detector kept
-seeing the same "hand", and the job never finished (docs/integration.md). Every moment the robot can be in
-must be checked with nobody there.
+seeing the same "hand", and the job never finished (docs/details/integration.md). Every moment the robot can
+be in must be checked with nobody there.
 
 For each recorded job snapshot (``record_jobs.py``, every ``--every``-th one), with a random lighting level
 and the camera's sensor noise, it runs a registry version of the detector and the fixed rule, and counts the

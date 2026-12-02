@@ -129,7 +129,7 @@ class Look:
     @staticmethod
     def draw(rng: np.random.Generator, dark_gloves: bool = False) -> Look:
         """A random look. ``dark_gloves``: mostly gloves, and mostly the dark ones (black, blue, green,
-        purple), which v1 found hardest against the robot's dark links (docs/detector-results.md).
+        purple), which v1 found hardest against the robot's dark links (docs/details/detector-results.md).
         """
         if dark_gloves:
             gloved = rng.random() < 0.8

@@ -70,7 +70,7 @@ DETECTOR_BUDGET = 0.25  # s (wall clock) the detector may take per frame
 # simulation too.
 LATENCY = 0.1
 # The measured speeds may exceed the command limits by this factor before the normal layer stops the arm: the
-# arm follows its targets with a little overshoot. Set from v3's own jobs (docs/safety-layer.md).
+# arm follows its targets with a little overshoot. Set from v3's own jobs (docs/details/safety-layer.md).
 MEASURED_MARGIN = 1.25
 MEASURED_WINDOW = 0.01  # s the measured speeds are averaged over (one physics step alone is noisy)
 STOPPED = 0.01  # rad/s: the arm counts as stopped when no joint turns faster than this
@@ -92,7 +92,8 @@ class Limits:
     """The normal layer's limits, on the commands v3 sends (speeds measured over ``window`` seconds of
     commands).
 
-    Set from what v3's own 20 jobs use, with room to spare (docs/safety-layer.md, "Setting the limits"):
+    Set from what v3's own 20 jobs use, with room to spare (docs/details/safety-layer.md, "Setting the
+    limits"):
 
     - joints 1 to 5 reach 1.25 rad/s at most; the last wrist joint reaches 3.47 rad/s (a quick turn of the
       gripper in Step 3, likely the cap's screw-on turns, while the gripper itself hardly moves);

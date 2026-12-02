@@ -42,7 +42,7 @@ fallback is a larger picture (1024 × 768).
 
 ## Go / no-go pictures
 
-![16 random frames from the safety camera](figures/go-no-go-sheet.jpg)
+![16 random frames from the safety camera](../figures/go-no-go-sheet.jpg)
 
 16 random frames (`python render.py --sheet docs/figures/go-no-go-sheet.jpg --n 16 --rng 1`). Each is labelled
 with the truth from the simulation: the zone (green clear, orange warning, red stop), how close the person comes
