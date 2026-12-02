@@ -3,7 +3,7 @@
 How it was planned: [approach.md](approach.md) (with Gemini as the coordinator; Gemini is blocked, so this is
 the programmed version). Measured 2026-11-30, with capped balance tubes and the racks fixed to the table.
 Script: `run.py`; raw results: `results/whole_run.json` (the 2026-11-23 run, before the caps:
-`results/whole_run_before_capping.json`).
+`results/whole_run_before_capping.json`; the first run, with the seed 0 wedge: `results/whole_run_first.json`).
 
 ## Where we are (read this first)
 
@@ -114,7 +114,7 @@ Running the steps together found things the steps alone had not.
 
 - **The lid.** Out of reach as the centrifuge stands; the options are in
   [lid-reach.md](../../step-5-close-and-report/docs/lid-reach.md).
-- **Gemini** as the coordinator, and in Steps 0 and 2: waits for the quota.
+- **Gemini** as the coordinator, and in Steps 0 and 2: not built (Gemini quota).
 - **Learned models** in the arm's steps: SmolVLA had one short run for Step 1 (0 of 6,
   [smolvla-first-run.md](../../step-1-weigh/docs/smolvla-first-run.md)). Everything here is programmed.
 - **Bench changes the robot must cope with** (racks or balance moved): Step 1's test B showed the programmed arm

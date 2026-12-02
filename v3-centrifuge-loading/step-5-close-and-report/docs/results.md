@@ -36,7 +36,7 @@ seated (hole 4 12 mm high)".
 | empty hole | −31 and −52 mm (no tube top there) |
 
 It was added after the whole run found a tube wedged 12 mm short that the robot had reported as fine (Step 6,
-seed 0). In the whole run it saw all 75 tubes seated (0.6 to 1.5 mm).
+seed 0). In the whole run it saw all 75 tubes seated (0.7 to 1.4 mm, 30 Nov).
 
 ## Results in the whole run (Step 6, 20 seeds, the robot's own readings)
 

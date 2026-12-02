@@ -10,7 +10,8 @@ simulator's answers.
 **2026-11-19, a second water tube in the scene** (for Step 3: two balance tubes can need more water than one
 tube holds; the supply rack now has `water0`/`water1` in cells 0 and 3 and the empty tubes in 5 and 6). SAM 3
 was run again on the 20 test seeds: with the high rack camera it still finds **140 of 140** tubes (7 a seed
-now) with every kind and colour right; the overhead camera alone finds 100 of 140, as before
+now) with every kind and colour right. The overhead camera alone now finds 100 of 140 (before: 33 of 120), and
+all three with our vote 140 of 140 (before: 116 of 120). The whole run uses the high camera alone.
 (`results/evaluation_sam3.json`; the old scene's run is `evaluation_sam3_one_water_tube.json`). Gemini was not
 run again (no calls without asking); its numbers below are from the old scene.
 
@@ -82,7 +83,7 @@ lost the vote (2 of 3 pictures must agree). The overhead camera is what drags th
   "centrifuge tube" about as well, chosen on seeds 100 to 103).
 - **Gemini points slightly more exactly; SAM 3 is free, quicker and offline.** Part of SAM 3's larger offset may
   be our code, which takes its point from the top sixth of its outline.
-- **More pictures is not always better with a simple vote.** The weak overhead camera costs SAM 3 four tubes and
+- **More pictures is not always better with a simple vote.** In the one-water-tube scene, the weak overhead camera cost SAM 3 four tubes and
   makes the worst position errors larger. Overhead + high, or high alone, is the better set.
 
 ## 4. Cost and the Gemini quota
@@ -102,9 +103,11 @@ this project's own use was the 19 answers above.
 
 ## 5. Not done yet
 
-- Gemini on seeds 4 to 19: `evaluate.py --model gemini` asks only the questions not already saved (about $0.70).
+- Gemini on seeds 4 to 19: blocked by the quota. The scene has changed since (saved answers are keyed by the
+  picture), so a rerun would ask all 80 questions again (about $0.90).
 - SAM 3 fine-tuned, as a separate row: train on other seeds with the simulator's outlines as labels, perhaps
-  with the words "sample tube", "water tube", "empty tube" so SAM 3 itself says what each tube is.
+  with the words "sample tube", "water tube", "empty tube" so SAM 3 itself says what each tube is (an idea
+  only: nothing in this project is trained so far).
 
 ## 6. A tube's place, direction and size from its outline (point cloud)
 
@@ -265,7 +268,7 @@ kinds of scene.) Only 1 outline in all the pictures matched no tube (low camera)
 ```bash
 cd v3-centrifuge-loading/step-0-find
 P="pixi run --manifest-path ../simulation-environment/pixi.toml"
-PYTHONPATH=$PWD:$PWD/../simulation-environment $P python compare.py --seeds 4               # saved answers only
+PYTHONPATH=$PWD:$PWD/../simulation-environment $P python compare.py --seeds 4               # saved answers only; works only for the scene before 19 Nov
 PYTHONPATH=$PWD:$PWD/../simulation-environment $P -e sam python evaluate.py --model sam3   # SAM 3, 20 seeds
 PYTHONPATH=$PWD:$PWD/../simulation-environment $P python evaluate.py --model outlines       # our rules alone
 PYTHONPATH=$PWD:$PWD/../simulation-environment $P python evaluate_pose.py --outlines perfect # pose, 2.5 min

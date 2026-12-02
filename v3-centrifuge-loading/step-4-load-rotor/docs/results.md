@@ -20,8 +20,8 @@ results: `results/evaluation_plain.json` (every tube of every seed).
 
 - **Seated**: the grading code's check: the tube's tip within 6 mm of the hole's bottom, its axis within 3° of
   the hole's.
-- **Balance tube**: an empty tube that Step 3 filled with water so the rotor balances. It is open (no cap)
-  and is held by its top.
+- **Balance tube**: an empty tube that Step 3 filled with water so the rotor balances. In this measurement it is
+  open (no cap) and held by its top; since 24 Nov Step 3 caps it and it is held by the cap, as in the whole run.
 - **Loading order**: Step 2 plans which hole each tube goes in and in what order. Balance tubes go first,
   and every tube goes in beside at least one empty hole, because the fingers need room.
 - **Start state**: the scene just after Step 3 has filled the balance tubes (`filled_states.py` saves it
@@ -63,7 +63,11 @@ Every tube:
 | Tube's axis against the hole's | 0.04° | 0.61° | 1.02° |
 | Largest sideways push felt while sliding | 1.3 N | 2.1 N | 3.9 N |
 
-- **Balls spilled: 0.** The balance tubes held 42 to 103 balls each.
+These numbers are from the run before the wedge fix (`results/evaluation_plain_before_retry.json`); after it
+(`evaluation_plain.json`) 64 slides reached their end and 11 stopped early, the sideways push was 1.3 to 4.5 N and
+the median time 103 s.
+
+- **Balls spilled: 0.** The balance tubes held 20 to 105 balls each.
 - 60 slides reached their end; 15 were stopped early by the force sensor (the tube was a little lower in the
   fingers than planned, so it reached the bottom sooner).
 - Smallest planned gap between the arm (or the held tube) and anything else: 2.3 mm.

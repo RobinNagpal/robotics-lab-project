@@ -1,7 +1,11 @@
 # Step 2 Results: Plan the Load
 
 How it works: [approach.md](approach.md). Measured 2026-11-17. Part A (the solver) is built; part B (Gemini
-Robotics-ER 2 with the solver as a tool) is not yet.
+Robotics-ER 2 with the solver as a tool) was never built: the Gemini quota ran out.
+
+**Measured before balance tubes got caps (24 Nov).** The solver now adds the cap's 2 g to a balance tube's
+limits, so a few plans here would come out differently (for example seed 69's balance tube target, 12.23 g, is
+below today's 13.65 g minimum). Not rerun yet (`evaluate.py` takes about 15 s).
 
 ## The solver on 100 seeds
 

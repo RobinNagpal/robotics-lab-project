@@ -1,11 +1,13 @@
 # Step 1 Results: Weigh Each Sample (programmed)
 
-How it works: [approach.md](approach.md). Measured 2026-11-18. Part A (the programmed arm) is built. Part B
-(π0.5) waits for a GPU; part A is its teacher.
+How it works: [approach.md](approach.md). Measured 2026-11-18. Part A (the programmed arm) is built. Part B:
+SmolVLA had one short training run, 0 of 6 ([smolvla-first-run.md](smolvla-first-run.md)); π0.5 is not
+started (needs a 48 GB GPU). Part A is their teacher.
 
 **2026-11-19:** run again after a second water tube was added to the supply rack (for Step 3): the same
-**60 of 60**, weight error median 0.002 g, max 0.006 g; back in its cell within 1.0 mm and 1.92°. The old
-scene's run is `results/evaluation_programmed_one_water_tube.json`.
+**60 of 60**, weight error median 0.002 g, max 0.006 g; back in its cell within 1.0 mm and 1.92°
+(`results/evaluation_programmed_no_pad_torsion.json`). The old scene's run is
+`results/evaluation_programmed_one_water_tube.json`.
 
 **2026-11-23:** run again after the gripper's pads got twist friction (`settings.PAD_TORSION`, needed by
 Step 4; [insert-test.md](../../step-4-load-rotor/docs/insert-test.md)): the same **60 of 60**, weight error
@@ -13,25 +15,30 @@ median 0.002 g, max 0.006 g; back in its cell within 1.73 mm and 2.09°; nothing
 (`results/evaluation_pad_torsion.log`). SmolVLA's training data was recorded before this change. The tube
 is held upright there, where twisting hardly matters, so it was not re-recorded.
 
+**Since 23 Nov** (capped balance tubes on 24 Nov, racks fixed to the table on 30 Nov) Step 1's own evaluation
+was not rerun. In the whole run of 30 Nov it weighed all 60 samples with Step 0's real cells, error median
+0.002 g, max 0.006 g ([Step 6 results](../../step-6-whole-run/docs/results.md)).
+
 ## In short
 
 **60 of 60 sample tubes weighed and put back** on 20 test seeds (5 per job), with nothing else on the bench
-moved.
+moved. The numbers below are the 23 Nov run (`results/evaluation_programmed.json`, the same as
+`evaluation_pad_torsion.json`).
 
 | Check | Result |
 |---|---|
 | Weighings that worked (steady reading, within 0.05 g, back in its cell) | **60 of 60** |
 | Balance reading against the tube's true weight | median **0.002 g** off, worst 0.006 g |
-| Back in its cell | 60 of 60: at most 1.0 mm off the cell's centre (median 0.3), at most 1.9° from upright |
-| Other tubes and the racks | none moved more than 0.6 mm |
+| Back in its cell | 60 of 60: at most 1.73 mm off the cell's centre (median 0.8), at most 2.09° from upright |
+| Other tubes and the racks | none moved more than 1.3 mm |
 | Moves refused by the collision check | 0 |
-| Smallest gap the arm planned to anything | 3.0 mm (median 7.7 mm per weighing) |
+| Smallest gap the arm planned to anything | 3.8 mm (median 8.0 mm per weighing) |
 | Time per tube (simulated) | 18 to 23 s (median 20) |
-| Wall-clock time per seed on this Mac | about 36 s |
+| Wall-clock time per seed on this Mac | about 37 s |
 
 By job: pairs 20 of 20, odd one 15 of 15, triangle 15 of 15, mismatch 10 of 10.
 
-The cells came from the simulator, standing in for Step 0's answer (Step 0 found all 120 of 120 tubes with the
+In this evaluation the cells came from the simulator, standing in for Step 0's answer; the whole run uses Step 0's real answer (Step 0 found all 120 of 120 tubes with the
 high rack camera). The arm never read a tube's weight or liquid from the simulator: only the balance's display.
 
 ## What went wrong first, and the fixes
@@ -61,7 +68,8 @@ lie perfectly still, so "steady" never came. Like a real balance's filter, readi
 ## When the bench is not where the layout says (test B)
 
 On the same 20 seeds with the sample rack moved 1.6 to 3.0 cm and the balance 1.0 to 1.9 cm
-(`test_scenes.py`), the programmed arm weighs **0 of 60**: it finds no tube where the layout puts the cell
+(`test_scenes.py`), the programmed arm weighs **0 of 60** (measured 18 Nov, `results/evaluation_programmed_changed.json`;
+not rerun since): it finds no tube where the layout puts the cell
 and refuses to move, so nothing is knocked over. It is blind to such changes by design (it uses the layout's
 numbers, not its cameras). This is the test where a learned model that steers by its cameras has something
 to show ([dataset.md](dataset.md)).
@@ -85,8 +93,8 @@ The run saves every tube's numbers in `results/evaluation_programmed.json`.
 
 ## Next
 
-- Demonstrations are recorded ([dataset.md](dataset.md)): 120 training episodes (clean and nudged) for
-  SmolVLA, then π0.5.
+- Demonstrations are recorded ([dataset.md](dataset.md)): 120 training episodes (clean and nudged). SmolVLA
+  was trained on them; π0.5 is not started.
 - **2026-11-20:** SmolVLA's first training run (2 h on this Mac, 2 passes) fails all 6 test tries: it knows the
   route but not the grip. Full write-up: [smolvla-first-run.md](smolvla-first-run.md).
 - The same grip and moves load the rotor in Step 4: the next physics question is whether a tube held only by

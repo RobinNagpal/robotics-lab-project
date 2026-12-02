@@ -19,7 +19,8 @@ workers; the dataset is 700 MB (in `data/`, never committed).
 **Recorded again 2026-11-19** after a second water tube was added to the supply rack (for Step 3), so the
 pictures match the scene the models will be tested in: again 66 of 66 weighings kept (10 minutes), 120
 training and 12 validation episodes, converted to LeRobot's format (21,085 training frames). The old
-recording is in `data_one_water_tube/`. Nothing has been trained on either yet.
+recording is in `data_one_water_tube/`. SmolVLA was trained on the 19 Nov recording on 2026-11-20
+([smolvla-first-run.md](smolvla-first-run.md)).
 
 ![One nudged episode: five moments from the three cameras](figures/dataset-sample.jpg)
 
@@ -34,7 +35,7 @@ One weighing gives **two episodes**, one sentence each:
 
 The balance reading in between stays programmed (wait for a steady display) and is not part of any episode.
 
-Each episode is about 17 seconds: **151 to 218 frames** at 10 frames per second (21,081 training frames in
+Each episode is about 17 seconds: **151 to 218 frames** at 10 frames per second (21,085 training frames in
 all). Every frame holds:
 
 | Item | What |
@@ -92,7 +93,7 @@ and the balance 1.0 to 1.9 cm, in random directions, never within 1.5 cm of anyt
 | On the test scenes | Test A (normal) | Test B (changed) |
 |---|---|---|
 | Programmed arm | **60 of 60** | **0 of 60**: it finds no tube where the layout says one stands, and refuses to move (nothing knocked) |
-| SmolVLA (clean + nudged) | to measure | to measure |
+| SmolVLA (clean + nudged) | first run: 0 of 6 tries on seeds 0 to 2 (not the full test A) | not tried |
 
 The programmed arm is only blind to B because it uses the layout's numbers, not its cameras. Test B asks
 whether a model that steers by its cameras can cope.

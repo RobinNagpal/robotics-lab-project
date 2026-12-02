@@ -1,6 +1,6 @@
 # Step 2 Approach: Plan the Load
 
-**Status: part A (the solver) built and measured ([results.md](results.md)); part B not yet.** The overview is in [steps.md](../../docs/solutions/steps.md#step-2-plan-the-load).
+**Status: part A (the solver) built and measured ([results.md](results.md)); part B (Gemini) was never built: the Gemini quota ran out.** The overview is in [steps.md](../../docs/solutions/steps.md#step-2-plan-the-load).
 
 ## Goal
 
@@ -18,10 +18,11 @@ So that the rotor is balanced: the tubes' outward pulls add up to at most 1.0 g
 - Samples are never changed (no water added to a sample!). Only balance tubes are filled.
 - At most two balance tubes (there are two empty tubes), and at most five tubes in all.
 - A balance tube gets a cap once filled (Step 3), so its weight includes the cap's 2 g: at least 13.65 g
-  (an empty tube and its cap), at most that plus the 34.6 g of water an open tube holds at 35°.
+  (the heaviest empty tube and its cap), at most 47.95 g (the lightest empty tube, its cap, and the 34.6 g of
+  water an open tube holds at 35°).
 - **Every tube needs an empty hole beside it when it goes in** (the gripper's finger links need the room:
   [grip plan](../../grasp-plan/docs/results.md)). So a full rotor cannot be loaded, and the order matters.
-  Balance tubes (open, gripped at the top, with the least room) go in first, while both neighbours are empty.
+  Balance tubes go in first, while both neighbours are empty.
 - Fewest balance tubes first; among plans with the same number: balance tubes with both neighbours empty, then
   the lowest imbalance, then the fewest tubes going in beside a full hole.
 
@@ -42,9 +43,9 @@ Code: `solver.py` (`plan_load(weights)`), tests in `tests/test_solver.py`, measu
 Examples of what it must find: an **odd one** with its balance tube opposite; three equal samples in holes
 0, 2, 4 with no balance tube; a **mismatch** with two balance tubes.
 
-## B. Gemini Robotics-ER 2 with the solver as a tool
+## B. Gemini Robotics-ER 2 with the solver as a tool (not built)
 
-Gemini gets the weights and the job description, and can call `plan_load(weights)` (the solver). It decides
+The plan was: Gemini gets the weights and the job description, and can call `plan_load(weights)` (the solver). It decides
 which plan to use and **explains it in plain words**, for example:
 
 > *"Samples 0 and 2 weigh 42.01 g and 42.25 g: they go opposite each other (holes 0 and 3). Sample 1
@@ -55,7 +56,7 @@ The explanation is what the demo shows; the numbers come from the solver.
 **Also measured:** Gemini with no solver, asked to plan from the weights alone. This shows how often a
 language model gets the arithmetic wrong, which is why the tool is there.
 
-## How it will be measured (`results.md`)
+## How it is measured (`results.md`)
 
-On the true weights of 100 seeds (25 per job): plans within 1.0 g; plans with the fewest balance tubes;
-for Gemini without the tool, how far out of balance its plans are.
+On 100 seeds (25 per job), the solver gets Step 1-style readings (true weight plus up to 0.05 g) and its plans
+are graded on the true weights: plans within 1.0 g; plans with the fewest balance tubes.

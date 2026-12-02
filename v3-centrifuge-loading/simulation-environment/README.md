@@ -46,8 +46,8 @@ In the window, press Tab and turn on geom group 3 to see the collision walls.
 From straight above, the caps hide the samples' liquid and a tube is about 10 pixels wide, so Step 0 also
 gets two cameras on posts at the far edge of the bench, out of the arm's reach. Their places were chosen by
 counting the pixels of each tube and of its liquid each candidate camera sees, over 12 seeds
-([Step 0's approach](../step-0-find/docs/approach.md)). A map of where every camera stands, and the same tube as each
-Step 0 camera sees it: [the cameras](../docs/problem-statement/problem-statement.md#the-cameras).
+([Step 0's approach](../step-0-find/docs/approach.md#the-pictures), with the same tube as each camera sees it). A map of
+where every camera stands: [the cameras](docs/simulation-environment.md#10-the-cameras).
 
 Sizes, weights, pictures and where each model comes from: [`docs/objects.md`](docs/objects.md).
 

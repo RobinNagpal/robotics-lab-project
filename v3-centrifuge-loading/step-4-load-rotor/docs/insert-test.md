@@ -20,8 +20,8 @@ learned model, it is the programmed arm of Steps 1 and 3.
 - **Now in the shared scene** (`settings.PAD_TORSION`, 2026-11-23). Steps 1 and 3 were rerun with it: Step 1
   the same 60 of 60; Step 3 needed one fix (feel for the seat when putting the water tube back) and then works
   as before ([Step 3 results](../../step-3-fill-balance-tube/docs/results.md)).
-- **Not yet tested:** open balance tubes (no cap, held by their top, with water inside), holes with a full
-  neighbour, and the full Step 4 run from Step 2's plan.
+- **Tested afterwards** (the same day): open balance tubes, holes with a full neighbour, and the full Step 4
+  run from Step 2's plan, all seated ([results.md](results.md)).
 
 ## Words used here
 
