@@ -1,4 +1,4 @@
-# 0. Where We Are (2 Dec 2026)
+# 0. Where We Are (3 Dec 2026)
 
 The safety feature is built and works in the simulation. A camera on the ceiling watches the bench. When a
 person's hand comes too close to the moving robot, the arm slows down or stops. A person reached in 96 times
@@ -15,14 +15,15 @@ which is the reason we built all this, has a written plan but has not started ye
 | Safety layer | slows, holds or stops the arm; watchdog; speed limits; signed log and model list | 93 tests pass |
 | Stop distance and gentle stop | how close a hand may come, worked out from how fast the system reacts and stops | every stop finished in the time allowed |
 | Floor scanner | slows the arm as soon as someone steps up to the bench | fixed the one touch we had without it |
+| Test preparation | a fingerprint for every training and test picture; the test procedure frozen in a signed record | test and training pictures share no picture and no job |
 | Whole system, a person reaching in | 4 test jobs, 96 reaches | **0 touches while the robot moved**; 3 of 4 jobs balanced |
 | Whole system, nobody there | 20 jobs | **18 of 20** finish exactly as v3 does without the safety feature; 2 more finish with one short stop (0.1 to 0.4 s off v3's time). **19 of 20** loaded and balanced; the 20th fails in v3 too |
 
 ## Not done
 
 - **The tests for notified bodies.** The plan is written ([3.1 Test plan](3-testing/3.1-test-plan.md)), but
-  none of the three test packages has been run. The manufacturer file, the sample report and the short
-  video are not started either.
+  none of the three test packages has been run. The manufacturer file is a skeleton (outside git); the
+  sealed test set, the sample report and the short video are not started.
 - **One job stopped by a speed limit.** In one test job (seed 7), just after a slow-down, v3 asked one joint
   to turn a little faster than our limit, so the safety layer stopped the job. The arm's real speed was
   low. We have not looked into why.

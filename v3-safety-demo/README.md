@@ -50,6 +50,8 @@ The person, the camera and the detector (Track A):
 | `evaluate.py` | missed hands and false alarms on the test pictures, per condition |
 | `nobody_scan.py` | false alarms with nobody there over recorded jobs; mining them as training pictures |
 | `release_check.py` | the update test: may a new detector version replace the current one |
+| `data_manifest.py` | a SHA-256 fingerprint for every training, validation and test picture (`manifests/`); `--check` verifies the data |
+| `freeze_procedure.py` | freezes the test procedure (scripts, settings, model, data, pass criteria) in a signed record; `--check` shows any change |
 | `compare_runs.py` | the closed-loop runs side by side: contacts, gaps, stop times, time held and slowed |
 | `doc_figures.py` | the pictures in the overview docs (`docs/2-solution/images/`) |
 | `demo_video.py` | a short video of one job: a person reaches in, the arm slows, holds and carries on |
@@ -134,6 +136,11 @@ pixi run python run_guarded.py --hand none --detector yolo --workers 4 --name no
 
 # A short video: one job, a person reaches in, the arm slows, holds and carries on (about 2 min, one process)
 pixi run python demo_video.py              # docs/2-solution/images/demo-stop-and-resume.mp4 and .gif
+
+# 3 Dec: data fingerprints and the frozen test procedure (test plan P2-1 and section 4.4), seconds each
+pixi run python data_manifest.py                              # manifests/; add --check to verify the data
+pixi run python freeze_procedure.py --name procedure_v1      # results/procedure_v1.json, signed
+pixi run python freeze_procedure.py --check results/procedure_v1.json
 ```
 
 `run_guarded.py` now defaults to `--rule ssm --scanner`; `--rule fixed --no-scanner` gives the 27 November set-up.
