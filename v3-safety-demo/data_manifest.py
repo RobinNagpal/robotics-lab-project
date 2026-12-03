@@ -12,6 +12,7 @@ and tested on, with one combined data fingerprint; and two overlap checks betwee
 
     python data_manifest.py            # write the manifests and the index
     python data_manifest.py --check    # recompute and compare with the saved manifests (exit 1 on any change)
+    python data_manifest.py --sealed   # the sealed test set: manifests/sealed/, with its own overlap check
 
 The pictures themselves are not in git (``data/`` is ignored); the manifests are, so a later copy of the data
 can be checked against them.
@@ -33,7 +34,11 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "hands"
+SEALED = HERE / "data" / "sealed"  # the sealed test set (dataset.py --split sealed), kept apart
 OUT = HERE / "manifests"
+SEALED_OUT = OUT / "sealed"
+# Jobs 0 to 19 were run in the whole-system checks (v4, v5 nobody there), so the sealed set may not use them.
+USED_JOBS = set(range(20))
 COLUMNS = ["name", "seed", "image_sha256", "label_sha256", "depth_sha256"]
 VERSIONS = ["v1", "v2", "v3", "v4", "v5"]
 TEST_SPLIT = "test"
@@ -55,9 +60,9 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def seeds_from_meta(split: str) -> dict[str, int]:
+def seeds_from_meta(split: str, root: Path = DATA) -> dict[str, int]:
     """name -> job seed, from ``meta/<split>.jsonl`` when it exists."""
-    path = DATA / "meta" / f"{split}.jsonl"
+    path = root / "meta" / f"{split}.jsonl"
     if not path.exists():
         return {}
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
@@ -70,13 +75,13 @@ def seed_from_name(name: str) -> int | None:
     return int(m.group(1)) if m else None
 
 
-def manifest_rows(split: str) -> list[dict]:
-    meta_seeds = seeds_from_meta(split)
+def manifest_rows(split: str, root: Path = DATA) -> list[dict]:
+    meta_seeds = seeds_from_meta(split, root)
     rows = []
-    for image in sorted((DATA / "images" / split).glob("*.jpg")):
+    for image in sorted((root / "images" / split).glob("*.jpg")):
         name = image.stem
-        label = DATA / "labels" / split / f"{name}.txt"
-        depth = DATA / "depth" / split / f"{name}.png"
+        label = root / "labels" / split / f"{name}.txt"
+        depth = root / "depth" / split / f"{name}.png"
         seed = meta_seeds.get(name, seed_from_name(name))
         rows.append(
             {
@@ -200,26 +205,79 @@ def check() -> int:
             print(f"{split}: no saved manifest")
             bad += 1
             continue
-        old = {r["name"]: r for r in csv.DictReader(saved.open())}
-        new = {r["name"]: {k: str(v) for k, v in r.items()} for r in manifest_rows(split)}
-        missing, extra = old.keys() - new.keys(), new.keys() - old.keys()
-        changed = [n for n in old.keys() & new.keys() if old[n] != new[n]]
-        status = (
-            "same"
-            if not (missing or extra or changed)
-            else f"{len(changed)} changed, {len(missing)} missing, {len(extra)} new"
-        )
-        print(f"{split:20s} {status}")
-        bad += bool(missing or extra or changed)
+        bad += not compare(saved, manifest_rows(split), split)
     for saved in OUT.glob("*.csv"):
         if saved.stem not in splits_on_disk():
             print(f"{saved.stem}: in the manifests but not on disk")
             bad += 1
+    if (SEALED_OUT / "sealed.csv").exists():
+        bad += not compare(SEALED_OUT / "sealed.csv", manifest_rows("sealed", SEALED), "sealed")
     print("all pictures match their manifests" if not bad else f"{bad} split(s) differ")
     return 1 if bad else 0
+
+
+def compare(saved: Path, rows: list[dict], label: str) -> bool:
+    """Saved manifest vs the data now; prints one line, returns True when they are the same."""
+    old = {r["name"]: r for r in csv.DictReader(saved.open())}
+    new = {r["name"]: {k: str(v) for k, v in r.items()} for r in rows}
+    missing, extra = old.keys() - new.keys(), new.keys() - old.keys()
+    changed = [n for n in old.keys() & new.keys() if old[n] != new[n]]
+    same = not (missing or extra or changed)
+    print(
+        f"{label:20s} "
+        + ("same" if same else f"{len(changed)} changed, {len(missing)} missing, {len(extra)} new")
+    )
+    return same
+
+
+def write_sealed() -> int:
+    """The sealed set's manifest, in its own folder, with overlap checks against everything used so far."""
+    rows = manifest_rows("sealed", SEALED)
+    if not rows:
+        print("no sealed pictures in data/sealed/images/sealed")
+        return 1
+    SEALED_OUT.mkdir(parents=True, exist_ok=True)
+    text = csv_text(rows)
+    (SEALED_OUT / "sealed.csv").write_text(text)
+    seeds = sorted({r["seed"] for r in rows if r["seed"] != ""})
+    used_hashes = {r["image_sha256"] for split in splits_on_disk() for r in manifest_rows(split)}
+    shared = sum(r["image_sha256"] in used_hashes for r in rows)
+    old_jobs = sorted(
+        set(seeds) & (USED_JOBS | {s for split in splits_on_disk() for s in seeds_from_meta(split)})
+    )
+    summary = {
+        "written": datetime.now().isoformat(timespec="seconds"),
+        "what": "test plan P2-2: the sealed test set; not opened, measured or trained on before the final "
+        "test, and then measured once",
+        "pictures": len(rows),
+        "with a hand box": None,
+        "job seeds": seeds,
+        "fingerprint (sha256 of the csv)": hashlib.sha256(text.encode()).hexdigest(),
+        "overlap check": {
+            "pictures also in data/hands": shared,
+            "job seeds used before (jobs 0 to 19, or any data/hands split)": old_jobs,
+            "pass": shared == 0 and not old_jobs,
+        },
+    }
+    meta = SEALED / "meta" / "sealed.jsonl"
+    if meta.exists():
+        boxes = [json.loads(line).get("box") for line in meta.read_text().splitlines() if line.strip()]
+        summary["with a hand box"] = sum(b is not None for b in boxes)
+    (SEALED_OUT / "sealed.json").write_text(json.dumps(summary, indent=1) + "\n")
+    ok = summary["overlap check"]["pass"]
+    print(
+        f"sealed: {len(rows)} pictures, seeds {seeds}, "
+        f"fingerprint {summary['fingerprint (sha256 of the csv)'][:16]}…"
+    )
+    print(f"overlap check: {'pass' if ok else 'FAIL'} ({shared} shared pictures, old job seeds {old_jobs})")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--check", action="store_true", help="compare the data with the saved manifests")
-    sys.exit(check() if ap.parse_args().check else write())
+    ap.add_argument(
+        "--sealed", action="store_true", help="write the sealed test set's manifest (data/sealed)"
+    )
+    a = ap.parse_args()
+    sys.exit(check() if a.check else write_sealed() if a.sealed else write())

@@ -1,0 +1,29 @@
+7650 pictures; zones {'CLEAR': 3065, 'STOP': 3252, 'WARNING': 1333}; stop-zone with a box 3249
+  goal         stop                3247
+  goal         warning                5  <-- under 299
+  hand         glove_black          372
+  hand         glove_blue           382
+  hand         glove_green          387
+  hand         glove_purple         369
+  hand         glove_white          364
+  hand         skin_dark            326
+  hand         skin_light           350
+  hand         skin_medium          364
+  hand         skin_tan             338
+  hand height  high (>35 cm)        524
+  hand height  low (<20 cm)         859
+  hand height  middle              1869
+  hand showing fully               3152
+  hand showing hidden (<12 px)        3  <-- under 299
+  hand showing partly (<300 px)      97  <-- under 299
+  hand size    large (>1.05)       1078
+  hand size    medium              1094
+  hand size    small (<0.95)       1080
+  lighting     bright               827
+  lighting     dim                  790
+  lighting     normal              1635
+  sleeve       coat_white          1304
+  sleeve       sleeve_black         631
+  sleeve       sleeve_blue          645
+  sleeve       sleeve_grey          672
+conditions under 299 stop-zone hands: 3

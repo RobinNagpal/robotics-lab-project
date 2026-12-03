@@ -141,6 +141,15 @@ pixi run python demo_video.py              # docs/2-solution/images/demo-stop-an
 pixi run python data_manifest.py                              # manifests/; add --check to verify the data
 pixi run python freeze_procedure.py --name procedure_v1      # results/procedure_v1.json, signed
 pixi run python freeze_procedure.py --check results/procedure_v1.json
+
+# 3 Dec: the sealed test set (test plan P2-2), jobs never used; not measured until the final test
+pixi run python record_jobs.py --seeds 23 27 31 21 25 29 20 24 28 22 26 30 --workers 4      # 10 min
+pixi run python dataset.py --split sealed --jobs 20 21 22 23 24 25 26 27 28 29 30 31 --n 6000 --workers 4   # 42 min
+pixi run python dataset.py --split sealed --jobs 20 21 22 23 24 25 26 27 28 29 30 31 --start 50 --n 5950 \
+    --mode depth --workers 6                                          # the depth pictures (the first 50 done alone), 10 min
+pixi run python dataset.py --split sealed --jobs 20 21 22 23 24 25 26 27 28 29 30 31 --start 6000 --n 1650 \
+    --focus quota --rng 8 --mode both --workers 6                     # stop-zone hands for the quotas, 12 min
+pixi run python data_manifest.py --sealed                            # manifests/sealed/, overlap check
 ```
 
 `run_guarded.py` now defaults to `--rule ssm --scanner`; `--rule fixed --no-scanner` gives the 27 November set-up.

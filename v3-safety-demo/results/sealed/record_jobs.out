@@ -1,0 +1,24 @@
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+{"seed": 21, "scenario": "odd_one", "success": false, "snapshots": 1532, "sim_seconds": 384.3, "wall_seconds": 253.3}
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+{"seed": 23, "scenario": "mismatch", "success": false, "snapshots": 1934, "sim_seconds": 484.8, "wall_seconds": 308.9}
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+{"seed": 27, "scenario": "mismatch", "success": false, "snapshots": 1954, "sim_seconds": 489.8, "wall_seconds": 312.8}
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+{"seed": 31, "scenario": "mismatch", "success": false, "snapshots": 2148, "sim_seconds": 538.4, "wall_seconds": 379.7}
+{"seed": 24, "scenario": "pairs", "success": true, "snapshots": 425, "sim_seconds": 107.7, "wall_seconds": 52.2}
+{"seed": 20, "scenario": "pairs", "success": true, "snapshots": 901, "sim_seconds": 226.6, "wall_seconds": 154.2}
+{"seed": 25, "scenario": "odd_one", "success": false, "snapshots": 1475, "sim_seconds": 370.2, "wall_seconds": 230.6}
+{"seed": 29, "scenario": "odd_one", "success": false, "snapshots": 1296, "sim_seconds": 325.4, "wall_seconds": 190.0}
+{"seed": 30, "scenario": "triangle", "success": true, "snapshots": 667, "sim_seconds": 168.1, "wall_seconds": 73.0}
+{"seed": 28, "scenario": "pairs", "success": true, "snapshots": 867, "sim_seconds": 218.2, "wall_seconds": 141.5}
+{"seed": 22, "scenario": "triangle", "success": true, "snapshots": 675, "sim_seconds": 170.2, "wall_seconds": 112.0}
+{"seed": 26, "scenario": "triangle", "success": true, "snapshots": 663, "sim_seconds": 167.2, "wall_seconds": 115.6}
+recorded 14537 snapshots from 12 jobs
+real 600.10
+user 2303.30
+sys 22.47

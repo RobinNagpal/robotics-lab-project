@@ -17,6 +17,11 @@ Splits never share a job: the test pictures come from other seeds' jobs (other t
 training and validation pictures.
 
     python dataset.py --split train --jobs 0 1 2 3 --n 1500 --workers 2
+
+The sealed test set (``--split sealed``, test plan P2-2) is written to ``data/sealed/`` instead of
+``data/hands/``, so no training, validation or evaluation command finds it by accident:
+
+    python dataset.py --split sealed --jobs 20 21 22 23 24 25 26 27 28 29 30 31 --n 6000 --workers 4
 """
 
 from __future__ import annotations
@@ -40,7 +45,24 @@ import zones
 HERE = Path(__file__).resolve().parent
 JOBS = HERE / "data" / "jobs"
 OUT = HERE / "data" / "hands"
+SEALED = HERE / "data" / "sealed"  # the sealed test set (test plan P2-2): kept apart from every other split
+
+
+# The splits and the random seed each is rendered with by default.
+SPLITS = {"train": 1, "val": 2, "test": 3, "train_extra": 4, "val_extra": 5, "train_extra2": 6, "sealed": 7}
+
+
+def out_dir(split: str) -> Path:
+    return SEALED if split == "sealed" else OUT
+
+
 NOBODY = 1 / 7  # share of pictures with nobody in them
+# focus "quota" (the sealed set's top-up, test plan P2-3): every picture a hand reaching into the stop zone,
+# at the end of its reach, with the hand colours and sleeves taken in turn so each gets the same number, and
+# 3 pictures in 10 with the wrist held high (36 to 50 cm above the bench, inside the operating conditions).
+QUOTA_HANDS = sorted(hand.HAND_COLOURS)
+QUOTA_SLEEVES = sorted(hand.SLEEVES)
+QUOTA_HIGH = (0.36, 0.50)
 MIN_PIXELS = 12  # fewer hand pixels than this showing: no box (too little to find)
 JPEG_QUALITY = 92
 
@@ -84,10 +106,11 @@ def render_chunk(job: tuple[str, int, list[int], int, int, str, str]) -> list[di
     partly covers the hand), and most hands wear dark gloves.
     """
     split, start, seeds, count, rng_seed, mode, focus = job
+    out = out_dir(split)
     rng = np.random.default_rng([rng_seed, start])
     w, h = cameras.SAFETY.width, cameras.SAFETY.height
     for sub in ("images", "labels", "depth"):
-        (OUT / sub / split).mkdir(parents=True, exist_ok=True)
+        (out / sub / split).mkdir(parents=True, exist_ok=True)
     rows = []
     worlds = {}
     for k in range(count):
@@ -108,7 +131,15 @@ def render_chunk(job: tuple[str, int, list[int], int, int, str, str]) -> list[di
         lighting = str(rng.choice(list(scene_plus.LIGHTING), p=[0.25, 0.5, 0.25]))
         scale = float(rng.uniform(*scene_plus.LIGHTING[lighting]))
         scene_plus.set_lighting(model, scale)
-        look = hand.Look.draw(rng, dark_gloves=focus == "near_robot")
+        i = start + k
+        if focus == "quota":
+            look = hand.Look(
+                size=float(rng.uniform(0.85, 1.15)),
+                hand=QUOTA_HANDS[i % len(QUOTA_HANDS)],
+                sleeve=QUOTA_SLEEVES[(i // len(QUOTA_HANDS)) % len(QUOTA_SLEEVES)],
+            )
+        else:
+            look = hand.Look.draw(rng, dark_gloves=focus == "near_robot")
         hand.set_look(model, look)
         mujoco.mj_forward(model, data)
         row = {
@@ -118,40 +149,49 @@ def render_chunk(job: tuple[str, int, list[int], int, int, str, str]) -> list[di
             "lighting": lighting,
             "light_scale": round(scale, 3),
         }
-        if rng.random() < NOBODY:
+        if focus == "quota":
+            row["quota"] = True
+        if focus != "quota" and rng.random() < NOBODY:
             hand.place(model, data, None, np.array([1.0, 0, 0, 0]))
             row.update(goal="nobody", phase="none")
         else:
-            wanted = hand.NEAR_ROBOT if focus == "near_robot" and rng.random() < 0.6 else None
+            if focus == "quota":
+                wanted = "stop"
+            else:
+                wanted = hand.NEAR_ROBOT if focus == "near_robot" and rng.random() < 0.6 else None
             goal, reach = hand.draw_reach(rng, model, data, 0.0, 0.0, goal=wanted)
-            phase = str(rng.choice(["in", "pause", "out"], p=[0.4, 0.4, 0.2]))
+            phase = (
+                "pause" if focus == "quota" else str(rng.choice(["in", "pause", "out"], p=[0.4, 0.4, 0.2]))
+            )
             t = {
                 "in": rng.uniform(reach.t0, reach.t_arrive),
                 "pause": rng.uniform(reach.t_arrive, reach.t_leave),
                 "out": rng.uniform(reach.t_leave, reach.t_end),
             }[phase]
             wrist = reach.wrist(t)
+            if focus == "quota" and i % 10 < 3:
+                wrist = np.array([wrist[0], wrist[1], rng.uniform(*QUOTA_HIGH)])
             hand.place(model, data, wrist, reach.quat())
             row.update(goal=goal, phase=phase, hand_height=round(float(wrist[2]), 3), **asdict(look))
         mujoco.mj_forward(model, data)
         truth = zones.truth(model, data)
         gap = zones.distance_to_robot(model, data) if truth.visible else 0.5
         rgb.update_scene(data, camera=cameras.SAFETY.name)
-        picture = rgb.render()
+        picture = rgb.render() if mode != "depth" else None  # depth pass: the colour picture exists
         seg.update_scene(data, camera=cameras.SAFETY.name)
         pixels, box = hand_box(seg.render(), hand_ids)
         name = f"{split}_{start + k:05d}"
         if mode in ("all", "both"):
-            Image.fromarray(picture).save(OUT / "images" / split / f"{name}.jpg", quality=JPEG_QUALITY)
+            Image.fromarray(picture).save(out / "images" / split / f"{name}.jpg", quality=JPEG_QUALITY)
             label = ""
             if box is not None:
                 x0, y0, x1, y1 = box
                 cx, cy, bw, bh = (x0 + x1) / 2 / w, (y0 + y1) / 2 / h, (x1 - x0) / w, (y1 - y0) / h
                 label = f"0 {cx:.6f} {cy:.6f} {bw:.6f} {bh:.6f}\n"
-            (OUT / "labels" / split / f"{name}.txt").write_text(label)
+            (out / "labels" / split / f"{name}.txt").write_text(label)
         if mode in ("depth", "both"):
             dep.update_scene(data, camera=cameras.SAFETY.name)
-            save_depth(OUT / "depth" / split / f"{name}.png", dep.render())
+            save_depth(out / "depth" / split / f"{name}.png", dep.render())
         row.update(
             name=name,
             zone=truth.zone.name,
@@ -179,13 +219,12 @@ def load_depth(path: Path) -> np.ndarray:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument(
-        "--split", required=True, choices=["train", "val", "test", "train_extra", "val_extra", "train_extra2"]
-    )
+    p.add_argument("--split", required=True, choices=SPLITS)
     p.add_argument("--jobs", type=int, nargs="+", required=True, help="recorded job seeds to draw from")
     p.add_argument("--n", type=int, required=True)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--rng", type=int, default=None, help="default: a different one per split")
+    p.add_argument("--start", type=int, default=0, help="number of the first picture (to add to a split)")
     p.add_argument(
         "--mode",
         choices=["all", "depth", "both"],
@@ -194,40 +233,40 @@ def main() -> None:
     )
     p.add_argument(
         "--focus",
-        choices=["none", "near_robot"],
+        choices=["none", "near_robot", "quota"],
         default="none",
         help="near_robot: v2's extra pictures, hands where the robot is and mostly dark gloves",
     )
     args = p.parse_args()
-    rng_seed = (
-        args.rng
-        if args.rng is not None
-        else {"train": 1, "val": 2, "test": 3, "train_extra": 4, "val_extra": 5, "train_extra2": 6}[
-            args.split
-        ]
-    )
+    out = out_dir(args.split)
+    rng_seed = args.rng if args.rng is not None else SPLITS[args.split]
     chunk = 50
     work = [
-        (args.split, s, args.jobs, min(chunk, args.n - s), rng_seed, args.mode, args.focus)
-        for s in range(0, args.n, chunk)
+        (args.split, s, args.jobs, min(chunk, args.start + args.n - s), rng_seed, args.mode, args.focus)
+        for s in range(args.start, args.start + args.n, chunk)
     ]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows = [r for part in pool.map(render_chunk, work) for r in part]
     if args.mode == "depth":
         # The same moments as the pictures already there: same names, truth and boxes.
-        before = [
-            json.loads(line) for line in (OUT / "meta" / f"{args.split}.jsonl").read_text().splitlines()
-        ]
-        same = len(before) == len(rows) and all(
-            a["name"] == b["name"]
-            and a["zone"] == b["zone"]
-            and a["box"] == (list(b["box"]) if b["box"] else None)
-            for a, b in zip(before, rows, strict=True)
+        lines = (out / "meta" / f"{args.split}.jsonl").read_text().splitlines()
+        before = {r["name"]: r for r in map(json.loads, lines)}
+        same = all(
+            b["name"] in before
+            and before[b["name"]]["zone"] == b["zone"]
+            and before[b["name"]]["box"] == (list(b["box"]) if b["box"] else None)
+            for b in rows
         )
         print(f"{args.split}: {len(rows)} depth pictures; {'same moments as before' if same else 'MISMATCH'}")
         return
-    (OUT / "meta").mkdir(parents=True, exist_ok=True)
-    (OUT / "meta" / f"{args.split}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    (out / "meta").mkdir(parents=True, exist_ok=True)
+    meta = out / "meta" / f"{args.split}.jsonl"
+    if args.start > 0:  # adding to a split: keep what is there, and never reuse a name
+        kept = [json.loads(line) for line in meta.read_text().splitlines() if line.strip()]
+        if {r["name"] for r in kept} & {r["name"] for r in rows}:
+            raise SystemExit(f"{args.split}: --start {args.start} would reuse picture names")
+        rows = kept + rows
+    meta.write_text("".join(json.dumps(r) + "\n" for r in rows))
     zones_seen = {z: sum(r["zone"] == z for r in rows) for z in ("CLEAR", "WARNING", "STOP")}
     boxes = sum(r["box"] is not None for r in rows)
     print(f"{args.split}: {len(rows)} pictures, {boxes} with a hand box; zones {zones_seen}")
