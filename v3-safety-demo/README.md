@@ -10,8 +10,8 @@ simulation, and v3 itself is not changed.
 ## Status (2 Dec 2026)
 
 **Built and working in simulation.** A person reached in 96 times during real v3 jobs, and the robot never
-touched them while it was moving. With nobody there, 19 of 20 jobs finish exactly as v3 does without the
-safety feature (the 20th fails in v3 too). **The tests for notified bodies are planned, not run yet.** Details:
+touched them while it was moving. With nobody there, 18 of 20 jobs finish exactly as v3 does without the
+safety feature and 19 of 20 are loaded and balanced (the 20th fails in v3 too). **The tests for notified bodies are planned, not run yet.** Details:
 [docs/0-where-we-are.md](docs/0-where-we-are.md).
 
 ## Where to read (in this order)

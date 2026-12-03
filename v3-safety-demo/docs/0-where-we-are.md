@@ -16,7 +16,7 @@ which is the reason we built all this, has a written plan but has not started ye
 | Stop distance and gentle stop | how close a hand may come, worked out from how fast the system reacts and stops | every stop finished in the time allowed |
 | Floor scanner | slows the arm as soon as someone steps up to the bench | fixed the one touch we had without it |
 | Whole system, a person reaching in | 4 test jobs, 96 reaches | **0 touches while the robot moved**; 3 of 4 jobs balanced |
-| Whole system, nobody there | 20 jobs | **19 of 20** finish exactly as v3 does without the safety feature (the 20th fails in v3 too) |
+| Whole system, nobody there | 20 jobs | **18 of 20** finish exactly as v3 does without the safety feature; 2 more finish with one short stop (0.1 to 0.4 s off v3's time). **19 of 20** loaded and balanced; the 20th fails in v3 too |
 
 ## Not done
 

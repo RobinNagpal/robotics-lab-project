@@ -158,8 +158,8 @@ new camera.
 - 0.1 s + the 0.4 s ramp-down = 0.5 s < 0.625 s: the arm counts as at reduced speed before the hand can start,
   so the 0.82 m distance applies, not 1.92 m (`tests/test_ssm.py` checks it).
 
-**Results**, test jobs 4 to 7 (`python compare_runs.py person_perfect_ssm person_perfect_scanner person_yolo_v4
-person_yolo_v4_scanner`):
+**Results**, test jobs 4 to 7, before the racks were fixed to the table on 1 Dec (`python compare_runs.py
+person_perfect_ssm person_perfect_scanner_oldracks person_yolo_v4 person_yolo_v4_scanner_oldracks`):
 
 | | Perfect, no scanner | Perfect + scanner | YOLO v4, no scanner | **YOLO v4 + scanner** |
 |---|---|---|---|---|

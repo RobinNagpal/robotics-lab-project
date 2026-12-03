@@ -13,13 +13,20 @@ registry). The sections below say where that changed things.
 
 No v3 file was changed. Everything is in `v3-safety-demo/`.
 
+> **Update (3 December).** This page records the layer as built on 27 November. Since then: a hand close to the
+> robot causes a **controlled (gentle) stop** instead of an instant hold, and the fixed zones were replaced in the
+> closed loop by **separation distances** that depend on the robot's speed, with a **floor scanner**
+> ([separation.md](separation.md)); the active model is **v5**, with v4 kept for rollback
+> ([detector-results.md](detector-results.md)); there are **93 unit tests**. The current description is
+> [2.4 Safety layer](../2-solution/2.4-safety-layer.md).
+
 ## What it does, in short
 
 | Situation | What the arm does |
 |---|---|
 | No hand near | runs exactly as in v3 (same to the last bit: same results on all 20 jobs) |
 | Hand in the **warning zone** | slows to 25% speed |
-| Hand in the **stop zone** | holds where it is (stops within about 20 ms in the simulation) |
+| Hand in the **stop zone** | holds where it is (27 Nov: stopped within about 20 ms; since 30 Nov a controlled stop, about 0.3 s from full speed) |
 | No hand for **1 second** | carries on from exactly where it was paused |
 | Camera frame **missing, late or frozen**; detector **crashes, talks nonsense or is too slow** | holds; carries on after 1 s of good frames with no hand |
 | A command **too fast** or **outside the work-area box**; the **emergency stop** | stops and stays stopped until an operator resets it |
@@ -116,7 +123,7 @@ versions were made active in, so `rollback()` goes back to the version before. `
 log, build)` is the one way a trained detector is made.
 
 The registry is `models/registry.json`: v1, then v2, approved and activated in that order (v2 active, v1 to roll
-back to). The model files themselves (`models/hand_v1.pt`, `hand_v2.pt`) are not committed; their fingerprints
+back to; since then v4 and v5 were added, and today v5 is active with v4 to roll back to). The model files themselves (`models/hand_v1.pt`, `hand_v2.pt`) are not committed; their fingerprints
 are.
 
 ## Files
@@ -227,7 +234,7 @@ as planned. Met on 4 of 4 jobs.
 
 ### 4. Unit tests
 
-51 tests (`pytest tests`, about 10 s) covering: running exactly as v3 with nothing near; 25% speed; hold and carry
+51 tests on 27 Nov, 93 today (`pytest tests`, under a minute) covering: running exactly as v3 with nothing near; 25% speed; hold and carry
 on after 1 s; holding where the arm is, then easing back; each camera fault (missing, dead, 200 ms late, frozen
 number, same picture, not a frame); each detector fault (crash, unknown zone, NaN score, score above 1, wrong
 version, not an answer, too slow); too fast per joint and for the gripper; leaving the gripper's box and the
