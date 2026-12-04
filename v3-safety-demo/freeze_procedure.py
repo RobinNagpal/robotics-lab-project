@@ -21,9 +21,7 @@ listed file shows up in ``--check`` and must be reported as a deviation.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -31,112 +29,91 @@ from pathlib import Path
 import evaluate
 import guard as G
 import keys
+import nobody_scan
 import registry as R
 import release_check
 import ssm
+from provenance import DATA_RECORDS, PLAN, PROCEDURE, SAFETY_CODE, fingerprints, git, sha256_file, uncommitted
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 
-# Scripts that make a number in the test report (data, rendering, measuring, comparing).
-PROCEDURE = [
-    "record_jobs.py",
-    "render.py",
-    "cameras.py",
-    "scene_plus.py",
-    "hand.py",
-    "dataset.py",
-    "data_manifest.py",
-    "train_yolo.py",
-    "evaluate.py",
-    "nobody_scan.py",
-    "release_check.py",
-    "run_guarded.py",
-    "compare_runs.py",
-]
-# The fixed safety code around the model: the thing under test.
-SAFETY_CODE = [
-    "detector.py",
-    "box_zone.py",
-    "zones.py",
-    "ssm.py",
-    "guard.py",
-    "sensing.py",
-    "safety_log.py",
-    "registry.py",
-    "keys.py",
-]
-PLAN = ["docs/3-testing/3.1-test-plan.md"]
-DATA_RECORDS = ["manifests/index.json"]
 REGISTRY = HERE / "models" / "registry.json"
 
 PASS_CRITERIA = {
-    "picture level (P2-5)": "missed stop-zone hands <= 1% per picture, one-sided 95% Clopper-Pearson "
-    "upper bound, "
-    "over the whole ODD; every condition reported with its own count and bound",
-    "per condition (section 4.3)": "at least 299 stop-zone hands per condition; a condition whose point "
-    "estimate is "
-    "above the target is a finding even if its bound overlaps",
-    "nobody there (P2-6)": "false alarms with nobody present no higher than the current released "
-    "version (rule 5)",
-    "closed loop (P2-7)": "0 reach-level failures in at least 299 reaches: (a) contact with the robot "
-    "moving faster "
-    "than 10 mm/s, or (b) the hand inside S while the robot moves with no stop command within "
-    "T_r = 0.2 s",
-    "update test (P2-8)": "release rules 1 to 5 of release_check.py, both versions on the same pictures",
+    "picture level (P2-5)": "missed stop-zone hands <= 1% per picture, one-sided 95% Clopper-Pearson upper "
+    "bound, over the whole ODD, on the sealed set; every condition reported with its own count and bound; "
+    "the job-cluster bootstrap is reported next to it",
+    "per condition (section 4.3)": "a condition is claimed only with at least 299 stop-zone hands; a "
+    "claimed condition whose point estimate is above 1% is a finding even if its bound overlaps. Conditions "
+    "under 299 on the sealed set are reported without a claim: partly hidden hands (97) and hands with "
+    "under 12 pixels showing (3, a camera limit)",
+    "nobody there (P2-6)": "false alarms with nobody present: one-sided 95% upper bound <= 0.2% per picture "
+    "(proposed), and no more than v4 on the same pictures (release rule 5); the longest run of consecutive "
+    "alarm snapshots is reported (a pose that could hold the arm for good)",
+    "closed loop (P2-7)": "0 reach-level failures in at least 299 reaches inside S with the robot moving: "
+    "(a) contact with the robot moving faster than 10 mm/s, or (b) the hand inside S while the robot moves "
+    "with no stop command within T_r = 0.2 s. Hands first seen already inside S are reported apart and, "
+    "as the plan says, fail P2-7 while they occur (known weakness 3: the camera's view at the bench edge)",
+    "update test (P2-8)": "release rules 1 to 6 of release_check.py, v4 and v5 on the same sealed pictures; "
+    "rule 6 is the paired exact test (McNemar) on stop-zone hands, no significant loss at 95%",
     "one shot (section 4.4)": "the model under test is measured once on the sealed set; a later version "
-    "needs a "
-    "newly made sealed set or the notified body's agreement",
+    "needs a newly made sealed set or the notified body's agreement",
 }
 
 DEVIATIONS = [
-    "The threshold procedure changed on 30 Nov 2026 after v3 had been measured on the test set (ties go "
-    "to the "
-    "lowest threshold; validation grew to val + val_extra; a cap on clear false alarms). It was recorded in "
-    "results/v4_procedure.json before v4 was trained, but committed to git only on 1 Dec (9a1f834).",
-    "release_check.py and nobody_scan.py differ from the SHA-256 in results/v4_procedure.json: on 2 Dec "
-    "a path in "
-    "their comments changed (docs/integration.md -> docs/details/integration.md). The code is unchanged "
-    "(git diff 9a1f834 321c1f5).",
-    "The 3,000-picture test split (jobs 4 to 7) was used to measure v1 to v5 and to choose between "
-    "them, so it is "
-    "not sealed. The sealed set comes from 12 new job seeds; seeds 8 to 19 are excluded because the v4 "
-    "and v5 "
-    "nobody-there runs used them.",
-    "v5 was released by a documented deviation from release rule 1 (3 missed stop-zone hands against "
-    "v4's 2; the "
-    "extra one is a hand under the arm with 1 pixel showing): docs/details/detector-results.md.",
+    "The threshold procedure changed on 30 Nov 2026 after v3 had been measured on the test set (ties go to "
+    "the lowest threshold; validation grew to val + val_extra; a cap on clear false alarms). It was "
+    "recorded in results/v4_procedure.json before v4 was trained, but committed to git only on 1 Dec "
+    "(9a1f834).",
+    "release_check.py and nobody_scan.py differ from the SHA-256 in results/v4_procedure.json: on 2 Dec a "
+    "path in their comments changed (docs/integration.md -> docs/details/integration.md). The code is "
+    "unchanged (git diff 9a1f834 321c1f5).",
+    "The 3,000-picture test split (jobs 4 to 7) was used to measure v1 to v5 and to choose between them, so "
+    "it is not sealed. The sealed set comes from 12 new job seeds; seeds 8 to 19 are excluded because the "
+    "v4 and v5 nobody-there runs used them.",
+    "v5 was released by a documented deviation from release rule 1 (3 missed stop-zone hands against v4's "
+    "2; the extra one is a hand under the arm with 1 pixel showing): docs/details/detector-results.md.",
+    "Two ODD conditions have fewer than 299 stop-zone hands on the sealed set and are not claimed: partly "
+    "hidden hands (97) and hands with under 12 pixels showing (3). Decided 4 Dec 2026: no more pictures are "
+    "made for this phase.",
 ]
 
-PLANNED_BEFORE_SEALED_USE = [
-    "job-cluster bootstrap in evaluate.py and a separation-violation count in compare_runs.py (test "
-    "plan item 4)",
-    "a paired exact test in release_check.py (item 6)",
-    "code fingerprints written into every result; the separation settings signed (item 10)",
-    "these change listed files, so a new record (procedure_v2) is written after them and before the "
-    "sealed set "
-    "is first used",
+CHANGES_SINCE_V1 = [
+    "provenance.py (new): the file lists, the git commit and code fingerprints written into every result; "
+    "--procedure makes each final-test script refuse to run if anything listed changed since this record",
+    "evaluate.py: --split sealed; --version (model and threshold from the signed registry); per-picture "
+    "results; results by job and a job-cluster bootstrap; per-condition claim only at 299+ stop-zone hands "
+    "(item 4)",
+    "nobody_scan.py: --sealed, --workers (random numbers per job), --also (a second version on the same "
+    "frames), results by job, longest alarm run, job-cluster bootstrap",
+    "compare_runs.py: reaches inside S with the robot moving, stop-command delay, separation violations, "
+    "reach-level failures with their bound, --total over several passes (item 4)",
+    "release_check.py: rule 6, a paired exact test (McNemar) on stop-zone hands (item 6)",
+    "run_guarded.py: provenance in every run and row; --procedure",
+    "the signed record now also holds the sealed set's fingerprint and the SHA-256 of jobs 20 to 31's "
+    "recordings",
 ]
 
-
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def git(*args: str) -> str:
-    return subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True, check=True).stdout.strip()
-
-
-def fingerprints() -> dict[str, dict[str, str]]:
-    return {
-        group: {f: sha256_file(HERE / f) for f in files}
-        for group, files in (
-            ("procedure scripts", PROCEDURE),
-            ("safety code under test", SAFETY_CODE),
-            ("test plan", PLAN),
-            ("data records", DATA_RECORDS),
-        )
-    }
+SEALED_JOBS = list(range(20, 32))
+FINAL_TEST = [
+    "pixi run python data_manifest.py --check",
+    "pixi run python evaluate.py --version v5 --split sealed --name sealed_v5 --current "
+    "results/evaluation_v4.json --procedure results/procedure_v2.json",
+    "pixi run python evaluate.py --version v4 --split sealed --name sealed_v4 --procedure "
+    "results/procedure_v2.json",
+    "pixi run python nobody_scan.py --version v5 --also v4 --sealed --workers 4 --name sealed_v5 "
+    "--procedure results/procedure_v2.json",
+    "pixi run python release_check.py results/evaluation_sealed_v4.json results/evaluation_sealed_v5.json "
+    "--nobody results/nobody_sealed_v5__v4.json results/nobody_sealed_v5.json --out "
+    "results/release_sealed_v5.json",
+    "pixi run python run_guarded.py --hand person --detector yolo --version v5 --seeds 20 21 22 23 24 25 26 "
+    "27 28 29 30 31 --workers 4 --rng 1 --name sealed_person_v5_r1 --procedure results/procedure_v2.json",
+    "then passes with --rng 2, 3, ... (names sealed_person_v5_r2, ...) until the reaches inside S with the "
+    "robot moving reach 299, at most 6 passes",
+    "pixi run python compare_runs.py sealed_person_v5_r1 [sealed_person_v5_r2 ...] --total --out "
+    "results/sealed_closed_loop.json",
+]
 
 
 def settings() -> dict:
@@ -147,14 +124,29 @@ def settings() -> dict:
             "clear false-alarm cap": f"current version's test rate + {evaluate.FALSE_CLEAR_SLACK / 2:.3f}",
             "validation splits": ["val", "val_extra"],
             "tie-break": "fewest misses on validation; ties -> lowest threshold",
+            "model under test (--version)": "threshold and picture size from the signed registry",
+            "stop-zone hands needed to claim a condition": evaluate.CLAIM_MIN_STOP,
+            "job-cluster bootstrap": {
+                "resamples": evaluate.BOOTSTRAP_RESAMPLES,
+                "rng seed": evaluate.BOOTSTRAP_SEED,
+            },
         },
         "release rules (release_check.py)": {
             "rule 3 slack (false alarms when clear)": release_check.FALSE_SLACK,
             "rule 4 slack (misses per condition)": release_check.CONDITION_SLACK,
+            "rule 6 paired exact test, one-sided alpha": release_check.PAIRED_ALPHA,
             "rules": "1 no more missed stop-zone hands; 2 no more missed hands in any zone; 3 false "
             "alarms when "
             "clear at most 1 point higher; 4 at most 1 more miss in any condition; 5 no more false alarms "
-            "with nobody there",
+            "with nobody there; 6 paired exact test (McNemar) on stop-zone hands, no significant loss at 95%",
+        },
+        "nobody there (nobody_scan.py)": {
+            "snapshots": "every 2nd recorded snapshot (0.5 s apart), one lighting level each",
+            "random numbers": "numpy default_rng([7, job seed]) per job",
+            "job-cluster bootstrap": {
+                "resamples": nobody_scan.BOOTSTRAP_RESAMPLES,
+                "rng seed": nobody_scan.BOOTSTRAP_SEED,
+            },
         },
         "separation distances (ssm.py)": {
             "v_hand m/s": ssm.V_HAND,
@@ -213,20 +205,25 @@ def model_under_test(key: bytes) -> dict:
 
 def data_version() -> dict:
     index = json.loads((HERE / "manifests" / "index.json").read_text())
+    sealed = json.loads((HERE / "manifests" / "sealed" / "sealed.json").read_text())
     return {
         "splits": {s: v["fingerprint (sha256 of the csv)"] for s, v in index["splits"].items()},
         "model data fingerprints": {v: u["data fingerprint"] for v, u in index["model versions"].items()},
         "overlap check passed": index["overlap check (test vs development)"]["pass"],
+        "sealed set": {
+            k: sealed[k]
+            for k in ("pictures", "job seeds", "fingerprint (sha256 of the csv)", "overlap check")
+        },
+        "sealed job recordings (sha256)": {
+            f"seed{s}.npz": sha256_file(HERE / "data" / "jobs" / f"seed{s}.npz") for s in SEALED_JOBS
+        },
     }
 
 
 def write(name: str) -> int:
     key = keys.load()
     listed = PROCEDURE + SAFETY_CODE + PLAN + DATA_RECORDS
-    dirty = [
-        line[3:]
-        for line in git("status", "--porcelain", "--", *[f"v3-safety-demo/{f}" for f in listed]).splitlines()
-    ]
+    dirty = uncommitted(listed)
     record = {
         "name": name,
         "written": datetime.now().isoformat(timespec="seconds"),
@@ -242,7 +239,8 @@ def write(name: str) -> int:
         "settings": settings(),
         "pass criteria": PASS_CRITERIA,
         "deviations so far": DEVIATIONS,
-        "planned changes before the sealed set is used": PLANNED_BEFORE_SEALED_USE,
+        "changes since procedure_v1": CHANGES_SINCE_V1,
+        "final test, in this order (each run once)": FINAL_TEST,
     }
     record["signature"] = keys.sign(key, R._canonical(record))
     out = HERE / "results" / f"{name}.json"

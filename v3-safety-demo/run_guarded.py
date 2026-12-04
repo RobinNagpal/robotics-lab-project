@@ -21,9 +21,17 @@ GB model again, its answer is taken as the bench's truth, which is what SAM 3 ga
                        to the robot as it is now; --rule fixed: the fixed zones around the arm's base
     --max-hold 120     end a job held this long without a break (a false hold that never clears, so it can't
                        stall the batch; recorded as the job's error); 0: no limit
+    --procedure FILE   the signed procedure record the run is made under (``results/procedure_vN.json``):
+                       nothing starts if any script, the model or the settings changed since it was written
+
+Which code made the run is kept with it (``provenance.py``): ``results/<run>/provenance.json`` (the git
+commit, the SHA-256 of every script and safety file, the separation settings and the procedure record, if
+any), and in short in every job's row (``provenance``: the git commit, the code fingerprint, the record's
+name).
 
     cd v3-safety-demo
     pixi run python run_guarded.py --seeds 4 5 --workers 2 --hand person --detector yolo --version v2
+    pixi run python run_guarded.py ... --procedure results/procedure_v2.json      # the final test
 """
 
 from __future__ import annotations
@@ -55,7 +63,8 @@ for p in [HERE, *(V3 / s for s in STEPS)]:
 OUT = HERE / "results"
 MODELS = HERE / "models"
 V3_RESULTS = V3 / "step-6-whole-run" / "results" / "whole_run.json"
-# Fields that differ from run to run whatever happens (wall-clock times).
+# Fields that differ from run to run whatever happens (wall-clock times). Only v3's own fields are compared,
+# so the ones added here (the guard's, the visits, the provenance) never count as a difference.
 NOT_COMPARED = {"wall_seconds", "step0_seconds", "seed"}
 
 
@@ -223,7 +232,18 @@ def main() -> None:
         help="end a job held this many seconds without a break (a hold that never clears); 0: no limit",
     )
     p.add_argument("--name", default=None)
+    p.add_argument(
+        "--procedure",
+        default=None,
+        metavar="RECORD",
+        help="the signed procedure record to run under (results/procedure_vN.json): refuse to start if the "
+        "code, the model or the settings changed since it was written",
+    )
     a = p.parse_args()
+    import provenance
+
+    if a.procedure:
+        provenance.require(a.procedure)
     version = a.version
     if a.detector == "yolo" and version is None:
         import keys
@@ -232,6 +252,13 @@ def main() -> None:
         version = Registry(MODELS / "registry.json", key=keys.load()).active
     name = a.name or f"guarded_{a.hand}_{version or a.detector}"
     (OUT / name).mkdir(parents=True, exist_ok=True)
+    made_with = provenance.provenance(a.procedure)
+    (OUT / name / "provenance.json").write_text(json.dumps(made_with, indent=1) + "\n")
+    short = {
+        "git commit": made_with["git commit"],
+        "code fingerprint": made_with["code fingerprint (sha256 over the file list below)"],
+        "procedure record name": made_with.get("procedure record", {}).get("name"),
+    }
     v3_rows = {r["seed"]: r for r in json.loads(V3_RESULTS.read_text())}
     rows = []
     max_hold = a.max_hold or None
@@ -242,6 +269,7 @@ def main() -> None:
         # Each job is reported, and the results file rewritten, as soon as it finishes.
         for future in as_completed([pool.submit(job, w) for w in work]):
             r = future.result()
+            r["provenance"] = short
             if a.hand == "none":
                 r["same_as_v3"] = compare(r, v3_rows)
             rows.append(r)
