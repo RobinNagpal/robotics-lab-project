@@ -1,9 +1,10 @@
-# 0. Where We Are (3 Dec 2026)
+# 0. Where We Are (4 Dec 2026)
 
 The safety feature is built and works in the simulation. A camera on the ceiling watches the bench. When a
 person's hand comes too close to the moving robot, the arm slows down or stops. A person reached in 96 times
-during real jobs, and the robot never touched them while it was moving. The testing for notified bodies,
-which is the reason we built all this, has a written plan but has not started yet.
+during real jobs, and the robot never touched them while it was moving. The first phase of the testing for
+notified bodies is done: on a sealed test set nobody had seen, the detector met its targets and the robot never
+touched the person in 299 reaches ([3.2 Phase 1 results](3-testing/3.2-phase-1-results.md)).
 
 ## Done
 
@@ -17,20 +18,22 @@ which is the reason we built all this, has a written plan but has not started ye
 | Floor scanner | slows the arm as soon as someone steps up to the bench | fixed the one touch we had without it |
 | Test preparation | a fingerprint for every training and test picture; the test procedure frozen in a signed record; a sealed test set of 7,650 new pictures from 12 jobs never used, locked away until the final test | no picture or job shared; at least 299 hands close to the robot for every condition but partly hidden hands |
 | Whole system, a person reaching in | 4 test jobs, 96 reaches | **0 touches while the robot moved**; 3 of 4 jobs balanced |
+| **Test phase 1 (sealed set, 4 Dec)** | v5 measured once, under a signed procedure, on 7,650 new pictures and 12 new jobs | missed 16 of 3,252 hands close to the robot (**≤ 0.75%**, target 1%); **0 false alarms** in 7,272 empty-bench pictures; **0 touches in 299 reaches**, every stop command in time |
 | Whole system, nobody there | 20 jobs | **18 of 20** finish exactly as v3 does without the safety feature; 2 more finish with one short stop (0.1 to 0.4 s off v3's time). **19 of 20** loaded and balanced; the 20th fails in v3 too |
 
 ## Not done
 
-- **The tests for notified bodies.** The plan is written ([3.1 Test plan](3-testing/3.1-test-plan.md)), but
-  none of the three test packages has been run. The manufacturer file is a skeleton (outside git); the
-  sample report and the short video are not started.
-- **One job stopped by a speed limit.** In one test job (seed 7), just after a slow-down, v3 asked one joint
-  to turn a little faster than our limit, so the safety layer stopped the job. The arm's real speed was
-  low. We have not looked into why.
+- **Closed-loop test to 299 counted reaches.** One pass gave 101 reaches inside the stop distance with the robot
+  moving (0 failures, at most 2.9%); the plan wants 299. And 24 of them were hands first seen already too close
+  (the camera's blind spot at the bench edge), which the plan counts as a fail. A second camera would fix it.
+- **Partly hidden hands.** 10 of 97 missed on the sealed set (fully visible: 4 of 3,152). Not claimed; a finding.
+- **The release rules have no margin.** v5 fails the count rules against v4 by 2 pictures; the new paired test
+  shows that is chance. Margins should be decided before the next version.
+- **Not in phase 1:** robustness tests (glare, a moved camera, depth faults), fault injection in jobs, the label
+  review, filling the technical file's W boxes and the Package 1 review, the sample report and the short video.
+- **One job stopped by a speed limit (seed 7, 1 Dec).** It did not happen in the 12 sealed jobs, but we have not
+  looked into why it happened.
 - **Stopping at a bad moment.** A stop in the middle of a pour or while pushing a tube in can spoil the job.
   It is never unsafe, but it costs jobs.
-- **What the camera can't see.** Near the bench's edge, a hand is sometimes already close to the robot when
-  the camera first sees it, and a hand hidden under the arm can't be seen at all. A second camera would
-  help.
 - **Only in simulation.** The real camera, the real arm's stopping time and a real floor scanner are not
   tested. That needs the real machine.

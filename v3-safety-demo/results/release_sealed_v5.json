@@ -1,0 +1,240 @@
+{
+ "current": "results/evaluation_sealed_v4.json",
+ "new": "results/evaluation_sealed_v5.json",
+ "release": false,
+ "rules": [
+  {
+   "rule": "missed stop-zone hands: no more than now",
+   "passed": false,
+   "numbers": "14 -> 16 of 3252"
+  },
+  {
+   "rule": "missed hands in any zone: no more than now",
+   "passed": false,
+   "numbers": "29 -> 30 of 4585"
+  },
+  {
+   "rule": "false alarms when clear: at most 1 point more",
+   "passed": true,
+   "numbers": "3.39% -> 3.46%"
+  },
+  {
+   "rule": "lighting = bright: at most 1 more missed",
+   "passed": true,
+   "numbers": "9 -> 7 of 1173"
+  },
+  {
+   "rule": "lighting = dim: at most 1 more missed",
+   "passed": true,
+   "numbers": "8 -> 8 of 1121"
+  },
+  {
+   "rule": "lighting = normal: at most 1 more missed",
+   "passed": false,
+   "numbers": "12 -> 15 of 2291"
+  },
+  {
+   "rule": "goal = outside: at most 1 more missed",
+   "passed": true,
+   "numbers": "8 -> 7 of 8"
+  },
+  {
+   "rule": "goal = stop: at most 1 more missed",
+   "passed": false,
+   "numbers": "21 -> 23 of 3625"
+  },
+  {
+   "rule": "goal = warning: at most 1 more missed",
+   "passed": true,
+   "numbers": "0 -> 0 of 952"
+  },
+  {
+   "rule": "hand = glove_black: at most 1 more missed",
+   "passed": true,
+   "numbers": "6 -> 4 of 512"
+  },
+  {
+   "rule": "hand = glove_blue: at most 1 more missed",
+   "passed": true,
+   "numbers": "1 -> 2 of 537"
+  },
+  {
+   "rule": "hand = glove_green: at most 1 more missed",
+   "passed": true,
+   "numbers": "5 -> 5 of 550"
+  },
+  {
+   "rule": "hand = glove_purple: at most 1 more missed",
+   "passed": true,
+   "numbers": "2 -> 2 of 539"
+  },
+  {
+   "rule": "hand = glove_white: at most 1 more missed",
+   "passed": true,
+   "numbers": "2 -> 3 of 535"
+  },
+  {
+   "rule": "hand = skin_dark: at most 1 more missed",
+   "passed": true,
+   "numbers": "2 -> 2 of 448"
+  },
+  {
+   "rule": "hand = skin_light: at most 1 more missed",
+   "passed": true,
+   "numbers": "4 -> 3 of 490"
+  },
+  {
+   "rule": "hand = skin_medium: at most 1 more missed",
+   "passed": true,
+   "numbers": "5 -> 6 of 492"
+  },
+  {
+   "rule": "hand = skin_tan: at most 1 more missed",
+   "passed": true,
+   "numbers": "2 -> 3 of 482"
+  },
+  {
+   "rule": "sleeve = coat_white: at most 1 more missed",
+   "passed": true,
+   "numbers": "14 -> 15 of 2071"
+  },
+  {
+   "rule": "sleeve = sleeve_black: at most 1 more missed",
+   "passed": true,
+   "numbers": "4 -> 3 of 807"
+  },
+  {
+   "rule": "sleeve = sleeve_blue: at most 1 more missed",
+   "passed": true,
+   "numbers": "1 -> 2 of 838"
+  },
+  {
+   "rule": "sleeve = sleeve_grey: at most 1 more missed",
+   "passed": true,
+   "numbers": "10 -> 10 of 869"
+  },
+  {
+   "rule": "hand size = large (>1.05): at most 1 more missed",
+   "passed": true,
+   "numbers": "9 -> 9 of 1542"
+  },
+  {
+   "rule": "hand size = medium: at most 1 more missed",
+   "passed": true,
+   "numbers": "9 -> 9 of 1537"
+  },
+  {
+   "rule": "hand size = small (<0.95): at most 1 more missed",
+   "passed": true,
+   "numbers": "11 -> 12 of 1506"
+  },
+  {
+   "rule": "hand height = high (>35 cm): at most 1 more missed",
+   "passed": false,
+   "numbers": "3 -> 5 of 586"
+  },
+  {
+   "rule": "hand height = low (<20 cm): at most 1 more missed",
+   "passed": true,
+   "numbers": "14 -> 12 of 1211"
+  },
+  {
+   "rule": "hand height = middle: at most 1 more missed",
+   "passed": true,
+   "numbers": "12 -> 13 of 2788"
+  },
+  {
+   "rule": "hand showing = fully: at most 1 more missed",
+   "passed": true,
+   "numbers": "11 -> 11 of 4477"
+  },
+  {
+   "rule": "hand showing = hidden (<12 px): at most 1 more missed",
+   "passed": true,
+   "numbers": "5 -> 6 of 7"
+  },
+  {
+   "rule": "hand showing = partly (<300 px): at most 1 more missed",
+   "passed": true,
+   "numbers": "13 -> 13 of 101"
+  },
+  {
+   "rule": "false alarms with nobody there (recorded test jobs): no more than now",
+   "passed": true,
+   "numbers": "7 -> 0 of 7272"
+  },
+  {
+   "rule": "paired test on stop-zone hands (McNemar, exact): no significant loss at 95%",
+   "passed": true,
+   "numbers": "missed by the new version only 6, by the current only 4 (of 3252 stop-zone pictures), p = 0.377"
+  }
+ ],
+ "paired test (rule 6)": {
+  "passed": true,
+  "stop-zone pictures": 3252,
+  "b": 6,
+  "c": 4,
+  "p": 0.376953125
+ },
+ "provenance": {
+  "git commit": "69580f0bee914da0927dbcc3460c8875883e78f3",
+  "listed files with uncommitted changes": [],
+  "code fingerprint (sha256 over the file list below)": "55295f33b5d7cfd54d69da7d4d614d34e6ebc1dcfb3eea4dbc5ca317007053b3",
+  "separation settings (ssm.py)": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "separation settings sha256": "f9954146cd11bcfcfd7cae385ebbf5ffcf400bc5b5f4c64043572cefcf9bb4db",
+  "files": {
+   "procedure scripts": {
+    "record_jobs.py": "6b24a320da03150ca40f9ae02fe0da840de41119abd98670423729c5574d232f",
+    "render.py": "341f31041c79c80a4e1020eec71cbd7148a24ac66ff611c0f484f77c3190970c",
+    "cameras.py": "d5c6a9aa51ac49104f50a0dd6dd26f26182e905856c0f7e8b8219ae2ac81d309",
+    "scene_plus.py": "aeba5c71e9f5aa46d758a4b57fb660ab607862c37e06380bcca4e3ae58768d9e",
+    "hand.py": "611c07162ce264c8e8a173f765b5af7604713545dc251dc92e3f60e25b410e5c",
+    "dataset.py": "25f70e3c97ce9a5ffd679860b2f7a4c093af3bd826967db9b05754a45508fffd",
+    "data_manifest.py": "db9d8366197526e03156d90d14ab7825efe617479c29363c29b6d1041a55ea37",
+    "train_yolo.py": "d4d2e0f6f25190c677852b5405aeccd6510f1d752a68b0e3d0c467f89c8ad9a0",
+    "evaluate.py": "b9c18031978006215cb781084b1cdaf910a10f7ec7477abf5938514d8fafdc99",
+    "nobody_scan.py": "a66bc8692587d4713935e268c4af33e6a702daad4cbccc41f59e669db45f5b44",
+    "release_check.py": "cb96efd86124ba0e0d734ea6026ef462460c7bd054efc4ac85f0baab78ca63e3",
+    "run_guarded.py": "6cebba8974a6719e5f1f1d1afdd7089ddef0b92f2a1a9ce263c1fd71f06012ee",
+    "compare_runs.py": "814c8af6009e5fdaae68cf616b2453884712e6925b6eff6d5de38d367e48f2a0",
+    "provenance.py": "3fa1c31c45a5af13f102a539c85ef8d9cc7b9ffc66ebd8839e2dca91c324e29d"
+   },
+   "safety code under test": {
+    "detector.py": "4d5b1fc7c9dab9c7e9f6a514030af15a403d325ba3683970691bd6ca2721fbcd",
+    "box_zone.py": "a67dc604b410d0903fcc991cd66fa4d907f1c4b3801c4bbcb7ef43322dc295ad",
+    "zones.py": "7f126d83df969bad769633776c8d7f667f7bc5388b5265a916ff4ed285caa261",
+    "ssm.py": "6a2837977f82a6e50a318c33e1d39f4c67e1079d798ed7ab82e6d18a95a25977",
+    "guard.py": "9500e3841a4fb5ec6d7bc56d75ac0cb915627721ad7aab2435fd259915b5cbea",
+    "sensing.py": "f59e8816ccb5386e8577c6119e85ee89325e6b81f18306f7bbebbf65626466d3",
+    "safety_log.py": "3f1f5072aeaa67cc8c8822ec25b6138a58bfc9587b3f9ad04b7c6abe0de3be40",
+    "registry.py": "b8fe2e728ecf370b2982253706167719adbe469d8f6a12aa66e7b7d703f249c1",
+    "keys.py": "bce7fcf74b466ad52e3f13f0e995763557a0b0d51b59cf4950ad6e86d2951fc4"
+   },
+   "test plan": {
+    "docs/3-testing/3.1-test-plan.md": "6b7fe4744a0b6332149a3e3b90e3093e1d356973a0438f0f0b45ee24771e1d8c"
+   },
+   "data records": {
+    "manifests/index.json": "8a7ee05df4311200806981e2fb997fddb2d222a0d0ecbefea609f32123378fa9",
+    "manifests/sealed/sealed.json": "fcd32982eea663043f97d83e3af40d8564bb9528e8e7dbc9bd2ed1ba8916968a"
+   }
+  }
+ }
+}
