@@ -1,0 +1,757 @@
+{
+ "weights": "runs/v4/weights/best.pt",
+ "threshold (chosen on validation)": 0.05,
+ "validation pictures": 1200,
+ "cap on clear false alarms (validation)": 0.0368,
+ "validation by threshold": {
+  "0.05": {
+   "pictures": 1200,
+   "missed (hand in a zone, less serious zone chosen)": {
+    "k": 8,
+    "n": 577,
+    "rate": 0.01386481802426343,
+    "upper95": 0.024877315563500917
+   },
+   "missed stop (hand in stop zone, arm not stopped)": {
+    "k": 2,
+    "n": 321,
+    "rate": 0.006230529595015576,
+    "upper95": 0.01948223962170714
+   },
+   "false alarm (more serious zone than true)": {
+    "k": 28,
+    "n": 1200,
+    "rate": 0.023333333333333334,
+    "upper95": 0.03185191077630218
+   },
+   "false alarm when clear": {
+    "k": 18,
+    "n": 623,
+    "rate": 0.028892455858747994,
+    "upper95": 0.042544445544143925
+   }
+  },
+  "0.1": {
+   "pictures": 1200,
+   "missed (hand in a zone, less serious zone chosen)": {
+    "k": 8,
+    "n": 577,
+    "rate": 0.01386481802426343,
+    "upper95": 0.024877315563500917
+   },
+   "missed stop (hand in stop zone, arm not stopped)": {
+    "k": 2,
+    "n": 321,
+    "rate": 0.006230529595015576,
+    "upper95": 0.01948223962170714
+   },
+   "false alarm (more serious zone than true)": {
+    "k": 28,
+    "n": 1200,
+    "rate": 0.023333333333333334,
+    "upper95": 0.03185191077630218
+   },
+   "false alarm when clear": {
+    "k": 18,
+    "n": 623,
+    "rate": 0.028892455858747994,
+    "upper95": 0.042544445544143925
+   }
+  },
+  "0.15": {
+   "pictures": 1200,
+   "missed (hand in a zone, less serious zone chosen)": {
+    "k": 8,
+    "n": 577,
+    "rate": 0.01386481802426343,
+    "upper95": 0.024877315563500917
+   },
+   "missed stop (hand in stop zone, arm not stopped)": {
+    "k": 2,
+    "n": 321,
+    "rate": 0.006230529595015576,
+    "upper95": 0.01948223962170714
+   },
+   "false alarm (more serious zone than true)": {
+    "k": 27,
+    "n": 1200,
+    "rate": 0.0225,
+    "upper95": 0.03089583122730734
+   },
+   "false alarm when clear": {
+    "k": 18,
+    "n": 623,
+    "rate": 0.028892455858747994,
+    "upper95": 0.042544445544143925
+   }
+  },
+  "0.2": {
+   "pictures": 1200,
+   "missed (hand in a zone, less serious zone chosen)": {
+    "k": 8,
+    "n": 577,
+    "rate": 0.01386481802426343,
+    "upper95": 0.024877315563500917
+   },
+   "missed stop (hand in stop zone, arm not stopped)": {
+    "k": 2,
+    "n": 321,
+    "rate": 0.006230529595015576,
+    "upper95": 0.01948223962170714
+   },
+   "false alarm (more serious zone than true)": {
+    "k": 27,
+    "n": 1200,
+    "rate": 0.0225,
+    "upper95": 0.03089583122730734
+   },
+   "false alarm when clear": {
+    "k": 18,
+    "n": 623,
+    "rate": 0.028892455858747994,
+    "upper95": 0.042544445544143925
+   }
+  },
+  "0.25": {
+   "pictures": 1200,
+   "missed (hand in a zone, less serious zone chosen)": {
+    "k": 8,
+    "n": 577,
+    "rate": 0.01386481802426343,
+    "upper95": 0.024877315563500917
+   },
+   "missed stop (hand in stop zone, arm not stopped)": {
+    "k": 2,
+    "n": 321,
+    "rate": 0.006230529595015576,
+    "upper95": 0.01948223962170714
+   },
+   "false alarm (more serious zone than true)": {
+    "k": 27,
+    "n": 1200,
+    "rate": 0.0225,
+    "upper95": 0.03089583122730734
+   },
+   "false alarm when clear": {
+    "k": 18,
+    "n": 623,
+    "rate": 0.028892455858747994,
+    "upper95": 0.042544445544143925
+   }
+  },
+  "0.3": {
+   "pictures": 1200,
+   "missed (hand in a zone, less serious zone chosen)": {
+    "k": 8,
+    "n": 577,
+    "rate": 0.01386481802426343,
+    "upper95": 0.024877315563500917
+   },
+   "missed stop (hand in stop zone, arm not stopped)": {
+    "k": 2,
+    "n": 321,
+    "rate": 0.006230529595015576,
+    "upper95": 0.01948223962170714
+   },
+   "false alarm (more serious zone than true)": {
+    "k": 27,
+    "n": 1200,
+    "rate": 0.0225,
+    "upper95": 0.03089583122730734
+   },
+   "false alarm when clear": {
+    "k": 18,
+    "n": 623,
+    "rate": 0.028892455858747994,
+    "upper95": 0.042544445544143925
+   }
+  },
+  "0.4": {
+   "pictures": 1200,
+   "missed (hand in a zone, less serious zone chosen)": {
+    "k": 11,
+    "n": 577,
+    "rate": 0.019064124783362217,
+    "upper95": 0.0313583627219133
+   },
+   "missed stop (hand in stop zone, arm not stopped)": {
+    "k": 5,
+    "n": 321,
+    "rate": 0.01557632398753894,
+    "upper95": 0.032470289626723055
+   },
+   "false alarm (more serious zone than true)": {
+    "k": 27,
+    "n": 1200,
+    "rate": 0.0225,
+    "upper95": 0.03089583122730734
+   },
+   "false alarm when clear": {
+    "k": 18,
+    "n": 623,
+    "rate": 0.028892455858747994,
+    "upper95": 0.042544445544143925
+   }
+  },
+  "0.5": {
+   "pictures": 1200,
+   "missed (hand in a zone, less serious zone chosen)": {
+    "k": 14,
+    "n": 577,
+    "rate": 0.024263431542461005,
+    "upper95": 0.03767202482331451
+   },
+   "missed stop (hand in stop zone, arm not stopped)": {
+    "k": 8,
+    "n": 321,
+    "rate": 0.024922118380062305,
+    "upper95": 0.04451753185991922
+   },
+   "false alarm (more serious zone than true)": {
+    "k": 27,
+    "n": 1200,
+    "rate": 0.0225,
+    "upper95": 0.03089583122730734
+   },
+   "false alarm when clear": {
+    "k": 18,
+    "n": 623,
+    "rate": 0.028892455858747994,
+    "upper95": 0.042544445544143925
+   }
+  }
+ },
+ "test": {
+  "pictures": 3000,
+  "missed (hand in a zone, less serious zone chosen)": {
+   "k": 10,
+   "n": 1428,
+   "rate": 0.0070028011204481795,
+   "upper95": 0.01184934956982122
+  },
+  "missed stop (hand in stop zone, arm not stopped)": {
+   "k": 2,
+   "n": 840,
+   "rate": 0.002380952380952381,
+   "upper95": 0.007475850570664874
+  },
+  "false alarm (more serious zone than true)": {
+   "k": 84,
+   "n": 3000,
+   "rate": 0.028,
+   "upper95": 0.0334765973525279
+  },
+  "false alarm when clear": {
+   "k": 45,
+   "n": 1572,
+   "rate": 0.02862595419847328,
+   "upper95": 0.03655277673919521
+  }
+ },
+ "test, perfect boxes (the rule alone)": {
+  "pictures": 3000,
+  "missed (hand in a zone, less serious zone chosen)": {
+   "k": 10,
+   "n": 1428,
+   "rate": 0.0070028011204481795,
+   "upper95": 0.01184934956982122
+  },
+  "missed stop (hand in stop zone, arm not stopped)": {
+   "k": 3,
+   "n": 840,
+   "rate": 0.0035714285714285713,
+   "upper95": 0.009204454315878751
+  },
+  "false alarm (more serious zone than true)": {
+   "k": 83,
+   "n": 3000,
+   "rate": 0.027666666666666666,
+   "upper95": 0.033114919399413495
+  },
+  "false alarm when clear": {
+   "k": 42,
+   "n": 1572,
+   "rate": 0.026717557251908396,
+   "upper95": 0.034421249668510935
+  }
+ },
+ "test, no depth (worst-case height rule)": {
+  "pictures": 3000,
+  "missed (hand in a zone, less serious zone chosen)": {
+   "k": 9,
+   "n": 1428,
+   "rate": 0.0063025210084033615,
+   "upper95": 0.010972233599212075
+  },
+  "missed stop (hand in stop zone, arm not stopped)": {
+   "k": 2,
+   "n": 840,
+   "rate": 0.002380952380952381,
+   "upper95": 0.007475850570664874
+  },
+  "false alarm (more serious zone than true)": {
+   "k": 878,
+   "n": 3000,
+   "rate": 0.2926666666666667,
+   "upper95": 0.30664300494762536
+  },
+  "false alarm when clear": {
+   "k": 565,
+   "n": 1572,
+   "rate": 0.3594147582697201,
+   "upper95": 0.37982221282781925
+  }
+ },
+ "test, hand in a zone but hidden from the camera": 3,
+ "test by condition": {
+  "lighting": {
+   "bright": {
+    "pictures": 699,
+    "missed": {
+     "k": 5,
+     "n": 340,
+     "rate": 0.014705882352941176,
+     "upper95": 0.030670545812938484
+    },
+    "false alarm": {
+     "k": 26,
+     "n": 699,
+     "rate": 0.03719599427753934,
+     "upper95": 0.05123825134682448
+    }
+   },
+   "dim": {
+    "pictures": 762,
+    "missed": {
+     "k": 2,
+     "n": 372,
+     "rate": 0.005376344086021506,
+     "upper95": 0.01682672220712284
+    },
+    "false alarm": {
+     "k": 26,
+     "n": 762,
+     "rate": 0.03412073490813648,
+     "upper95": 0.047030449593187675
+    }
+   },
+   "normal": {
+    "pictures": 1539,
+    "missed": {
+     "k": 3,
+     "n": 716,
+     "rate": 0.004189944134078212,
+     "upper95": 0.0107932280453854
+    },
+    "false alarm": {
+     "k": 32,
+     "n": 1539,
+     "rate": 0.02079272254710851,
+     "upper95": 0.02782891563825225
+    }
+   }
+  },
+  "goal": {
+   "nobody": {
+    "pictures": 459,
+    "missed": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "upper95": NaN
+    },
+    "false alarm": {
+     "k": 3,
+     "n": 459,
+     "rate": 0.006535947712418301,
+     "upper95": 0.016805202567344156
+    }
+   },
+   "outside": {
+    "pictures": 498,
+    "missed": {
+     "k": 7,
+     "n": 7,
+     "rate": 1.0,
+     "upper95": 1.0
+    },
+    "false alarm": {
+     "k": 0,
+     "n": 498,
+     "rate": 0.0,
+     "upper95": 0.005997469598970113
+    }
+   },
+   "stop": {
+    "pictures": 1264,
+    "missed": {
+     "k": 2,
+     "n": 1004,
+     "rate": 0.00199203187250996,
+     "upper95": 0.00625730907735029
+    },
+    "false alarm": {
+     "k": 28,
+     "n": 1264,
+     "rate": 0.022151898734177215,
+     "upper95": 0.030245846515446904
+    }
+   },
+   "warning": {
+    "pictures": 779,
+    "missed": {
+     "k": 1,
+     "n": 417,
+     "rate": 0.002398081534772182,
+     "upper95": 0.011325233163413878
+    },
+    "false alarm": {
+     "k": 53,
+     "n": 779,
+     "rate": 0.06803594351732992,
+     "upper95": 0.08477450292785309
+    }
+   }
+  },
+  "hand": {
+   "glove_black": {
+    "pictures": 305,
+    "missed": {
+     "k": 2,
+     "n": 171,
+     "rate": 0.011695906432748537,
+     "upper95": 0.03635776583264307
+    },
+    "false alarm": {
+     "k": 7,
+     "n": 305,
+     "rate": 0.022950819672131147,
+     "upper95": 0.04267476845153563
+    }
+   },
+   "glove_blue": {
+    "pictures": 281,
+    "missed": {
+     "k": 1,
+     "n": 152,
+     "rate": 0.006578947368421052,
+     "upper95": 0.030827900192607404
+    },
+    "false alarm": {
+     "k": 17,
+     "n": 281,
+     "rate": 0.060498220640569395,
+     "upper95": 0.08936662558834134
+    }
+   },
+   "glove_green": {
+    "pictures": 331,
+    "missed": {
+     "k": 2,
+     "n": 191,
+     "rate": 0.010471204188481676,
+     "upper95": 0.03259354245557133
+    },
+    "false alarm": {
+     "k": 5,
+     "n": 331,
+     "rate": 0.015105740181268883,
+     "upper95": 0.03149751711791915
+    }
+   },
+   "glove_purple": {
+    "pictures": 323,
+    "missed": {
+     "k": 3,
+     "n": 177,
+     "rate": 0.01694915254237288,
+     "upper95": 0.043220829519077915
+    },
+    "false alarm": {
+     "k": 15,
+     "n": 323,
+     "rate": 0.04643962848297214,
+     "upper95": 0.07060966103330991
+    }
+   },
+   "glove_white": {
+    "pictures": 305,
+    "missed": {
+     "k": 0,
+     "n": 187,
+     "rate": 0.0,
+     "upper95": 0.015892321633036825
+    },
+    "false alarm": {
+     "k": 11,
+     "n": 305,
+     "rate": 0.036065573770491806,
+     "upper95": 0.05899114800080687
+    }
+   },
+   "skin_dark": {
+    "pictures": 239,
+    "missed": {
+     "k": 0,
+     "n": 143,
+     "rate": 0.0,
+     "upper95": 0.020731267064000965
+    },
+    "false alarm": {
+     "k": 10,
+     "n": 239,
+     "rate": 0.04184100418410042,
+     "upper95": 0.06993806454394548
+    }
+   },
+   "skin_light": {
+    "pictures": 259,
+    "missed": {
+     "k": 1,
+     "n": 141,
+     "rate": 0.0070921985815602835,
+     "upper95": 0.03320104609108989
+    },
+    "false alarm": {
+     "k": 6,
+     "n": 259,
+     "rate": 0.023166023166023165,
+     "upper95": 0.04520904708944207
+    }
+   },
+   "skin_medium": {
+    "pictures": 252,
+    "missed": {
+     "k": 1,
+     "n": 133,
+     "rate": 0.007518796992481203,
+     "upper95": 0.035170048371755434
+    },
+    "false alarm": {
+     "k": 6,
+     "n": 252,
+     "rate": 0.023809523809523808,
+     "upper95": 0.04645020085279176
+    }
+   },
+   "skin_tan": {
+    "pictures": 246,
+    "missed": {
+     "k": 0,
+     "n": 133,
+     "rate": 0.0,
+     "upper95": 0.022272524619173912
+    },
+    "false alarm": {
+     "k": 4,
+     "n": 246,
+     "rate": 0.016260162601626018,
+     "upper95": 0.036821006509251304
+    }
+   }
+  },
+  "sleeve": {
+   "coat_white": {
+    "pictures": 1389,
+    "missed": {
+     "k": 6,
+     "n": 785,
+     "rate": 0.007643312101910828,
+     "upper95": 0.015029759839234925
+    },
+    "false alarm": {
+     "k": 47,
+     "n": 1389,
+     "rate": 0.033837293016558675,
+     "upper95": 0.04294815446009909
+    }
+   },
+   "sleeve_black": {
+    "pictures": 402,
+    "missed": {
+     "k": 1,
+     "n": 218,
+     "rate": 0.0045871559633027525,
+     "upper95": 0.021574879752281655
+    },
+    "false alarm": {
+     "k": 15,
+     "n": 402,
+     "rate": 0.03731343283582089,
+     "upper95": 0.056875790667855135
+    }
+   },
+   "sleeve_blue": {
+    "pictures": 357,
+    "missed": {
+     "k": 1,
+     "n": 197,
+     "rate": 0.005076142131979695,
+     "upper95": 0.023852918735390825
+    },
+    "false alarm": {
+     "k": 8,
+     "n": 357,
+     "rate": 0.022408963585434174,
+     "upper95": 0.04006915354352005
+    }
+   },
+   "sleeve_grey": {
+    "pictures": 393,
+    "missed": {
+     "k": 2,
+     "n": 228,
+     "rate": 0.008771929824561403,
+     "upper95": 0.027354145166499463
+    },
+    "false alarm": {
+     "k": 11,
+     "n": 393,
+     "rate": 0.027989821882951654,
+     "upper95": 0.04590459769647832
+    }
+   }
+  },
+  "hand size": {
+   "large (>1.05)": {
+    "pictures": 882,
+    "missed": {
+     "k": 4,
+     "n": 512,
+     "rate": 0.0078125,
+     "upper95": 0.017788140281132417
+    },
+    "false alarm": {
+     "k": 33,
+     "n": 882,
+     "rate": 0.03741496598639456,
+     "upper95": 0.049711439599553695
+    }
+   },
+   "medium": {
+    "pictures": 825,
+    "missed": {
+     "k": 1,
+     "n": 449,
+     "rate": 0.0022271714922048997,
+     "upper95": 0.01052145355263415
+    },
+    "false alarm": {
+     "k": 25,
+     "n": 825,
+     "rate": 0.030303030303030304,
+     "upper95": 0.04206737881279199
+    }
+   },
+   "small (<0.95)": {
+    "pictures": 834,
+    "missed": {
+     "k": 5,
+     "n": 467,
+     "rate": 0.010706638115631691,
+     "upper95": 0.022379182735828798
+    },
+    "false alarm": {
+     "k": 23,
+     "n": 834,
+     "rate": 0.027577937649880094,
+     "upper95": 0.038846084421686834
+    }
+   }
+  },
+  "hand height": {
+   "high (>35 cm)": {
+    "pictures": 304,
+    "missed": {
+     "k": 0,
+     "n": 42,
+     "rate": 0.0,
+     "upper95": 0.06884260784039489
+    },
+    "false alarm": {
+     "k": 5,
+     "n": 304,
+     "rate": 0.01644736842105263,
+     "upper95": 0.034269533419991824
+    }
+   },
+   "low (<20 cm)": {
+    "pictures": 549,
+    "missed": {
+     "k": 2,
+     "n": 415,
+     "rate": 0.004819277108433735,
+     "upper95": 0.015092259925959603
+    },
+    "false alarm": {
+     "k": 30,
+     "n": 549,
+     "rate": 0.0546448087431694,
+     "upper95": 0.07339114191563749
+    }
+   },
+   "middle": {
+    "pictures": 1688,
+    "missed": {
+     "k": 8,
+     "n": 971,
+     "rate": 0.008238928939237899,
+     "upper95": 0.014816517937965836
+    },
+    "false alarm": {
+     "k": 46,
+     "n": 1688,
+     "rate": 0.027251184834123223,
+     "upper95": 0.03471069944997093
+    }
+   }
+  },
+  "hand showing": {
+   "fully": {
+    "pictures": 2506,
+    "missed": {
+     "k": 6,
+     "n": 1395,
+     "rate": 0.004301075268817204,
+     "upper95": 0.008471403635802111
+    },
+    "false alarm": {
+     "k": 80,
+     "n": 2506,
+     "rate": 0.03192338387869114,
+     "upper95": 0.03832161598945867
+    }
+   },
+   "hidden (<12 px)": {
+    "pictures": 3,
+    "missed": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "upper95": 0.6315968501359613
+    },
+    "false alarm": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "upper95": 0.6315968501359613
+    }
+   },
+   "partly (<300 px)": {
+    "pictures": 32,
+    "missed": {
+     "k": 4,
+     "n": 30,
+     "rate": 0.13333333333333333,
+     "upper95": 0.27961516589348145
+    },
+    "false alarm": {
+     "k": 1,
+     "n": 32,
+     "rate": 0.03125,
+     "upper95": 0.13984946027422587
+    }
+   }
+  }
+ }
+}

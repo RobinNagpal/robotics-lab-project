@@ -1,0 +1,215 @@
+{
+ "written": "2026-12-03T16:43:26",
+ "what": "test plan P2-1: one fingerprint per picture (manifests/<split>.csv) and per split; data/hands is not in git",
+ "fingerprint rule": "split fingerprint = SHA-256 of manifests/<split>.csv; model data fingerprint = SHA-256 of the lines '<split>:<split fingerprint>' (train, then validation, then test) joined by newlines",
+ "splits": {
+  "test": {
+   "pictures": 3000,
+   "with depth": 3000,
+   "job seeds": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "fingerprint (sha256 of the csv)": "60f78d68c61d2c2f0b92e8c428925eaa5910f8a513e63879c6f84c043364752f"
+  },
+  "train": {
+   "pictures": 1200,
+   "with depth": 0,
+   "job seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fingerprint (sha256 of the csv)": "22f7b6365f543493f7581d6d3fb85840c05bdd9b52cac77c104c8e9fb9fec0d8"
+  },
+  "train_extra": {
+   "pictures": 600,
+   "with depth": 0,
+   "job seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fingerprint (sha256 of the csv)": "7f31367794a0b2f6dee9327a833ad273b6ab8d4023576c1fe67a4b392072d4e6"
+  },
+  "train_extra2": {
+   "pictures": 600,
+   "with depth": 600,
+   "job seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fingerprint (sha256 of the csv)": "7b44bd24bd729a0844b0171abbb75cace02b6c8d420bbe23d6f8b9a7bd9bd13c"
+  },
+  "train_negatives": {
+   "pictures": 472,
+   "with depth": 472,
+   "job seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fingerprint (sha256 of the csv)": "b6983d1171a2c9b89b0780b05e203dfdb44078a327b8caf2d3277dbb2057a552"
+  },
+  "train_negatives2": {
+   "pictures": 39,
+   "with depth": 39,
+   "job seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fingerprint (sha256 of the csv)": "8521826938e2b934a73f91732296410161efedb38be3eb3195cfd7205ac4547b"
+  },
+  "train_negatives2x5": {
+   "pictures": 195,
+   "with depth": 0,
+   "job seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fingerprint (sha256 of the csv)": "d7758a6d7633c3c15339e2a48225d9ecac0ff11ada10c5b5ce2bada79411b399"
+  },
+  "val": {
+   "pictures": 300,
+   "with depth": 300,
+   "job seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fingerprint (sha256 of the csv)": "f2d3a22d7d05640baf402d34fd12de5ed2bf45377f3b1268ccc6aaa19d34817b"
+  },
+  "val_extra": {
+   "pictures": 900,
+   "with depth": 900,
+   "job seeds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fingerprint (sha256 of the csv)": "c57d4c1c56ef447c09c8030221c811243af5fff0620455978a73c72651218305"
+  }
+ },
+ "model versions": {
+  "v1": {
+   "dataset file": "hands_train.yaml",
+   "train": [
+    "train"
+   ],
+   "val (training)": [
+    "val"
+   ],
+   "val (threshold)": [
+    "val"
+   ],
+   "test": [
+    "test"
+   ],
+   "data fingerprint": "68c517776a4490034592f3ec46876d59fd01baff55cafe3830faca27f4a78b1d"
+  },
+  "v2": {
+   "dataset file": "hands_train_train_extra.yaml",
+   "train": [
+    "train",
+    "train_extra"
+   ],
+   "val (training)": [
+    "val"
+   ],
+   "val (threshold)": [
+    "val"
+   ],
+   "test": [
+    "test"
+   ],
+   "data fingerprint": "bd5f60f17c1aa7401a77e82fcb92ad8d517aa7f9bb614ac472b1bd7bc5c0cc4e"
+  },
+  "v3": {
+   "dataset file": "hands_train_train_extra_train_negatives.yaml",
+   "train": [
+    "train",
+    "train_extra",
+    "train_negatives"
+   ],
+   "val (training)": [
+    "val"
+   ],
+   "val (threshold)": [
+    "val"
+   ],
+   "test": [
+    "test"
+   ],
+   "data fingerprint": "9f6648a6fa5d29471b78677793d86e19e9c32cc6d8c659c7fe6bfce6ebbb55cc"
+  },
+  "v4": {
+   "dataset file": "hands_train_train_extra_train_extra2_train_negatives.yaml",
+   "train": [
+    "train",
+    "train_extra",
+    "train_extra2",
+    "train_negatives"
+   ],
+   "val (training)": [
+    "val"
+   ],
+   "val (threshold)": [
+    "val",
+    "val_extra"
+   ],
+   "test": [
+    "test"
+   ],
+   "data fingerprint": "bd645e3152fd5525ce9303b6a338c44370ab68d274448cd4dd19160d06bdbfdc"
+  },
+  "v5": {
+   "dataset file": "hands_train_train_extra_train_extra2_train_negatives_train_negatives2x5.yaml",
+   "train": [
+    "train",
+    "train_extra",
+    "train_extra2",
+    "train_negatives",
+    "train_negatives2x5"
+   ],
+   "val (training)": [
+    "val"
+   ],
+   "val (threshold)": [
+    "val",
+    "val_extra"
+   ],
+   "test": [
+    "test"
+   ],
+   "data fingerprint": "0ee019bba8cb029229524e52a19376372c04897b9b3bcc04d18a946f0fcd6120"
+  }
+ },
+ "overlap check (test vs development)": {
+  "development splits": [
+   "train",
+   "train_extra",
+   "train_extra2",
+   "train_negatives",
+   "train_negatives2x5",
+   "val",
+   "val_extra"
+  ],
+  "test pictures also in development data": 0,
+  "test job seeds also in development data": [],
+  "pass": true
+ },
+ "note": "The test split has been used to measure v1 to v5 and to choose between them, so it is not sealed. The sealed test set (P2-2) comes from new job seeds and gets its own manifest."
+}

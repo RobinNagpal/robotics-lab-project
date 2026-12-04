@@ -1,0 +1,56 @@
+{
+ "models": {
+  "v1": {
+   "version": "v1",
+   "file": "hand_v1.pt",
+   "sha256": "1ccabfa9577d4e142c41344b7ac85388c4964dac147b85a855b3cf9bb729f3ff",
+   "bytes": 5455450,
+   "note": "first release: 1,200 training pictures, 20 epochs (docs/detector-results.md)",
+   "settings": {
+    "threshold": 0.2,
+    "imgsz": 640
+   }
+  },
+  "v2": {
+   "version": "v2",
+   "file": "hand_v2.pt",
+   "sha256": "38cba0bead690da870c5db14556f396a7c6eb002e698abc9721b48c3c9d0368f",
+   "bytes": 5454170,
+   "note": "update: +600 pictures of hands near the robot, dark gloves; passed the update test (results/release_v2.json)",
+   "settings": {
+    "threshold": 0.1,
+    "imgsz": 640
+   }
+  },
+  "v4": {
+   "version": "v4",
+   "file": "hand_v4.pt",
+   "sha256": "117a0fdb8bbbb19bf6345c398f397f8ac2b9cd93d81af1c056199056236c00f4",
+   "bytes": 5454170,
+   "note": "update: +472 hard negatives (the robot's gripper), +600 hands near the robot; threshold on 1,200 validation pictures; passed rules 1-5 (results/release_v4.json)",
+   "settings": {
+    "threshold": 0.05,
+    "imgsz": 640
+   }
+  },
+  "v5": {
+   "version": "v5",
+   "file": "hand_v5.pt",
+   "sha256": "9f3e99414ac7c832d74130a49c9df4437bcc7900942157920030ce38d922bbc6",
+   "bytes": 5454170,
+   "note": "update: +39 gripper hard negatives (x5) mined with v4 after the rack fix; 0 nobody false alarms; failed rule 1 by one hidden hand (1 px), released by documented deviation (docs/detector-results.md, results/release_v5.json)",
+   "settings": {
+    "threshold": 0.1,
+    "imgsz": 640
+   }
+  }
+ },
+ "active": "v5",
+ "history": [
+  "v1",
+  "v2",
+  "v4",
+  "v5"
+ ],
+ "signature": "dbe707074a49291085d6cc9a8e9eca00bfe005a77f5b3eb43ede2d2431220d78"
+}

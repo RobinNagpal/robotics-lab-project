@@ -1,0 +1,106 @@
+{
+ "version": "v3",
+ "jobs": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "every": 2,
+ "pictures": 2570,
+ "pictures with a box": 5,
+ "false alarms (zone not clear)": {
+  "k": 5,
+  "n": 2570,
+  "rate": 0.0019455252918287938,
+  "upper95": 0.004086288766777996
+ },
+ "by job": {
+  "4": 3,
+  "5": 0,
+  "6": 0,
+  "7": 2
+ },
+ "alarms": [
+  {
+   "seed": 4,
+   "snapshot": 828,
+   "t": 208.2500000006303,
+   "lighting": "normal",
+   "zone": "stop",
+   "score": 0.085,
+   "boxes": [
+    [
+     596.6,
+     492.1,
+     642.6,
+     549.7
+    ]
+   ]
+  },
+  {
+   "seed": 4,
+   "snapshot": 904,
+   "t": 227.25000000072103,
+   "lighting": "bright",
+   "zone": "stop",
+   "score": 0.796,
+   "boxes": [
+    [
+     586.1,
+     371.3,
+     632.1,
+     420.3
+    ]
+   ]
+  },
+  {
+   "seed": 4,
+   "snapshot": 914,
+   "t": 229.75000000073297,
+   "lighting": "normal",
+   "zone": "stop",
+   "score": 0.122,
+   "boxes": [
+    [
+     255.8,
+     533.2,
+     298.3,
+     586.5
+    ]
+   ]
+  },
+  {
+   "seed": 7,
+   "snapshot": 284,
+   "t": 72.24999999998093,
+   "lighting": "bright",
+   "zone": "stop",
+   "score": 0.087,
+   "boxes": [
+    [
+     387.0,
+     292.2,
+     422.0,
+     333.4
+    ]
+   ]
+  },
+  {
+   "seed": 7,
+   "snapshot": 1730,
+   "t": 433.74999999665505,
+   "lighting": "bright",
+   "zone": "stop",
+   "score": 0.646,
+   "boxes": [
+    [
+     590.4,
+     487.3,
+     640.0,
+     541.9
+    ]
+   ]
+  }
+ ]
+}

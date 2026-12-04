@@ -1,0 +1,6 @@
+ok  seed  0 pairs    reaches 0 touched-while-moving 0 held 1.5 s slow 0.6 s longest stop 0.333 s log ok True replay ok True DIFFERS ["step5_seen_mm: v3 {'0': 1.4, '1': 1.0, '3': 1.0, '4': 1.1}, guarded {'0': 1.4, '1': 1.0, '3': 0.9, '4': 1.2}", 'sim_seconds: v3 216.2, guarded 217.0']  617 s
+ok  seed  1 odd_one  reaches 0 touched-while-moving 0 held 2.2 s slow 0.9 s longest stop 0.334 s log ok True replay ok True DIFFERS ['sim_seconds: v3 400.1, guarded 399.7']  885 s
+ok  seed  2 triangle reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  222 s
+BAD seed  3 mismatch reaches 0 touched-while-moving 0 held 6.6 s slow 2.738 s longest stop 0.334 s log ok True replay ok True DIFFERS ["step3_fills_g: v3 {'balance A': 25.58, 'balance B': 42.13}, guarded {'balance A': 26.88, 'balance B': 42.46}", "step5_seen_mm: v3 {'3': 0.9, '5': 1.2, '0': 1.4, '2': 0.8}, guarded {'3': 0.9, '5': 1.2, '0': 1.3, '2': 0.8}"]  941 s
+ok  seed  4 pairs    reaches 0 touched-while-moving 0 held 1.5 s slow 0.6 s longest stop 0.332 s log ok True replay ok True same as v3  292 s
+ok  seed  5 odd_one  reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  1260 s

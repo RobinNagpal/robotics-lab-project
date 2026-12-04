@@ -1,0 +1,31 @@
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+ok  seed  2 triangle reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  224 s
+ok  seed  0 pairs    reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  283 s
+ok  seed  4 pairs    reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  298 s
+ok  seed  1 odd_one  reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  547 s
+ok  seed  3 mismatch reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  640 s
+ok  seed  6 triangle reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  187 s
+ok  seed  5 odd_one  reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  554 s
+ok  seed  8 pairs    reaches 0 touched-while-moving 0 held 1.5 s slow 0.6 s longest stop 0.333 s log ok True replay ok True DIFFERS ['sim_seconds: v3 215.2, guarded 215.1']  281 s
+ok  seed 10 triangle reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  209 s
+ok  seed  9 odd_one  reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  527 s
+ok  seed  7 mismatch reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  718 s
+ok  seed 12 pairs    reaches 0 touched-while-moving 0 held 1.4 s slow 0.6 s longest stop 0.333 s log ok True replay ok True DIFFERS ['sim_seconds: v3 224.5, guarded 224.1']  308 s
+ok  seed 14 triangle reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  172 s
+ok  seed 11 mismatch reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  716 s
+BAD seed 13 odd_one  reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  407 s
+ok  seed 16 pairs    reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  313 s
+ok  seed 18 triangle reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  229 s
+ok  seed 15 mismatch reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  706 s
+ok  seed 17 odd_one  reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  485 s
+ok  seed 19 mismatch reaches 0 touched-while-moving 0 held 0.0 s slow 0.0 s longest stop 0.000 s log ok True replay ok True same as v3  562 s
+
+same as v3's own results: 18 of 20
+loaded and balanced: 19 of 20

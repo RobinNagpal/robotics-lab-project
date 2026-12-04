@@ -1,0 +1,36 @@
+{
+ "version": "v4",
+ "jobs": [
+  1
+ ],
+ "every": 1,
+ "pictures": 3206,
+ "pictures with a box": 1,
+ "false alarms (zone not clear)": {
+  "k": 1,
+  "n": 3206,
+  "rate": 0.00031191515907673113,
+  "upper95": 0.0014788195733035727
+ },
+ "by job": {
+  "1": 1
+ },
+ "alarms": [
+  {
+   "seed": 1,
+   "snapshot": 1514,
+   "t": 379.749999997932,
+   "lighting": "bright",
+   "zone": "stop",
+   "score": 0.076,
+   "boxes": [
+    [
+     361.1,
+     544.8,
+     401.3,
+     599.5
+    ]
+   ]
+  }
+ ]
+}

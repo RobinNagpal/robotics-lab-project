@@ -1,0 +1,15 @@
+{
+ "written": "2026-11-30T16:12:09",
+ "why": "v4's update-test procedure, fixed before v4 was trained or evaluated (no git commit was made at this point)",
+ "sha256": {
+  "evaluate.py": "8c1cf21f9e9d79fe8517a79924cda97e7157113eb82d90f4250de6b8ec1bc354",
+  "release_check.py": "125cb4ff7eb3c8e8b01719f82c0ee1fc0a8decd9db6c2bc04d107d6fd158398a",
+  "nobody_scan.py": "9d1dae1db0b85f626f21b13d3b76cb4f01d17d35bfd8ee889a61272929900eab"
+ },
+ "validation": [
+  "val (300)",
+  "val_extra (900)"
+ ],
+ "threshold rule": "fewest misses on validation, among thresholds with validation false alarms <= 10% and clear false alarms <= v2's test rate + 0.5 point; ties -> lowest",
+ "command": "python evaluate.py --weights runs/v4/weights/best.pt --name v4 --current results/evaluation_v2.json"
+}

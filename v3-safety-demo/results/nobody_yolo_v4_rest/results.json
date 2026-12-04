@@ -1,0 +1,6309 @@
+[
+ {
+  "seed": 7,
+  "error": "HoldTimeout: held 120 s without a break",
+  "success": false,
+  "trace": "Traceback (most recent call last):\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/run_guarded.py\", line 150, in job\n    out = run.run_seed((seed, step0_from_truth(seed)))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-6-whole-run/run.py\", line 234, in run_seed\n    loader.return_home()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-4-load-rotor/rotor.py\", line 545, in return_home\n    self.filler.go_home()  # the checked joint sweep from here, or Blocked\n    ^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-3-fill-balance-tube/fill.py\", line 246, in go_home\n    arm.home()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-1-weigh/motion.py\", line 345, in home\n    self.follow([np.array(HOME)])\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-1-weigh/motion.py\", line 320, in follow\n    self.step()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-1-weigh/motion.py\", line 136, in step\n    scene.step(self.model, self.data)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 792, in _guarded_step\n    g.step(n)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 411, in step\n    self._tick()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 436, in _tick\n    self._hold_step()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 487, in _hold_step\n    raise HoldTimeout(f\"held {self.data.time - self.hold_started:.0f} s without a break\")\nguard.HoldTimeout: held 120 s without a break\n",
+  "wall_seconds": 774.1,
+  "lighting": {
+   "level": "dim",
+   "scale": 0.505
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 638.503,
+   "ticks": 467633,
+   "physics_steps": 637003,
+   "held_seconds": 168.302,
+   "slow_seconds": 0.878,
+   "catch_up_seconds": 0.621,
+   "frames": 6372,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4654,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7002,
+    0.6979,
+    1.3351,
+    0.9247,
+    0.7001,
+    3.4654
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6977,
+    0.8412
+   ],
+   "measured_tool_peak": 0.7865,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 119937,
+     "q": [
+      -3.2384,
+      -0.7044,
+      1.0234,
+      -0.3189,
+      -1.6676,
+      -1.3465
+     ],
+     "q_window_start": [
+      -3.2404,
+      -0.7108,
+      1.0159,
+      -0.3051,
+      -1.6696,
+      -1.5197
+     ],
+     "tool": [
+      0.45,
+      0.0661,
+      0.2153
+     ],
+     "elbow": [
+      0.323,
+      -0.0243,
+      0.4382
+     ]
+    },
+    "tool_speed": {
+     "tick": 446553,
+     "q": [
+      -1.3196,
+      -1.9971,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      0.6162
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      0.6151
+     ],
+     "tool": [
+      -0.341,
+      -0.2378,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 446429,
+     "q": [
+      -1.3763,
+      -1.9732,
+      0.6163,
+      -2.0,
+      -0.1385,
+      0.6135
+     ],
+     "q_window_start": [
+      -1.3991,
+      -1.9636,
+      0.6419,
+      -1.9917,
+      -0.1734,
+      0.6124
+     ],
+     "tool": [
+      -0.3665,
+      -0.1437,
+      1.0424
+     ],
+     "elbow": [
+      0.0253,
+      -0.1647,
+      0.5541
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.3832,
+     -0.6861,
+     0.0793
+    ],
+    [
+     0.6172,
+     0.5729,
+     1.0424
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.1943,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 448.90199999629675,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33399999999210195,
+     "distance": 0.1795777846771329,
+     "peak_speed": 0.7285
+    },
+    {
+     "t": 497.101999995157,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.32999999999219654,
+     "distance": 0.07802180735930547,
+     "peak_speed": 0.2009
+    },
+    {
+     "t": 518.2019999946581,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3329999999921256,
+     "distance": 0.16448607336042048,
+     "peak_speed": 0.6269
+    }
+   ],
+   "log_entries": 6373,
+   "log_head": "84d7a120548752358128b391de1519a7d6f1d446e3603a7992ed458330119be3",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 1456,
+   "saved": [
+    {
+     "t": 448.8019999962991,
+     "frame": 4475,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.15455393493175507,
+     "boxes": [
+      [
+       589.1790771484375,
+       506.2665100097656,
+       638.5545043945312,
+       559.2149658203125
+      ]
+     ],
+     "file": "frame004475_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 449.0019999962944,
+     "frame": 4477,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.22408778965473175,
+     "boxes": [
+      [
+       606.9259033203125,
+       481.71051025390625,
+       648.188232421875,
+       504.9015808105469
+      ]
+     ],
+     "file": "frame004477_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 449.101999996292,
+     "frame": 4478,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.13600419461727142,
+     "boxes": [
+      [
+       607.2245483398438,
+       446.09930419921875,
+       647.052734375,
+       482.1640625
+      ]
+     ],
+     "file": "frame004478_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 449.3019999962873,
+     "frame": 4480,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06732092052698135,
+     "boxes": [
+      [
+       608.3462524414062,
+       423.45550537109375,
+       648.5149536132812,
+       466.9929504394531
+      ]
+     ],
+     "file": "frame004480_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 450.1019999962684,
+     "frame": 4488,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08477859944105148,
+     "boxes": [
+      [
+       601.3617553710938,
+       418.00506591796875,
+       648.039306640625,
+       466.9215393066406
+      ]
+     ],
+     "file": "frame004488_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 450.30199999626365,
+     "frame": 4490,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08817891776561737,
+     "boxes": [
+      [
+       599.3978271484375,
+       417.5584411621094,
+       647.9437866210938,
+       467.40203857421875
+      ]
+     ],
+     "file": "frame004490_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 450.4019999962613,
+     "frame": 4491,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05228292942047119,
+     "boxes": [
+      [
+       603.704345703125,
+       417.7652587890625,
+       648.9135131835938,
+       467.40606689453125
+      ]
+     ],
+     "file": "frame004491_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 450.5019999962589,
+     "frame": 4492,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09824538230895996,
+     "boxes": [
+      [
+       599.434326171875,
+       416.6634216308594,
+       647.9783325195312,
+       467.0690002441406
+      ]
+     ],
+     "file": "frame004492_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 450.7019999962542,
+     "frame": 4494,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06286740303039551,
+     "boxes": [
+      [
+       599.9661865234375,
+       417.3370666503906,
+       648.2244262695312,
+       467.12017822265625
+      ]
+     ],
+     "file": "frame004494_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 450.8019999962518,
+     "frame": 4495,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06113298982381821,
+     "boxes": [
+      [
+       598.273681640625,
+       417.2518005371094,
+       647.6763916015625,
+       467.2550048828125
+      ]
+     ],
+     "file": "frame004495_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 450.90199999624946,
+     "frame": 4496,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07603118568658829,
+     "boxes": [
+      [
+       600.6052856445312,
+       416.88812255859375,
+       647.822021484375,
+       467.2319030761719
+      ]
+     ],
+     "file": "frame004496_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 451.20199999624236,
+     "frame": 4499,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08190448582172394,
+     "boxes": [
+      [
+       598.457763671875,
+       416.7874755859375,
+       646.7910766601562,
+       467.3343505859375
+      ]
+     ],
+     "file": "frame004499_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 451.50199999623527,
+     "frame": 4502,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05583316460251808,
+     "boxes": [
+      [
+       604.730224609375,
+       417.97125244140625,
+       647.5564575195312,
+       467.1402587890625
+      ]
+     ],
+     "file": "frame004502_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 451.6019999962329,
+     "frame": 4503,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12955164909362793,
+     "boxes": [
+      [
+       600.4745483398438,
+       416.95263671875,
+       647.785400390625,
+       466.7235107421875
+      ]
+     ],
+     "file": "frame004503_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 451.70199999623054,
+     "frame": 4504,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12669524550437927,
+     "boxes": [
+      [
+       601.1942749023438,
+       417.2287292480469,
+       647.2613525390625,
+       467.3289794921875
+      ]
+     ],
+     "file": "frame004504_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 451.9019999962258,
+     "frame": 4506,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.13400770723819733,
+     "boxes": [
+      [
+       600.332275390625,
+       416.65008544921875,
+       647.43017578125,
+       467.1844482421875
+      ]
+     ],
+     "file": "frame004506_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 452.00199999622345,
+     "frame": 4507,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.16042396426200867,
+     "boxes": [
+      [
+       602.4483642578125,
+       416.74139404296875,
+       647.572998046875,
+       467.25897216796875
+      ]
+     ],
+     "file": "frame004507_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 452.1019999962211,
+     "frame": 4508,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07441689074039459,
+     "boxes": [
+      [
+       600.4625854492188,
+       416.0546875,
+       648.4607543945312,
+       466.9786682128906
+      ]
+     ],
+     "file": "frame004508_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 452.30199999621635,
+     "frame": 4510,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07330479472875595,
+     "boxes": [
+      [
+       601.0433349609375,
+       417.604248046875,
+       647.94140625,
+       467.2751159667969
+      ]
+     ],
+     "file": "frame004510_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 452.401999996214,
+     "frame": 4511,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.0815814658999443,
+     "boxes": [
+      [
+       601.137939453125,
+       416.6115417480469,
+       647.8687133789062,
+       467.2228088378906
+      ]
+     ],
+     "file": "frame004511_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 452.5019999962116,
+     "frame": 4512,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11656062304973602,
+     "boxes": [
+      [
+       598.3469848632812,
+       417.768310546875,
+       648.0448608398438,
+       466.96044921875
+      ]
+     ],
+     "file": "frame004512_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 452.60199999620926,
+     "frame": 4513,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09398260712623596,
+     "boxes": [
+      [
+       600.882568359375,
+       416.76220703125,
+       648.062255859375,
+       467.2231750488281
+      ]
+     ],
+     "file": "frame004513_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 452.80199999620453,
+     "frame": 4515,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05154552683234215,
+     "boxes": [
+      [
+       601.4246826171875,
+       417.2571105957031,
+       647.7384643554688,
+       467.2256164550781
+      ]
+     ],
+     "file": "frame004515_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 453.0019999961998,
+     "frame": 4517,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11517899483442307,
+     "boxes": [
+      [
+       602.5930786132812,
+       417.5929260253906,
+       647.7529296875,
+       467.4790954589844
+      ]
+     ],
+     "file": "frame004517_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 453.10199999619743,
+     "frame": 4518,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1048077940940857,
+     "boxes": [
+      [
+       602.1229248046875,
+       416.0204772949219,
+       648.2005004882812,
+       467.17877197265625
+      ]
+     ],
+     "file": "frame004518_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 453.3019999961927,
+     "frame": 4520,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.23272360861301422,
+     "boxes": [
+      [
+       603.5006103515625,
+       417.2914733886719,
+       647.182861328125,
+       467.18695068359375
+      ]
+     ],
+     "file": "frame004520_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 453.40199999619034,
+     "frame": 4521,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07472135871648788,
+     "boxes": [
+      [
+       600.133056640625,
+       416.82568359375,
+       647.3125610351562,
+       466.86297607421875
+      ]
+     ],
+     "file": "frame004521_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 453.6019999961856,
+     "frame": 4523,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10979792475700378,
+     "boxes": [
+      [
+       602.7337646484375,
+       417.5163269042969,
+       647.244384765625,
+       467.0960998535156
+      ]
+     ],
+     "file": "frame004523_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 453.9019999961785,
+     "frame": 4526,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05265742912888527,
+     "boxes": [
+      [
+       600.447998046875,
+       417.2426452636719,
+       647.5587158203125,
+       466.7093505859375
+      ]
+     ],
+     "file": "frame004526_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 454.00199999617615,
+     "frame": 4527,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10676597058773041,
+     "boxes": [
+      [
+       602.4886474609375,
+       417.6287841796875,
+       647.8652954101562,
+       467.2712707519531
+      ]
+     ],
+     "file": "frame004527_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 454.1019999961738,
+     "frame": 4528,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06555147469043732,
+     "boxes": [
+      [
+       601.5957641601562,
+       417.8661193847656,
+       647.9586791992188,
+       467.2588195800781
+      ]
+     ],
+     "file": "frame004528_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 454.30199999616906,
+     "frame": 4530,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06130484119057655,
+     "boxes": [
+      [
+       604.4480590820312,
+       417.00103759765625,
+       647.3621215820312,
+       467.40325927734375
+      ]
+     ],
+     "file": "frame004530_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 454.50199999616433,
+     "frame": 4532,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12811380624771118,
+     "boxes": [
+      [
+       601.906982421875,
+       417.1206359863281,
+       647.5983276367188,
+       467.19097900390625
+      ]
+     ],
+     "file": "frame004532_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 454.7019999961596,
+     "frame": 4534,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.14467816054821014,
+     "boxes": [
+      [
+       600.340087890625,
+       417.3866271972656,
+       647.655029296875,
+       467.0506286621094
+      ]
+     ],
+     "file": "frame004534_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 454.80199999615724,
+     "frame": 4535,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10975608229637146,
+     "boxes": [
+      [
+       604.4540405273438,
+       417.5154113769531,
+       647.401123046875,
+       467.0085144042969
+      ]
+     ],
+     "file": "frame004535_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 454.90199999615487,
+     "frame": 4536,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11709247529506683,
+     "boxes": [
+      [
+       601.8567504882812,
+       416.690673828125,
+       647.1380004882812,
+       467.2544860839844
+      ]
+     ],
+     "file": "frame004536_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 455.0019999961525,
+     "frame": 4537,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06451791524887085,
+     "boxes": [
+      [
+       598.417724609375,
+       417.7931823730469,
+       648.2341918945312,
+       467.23638916015625
+      ]
+     ],
+     "file": "frame004537_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 455.2019999961478,
+     "frame": 4539,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05497010052204132,
+     "boxes": [
+      [
+       600.9287719726562,
+       417.5346984863281,
+       647.3626708984375,
+       467.05633544921875
+      ]
+     ],
+     "file": "frame004539_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 455.3019999961454,
+     "frame": 4540,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08500434458255768,
+     "boxes": [
+      [
+       600.3294067382812,
+       416.6954650878906,
+       647.7053833007812,
+       467.0552673339844
+      ]
+     ],
+     "file": "frame004540_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 455.40199999614305,
+     "frame": 4541,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05102641135454178,
+     "boxes": [
+      [
+       602.440185546875,
+       417.8126220703125,
+       647.4094848632812,
+       467.3016052246094
+      ]
+     ],
+     "file": "frame004541_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "scenario: v3 'mismatch', guarded None",
+   "step0_right: v3 True, guarded None",
+   "error: v3 '', guarded 'HoldTimeout: held 120 s without a break'",
+   "step1_readings_g: v3 {'sample_rack/0': 37.75, 'sample_rack/6': 45.09}, guarded None",
+   "step1_error_g: v3 {'sample_rack/0': 0.004, 'sample_rack/6': -0.001}, guarded None",
+   "step2_plan: v3 [{'hole': 3, 'name': 'balance A', 'grams': 37.75, 'balance': True}, {'hole': 5, 'name': 'balance B', 'grams': 45.09, 'balance': True}, {'hole': 0, 'name': 'sample_rack/0', 'grams': 37.75, 'balance': False}, {'hole': 2, 'name': 'sample_rack/6', 'grams': 45.09, 'balance': False}], guarded None",
+   "step3_fills_g: v3 {'balance A': 37.43, 'balance B': 44.7}, guarded None",
+   "step5_seen_mm: v3 {'3': 0.7, '5': 1.3, '0': 1.2, '2': 0.8}, guarded None",
+   "report: v3 \"Balanced: 0.36 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.36 g; lid left open (out of the arm's reach)\", guarded None",
+   "robot_g: v3 0.36, guarded None",
+   "examiner_g: v3 0.359, guarded None",
+   "tubes_planned: v3 4, guarded None",
+   "tubes_seated: v3 4, guarded None",
+   "all_samples_loaded: v3 True, guarded None",
+   "balanced: v3 True, guarded None",
+   "balls_spilled: v3 7, guarded None",
+   "sim_blew_up: v3 False, guarded None",
+   "sim_seconds: v3 539.8, guarded None",
+   "robot_says_done: v3 True, guarded None"
+  ]
+ },
+ {
+  "seed": 8,
+  "error": "HoldTimeout: held 120 s without a break",
+  "success": false,
+  "trace": "Traceback (most recent call last):\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/run_guarded.py\", line 150, in job\n    out = run.run_seed((seed, step0_from_truth(seed)))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-6-whole-run/run.py\", line 237, in run_seed\n    loader.load(name, rack, idx, t.hole, capped=capped)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-4-load-rotor/rotor.py\", line 503, in load\n    self.gaps.append(self.go_to_start(start, rot, None if capped else MAX_TILT))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-4-load-rotor/rotor.py\", line 356, in go_to_start\n    move_joints(arm, q_up)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-3-fill-balance-tube/moves.py\", line 210, in move_joints\n    arm.follow(qs)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-1-weigh/motion.py\", line 320, in follow\n    self.step()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-1-weigh/motion.py\", line 136, in step\n    scene.step(self.model, self.data)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 792, in _guarded_step\n    g.step(n)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 411, in step\n    self._tick()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 436, in _tick\n    self._hold_step()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 487, in _hold_step\n    raise HoldTimeout(f\"held {self.data.time - self.hold_started:.0f} s without a break\")\nguard.HoldTimeout: held 120 s without a break\n",
+  "wall_seconds": 378.3,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.81
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 314.902,
+   "ticks": 192046,
+   "physics_steps": 313402,
+   "held_seconds": 120.701,
+   "slow_seconds": 0.6,
+   "catch_up_seconds": 0.355,
+   "frames": 3136,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.7781,
+   "joint_peaks": [
+    0.7002,
+    0.6121,
+    0.6008,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6968,
+    0.433,
+    0.5923,
+    0.6194,
+    0.6898,
+    0.6976
+   ],
+   "measured_tool_peak": 0.7695,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 113824,
+     "q": [
+      -2.1556,
+      -1.7641,
+      1.7827,
+      -1.5894,
+      -1.5708,
+      0.0347
+     ],
+     "q_window_start": [
+      -2.1206,
+      -1.7622,
+      1.779,
+      -1.5876,
+      -1.5708,
+      0.0341
+     ],
+     "tool": [
+      0.1148,
+      0.4161,
+      0.317
+     ],
+     "elbow": [
+      -0.0509,
+      -0.0642,
+      0.5801
+     ]
+    },
+    "tool_speed": {
+     "tick": 190929,
+     "q": [
+      -1.5276,
+      -1.71,
+      0.1194,
+      -1.6235,
+      0.0724,
+      0.3548
+     ],
+     "q_window_start": [
+      -1.5537,
+      -1.7045,
+      0.1494,
+      -1.624,
+      0.0375,
+      0.35
+     ],
+     "tool": [
+      -0.3848,
+      -0.1092,
+      1.0742
+     ],
+     "elbow": [
+      -0.0044,
+      -0.0592,
+      0.5839
+     ]
+    },
+    "tool_high": {
+     "tick": 190843,
+     "q": [
+      -1.5725,
+      -1.7005,
+      0.171,
+      -1.6244,
+      0.0123,
+      0.3465
+     ],
+     "q_window_start": [
+      -1.5985,
+      -1.695,
+      0.2011,
+      -1.625,
+      -0.0228,
+      0.3417
+     ],
+     "tool": [
+      -0.3899,
+      -0.0425,
+      1.076
+     ],
+     "elbow": [
+      -0.0071,
+      -0.055,
+      0.5844
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.3902,
+     -0.6561,
+     0.1206
+    ],
+    [
+     0.6179,
+     0.598,
+     1.076
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0894,
+     -0.1691,
+     0.5435
+    ],
+    [
+     0.1631,
+     0.0501,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 191.7010000005513,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.18271386492589523,
+     "peak_speed": 0.7055
+    },
+    {
+     "t": 194.60100000056514,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.1779449353314225,
+     "peak_speed": 0.7192
+    }
+   ],
+   "log_entries": 3137,
+   "log_head": "624d8333d40c07cf5e2d11787298566cfbcbf791e8cbaf00048aaa3366161bcb",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 1042,
+   "saved": [
+    {
+     "t": 191.6010000005508,
+     "frame": 1903,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06551211327314377,
+     "boxes": [
+      [
+       169.20301818847656,
+       524.6361694335938,
+       229.3978271484375,
+       555.451904296875
+      ],
+      [
+       169.17945861816406,
+       524.1094970703125,
+       208.0083465576172,
+       554.5203857421875
+      ]
+     ],
+     "file": "frame001903_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 194.50100000056466,
+     "frame": 1932,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.23703990876674652,
+     "boxes": [
+      [
+       609.9842529296875,
+       564.756103515625,
+       648.7919311523438,
+       598.9568481445312
+      ],
+      [
+       595.7859497070312,
+       564.974609375,
+       648.2951049804688,
+       594.4909057617188
+      ]
+     ],
+     "file": "frame001932_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 194.60100000056514,
+     "frame": 1933,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08571850508451462,
+     "boxes": [
+      [
+       590.7385864257812,
+       535.2571411132812,
+       651.8660888671875,
+       562.6564331054688
+      ],
+      [
+       589.9586181640625,
+       531.8735961914062,
+       641.0166015625,
+       561.165771484375
+      ]
+     ],
+     "file": "frame001933_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 194.7010000005656,
+     "frame": 1934,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.2526858150959015,
+     "boxes": [
+      [
+       598.44384765625,
+       505.06622314453125,
+       659.2382202148438,
+       535.2713012695312
+      ]
+     ],
+     "file": "frame001934_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 194.8010000005661,
+     "frame": 1935,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.5196399092674255,
+     "boxes": [
+      [
+       603.20947265625,
+       484.6580505371094,
+       660.5423583984375,
+       514.0390014648438
+      ],
+      [
+       602.7191162109375,
+       483.4245910644531,
+       644.0684204101562,
+       514.0347900390625
+      ]
+     ],
+     "file": "frame001935_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 194.90100000056657,
+     "frame": 1936,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.18993738293647766,
+     "boxes": [
+      [
+       606.7809448242188,
+       468.3808898925781,
+       657.4251708984375,
+       496.8473815917969
+      ]
+     ],
+     "file": "frame001936_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.00100000056705,
+     "frame": 1937,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09612245857715607,
+     "boxes": [
+      [
+       606.4664306640625,
+       467.74871826171875,
+       645.6302490234375,
+       495.19195556640625
+      ]
+     ],
+     "file": "frame001937_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.10100000056752,
+     "frame": 1938,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.14451655745506287,
+     "boxes": [
+      [
+       605.9783325195312,
+       466.8257141113281,
+       655.16748046875,
+       497.40081787109375
+      ]
+     ],
+     "file": "frame001938_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.201000000568,
+     "frame": 1939,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1535203605890274,
+     "boxes": [
+      [
+       606.985595703125,
+       467.86993408203125,
+       651.7886352539062,
+       497.06884765625
+      ]
+     ],
+     "file": "frame001939_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.30100000056848,
+     "frame": 1940,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.24698162078857422,
+     "boxes": [
+      [
+       606.562255859375,
+       468.0532531738281,
+       654.978759765625,
+       497.26519775390625
+      ]
+     ],
+     "file": "frame001940_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.40100000056896,
+     "frame": 1941,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.0632643923163414,
+     "boxes": [
+      [
+       608.0973510742188,
+       467.8224182128906,
+       656.2799682617188,
+       495.7080078125
+      ],
+      [
+       614.9766235351562,
+       467.6319885253906,
+       657.4267578125,
+       490.5277099609375
+      ],
+      [
+       623.6591186523438,
+       468.3099365234375,
+       657.5372924804688,
+       487.67608642578125
+      ]
+     ],
+     "file": "frame001941_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.50100000056943,
+     "frame": 1942,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06234443932771683,
+     "boxes": [
+      [
+       608.2321166992188,
+       467.94403076171875,
+       656.4766845703125,
+       495.5570983886719
+      ],
+      [
+       617.136962890625,
+       467.761962890625,
+       657.6498413085938,
+       489.9026184082031
+      ],
+      [
+       624.589599609375,
+       468.36395263671875,
+       657.7527465820312,
+       487.1612548828125
+      ]
+     ],
+     "file": "frame001942_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.6010000005699,
+     "frame": 1943,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11760715395212173,
+     "boxes": [
+      [
+       608.0851440429688,
+       467.7974548339844,
+       656.5443115234375,
+       495.6987609863281
+      ],
+      [
+       616.5119018554688,
+       467.5782775878906,
+       657.599853515625,
+       490.4823303222656
+      ],
+      [
+       624.1226196289062,
+       468.1944274902344,
+       657.6722412109375,
+       487.55279541015625
+      ]
+     ],
+     "file": "frame001943_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.7010000005704,
+     "frame": 1944,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1245170310139656,
+     "boxes": [
+      [
+       607.2415161132812,
+       467.90667724609375,
+       655.8023071289062,
+       495.96417236328125
+      ],
+      [
+       613.704833984375,
+       467.6509704589844,
+       657.4878540039062,
+       491.0210266113281
+      ]
+     ],
+     "file": "frame001944_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.80100000057087,
+     "frame": 1945,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07848604768514633,
+     "boxes": [
+      [
+       605.8189086914062,
+       467.1949462890625,
+       649.8776245117188,
+       497.8970031738281
+      ],
+      [
+       608.9616088867188,
+       468.4356994628906,
+       656.7799072265625,
+       493.2674865722656
+      ]
+     ],
+     "file": "frame001945_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.90100000057134,
+     "frame": 1946,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05064067617058754,
+     "boxes": [
+      [
+       608.0648803710938,
+       467.8783264160156,
+       656.2887573242188,
+       495.68756103515625
+      ],
+      [
+       614.5337524414062,
+       467.6842041015625,
+       657.4520874023438,
+       490.7272033691406
+      ]
+     ],
+     "file": "frame001946_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.00100000057182,
+     "frame": 1947,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08281226456165314,
+     "boxes": [
+      [
+       607.6325073242188,
+       467.9539489746094,
+       655.32080078125,
+       495.9620666503906
+      ]
+     ],
+     "file": "frame001947_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.1010000005723,
+     "frame": 1948,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10591065883636475,
+     "boxes": [
+      [
+       606.7698364257812,
+       468.004150390625,
+       655.54931640625,
+       496.22039794921875
+      ]
+     ],
+     "file": "frame001948_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.20100000057278,
+     "frame": 1949,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10717236250638962,
+     "boxes": [
+      [
+       607.8388671875,
+       468.0412292480469,
+       654.677734375,
+       495.7127380371094
+      ]
+     ],
+     "file": "frame001949_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.30100000057325,
+     "frame": 1950,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10701163858175278,
+     "boxes": [
+      [
+       607.4365234375,
+       467.8497619628906,
+       653.311279296875,
+       496.035888671875
+      ]
+     ],
+     "file": "frame001950_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.40100000057373,
+     "frame": 1951,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08438842743635178,
+     "boxes": [
+      [
+       607.0987548828125,
+       467.92010498046875,
+       654.96337890625,
+       495.8501892089844
+      ]
+     ],
+     "file": "frame001951_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.5010000005742,
+     "frame": 1952,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08588877320289612,
+     "boxes": [
+      [
+       608.3770751953125,
+       468.0388488769531,
+       655.8561401367188,
+       495.8212890625
+      ]
+     ],
+     "file": "frame001952_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.6010000005747,
+     "frame": 1953,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12222632765769958,
+     "boxes": [
+      [
+       606.9756469726562,
+       467.955322265625,
+       654.5791015625,
+       496.1932373046875
+      ]
+     ],
+     "file": "frame001953_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.70100000057516,
+     "frame": 1954,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11509960144758224,
+     "boxes": [
+      [
+       607.3831787109375,
+       468.0327453613281,
+       654.7172241210938,
+       496.0753479003906
+      ]
+     ],
+     "file": "frame001954_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.80100000057564,
+     "frame": 1955,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10177803784608841,
+     "boxes": [
+      [
+       607.41650390625,
+       467.9423522949219,
+       653.3108520507812,
+       496.0185241699219
+      ]
+     ],
+     "file": "frame001955_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 196.90100000057612,
+     "frame": 1956,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10416264086961746,
+     "boxes": [
+      [
+       607.1767578125,
+       468.0366516113281,
+       654.2171630859375,
+       495.8644714355469
+      ]
+     ],
+     "file": "frame001956_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.0010000005766,
+     "frame": 1957,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.17686524987220764,
+     "boxes": [
+      [
+       606.5432739257812,
+       467.99957275390625,
+       655.1224365234375,
+       496.58721923828125
+      ]
+     ],
+     "file": "frame001957_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.10100000057707,
+     "frame": 1958,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11441640555858612,
+     "boxes": [
+      [
+       606.6071166992188,
+       467.8785705566406,
+       654.6961669921875,
+       496.26251220703125
+      ]
+     ],
+     "file": "frame001958_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.20100000057755,
+     "frame": 1959,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10316900163888931,
+     "boxes": [
+      [
+       607.2742309570312,
+       467.90679931640625,
+       655.2617797851562,
+       495.771240234375
+      ]
+     ],
+     "file": "frame001959_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.30100000057803,
+     "frame": 1960,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06901105493307114,
+     "boxes": [
+      [
+       605.8749389648438,
+       467.1014404296875,
+       649.9826049804688,
+       497.8233947753906
+      ],
+      [
+       609.924560546875,
+       468.3454895019531,
+       655.5508422851562,
+       492.3921203613281
+      ]
+     ],
+     "file": "frame001960_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.4010000005785,
+     "frame": 1961,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07813166081905365,
+     "boxes": [
+      [
+       605.0089721679688,
+       466.95379638671875,
+       645.2645874023438,
+       497.7562561035156
+      ],
+      [
+       610.1650390625,
+       468.2438659667969,
+       654.3903198242188,
+       492.4403381347656
+      ]
+     ],
+     "file": "frame001961_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.50100000057898,
+     "frame": 1962,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.0822514221072197,
+     "boxes": [
+      [
+       605.7932739257812,
+       467.0662536621094,
+       646.5701293945312,
+       497.756103515625
+      ],
+      [
+       609.8233032226562,
+       468.2790832519531,
+       654.7802734375,
+       492.855712890625
+      ]
+     ],
+     "file": "frame001962_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.60100000057946,
+     "frame": 1963,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12474635988473892,
+     "boxes": [
+      [
+       606.88232421875,
+       468.0859680175781,
+       655.5259399414062,
+       496.31884765625
+      ]
+     ],
+     "file": "frame001963_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.70100000057994,
+     "frame": 1964,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10338950157165527,
+     "boxes": [
+      [
+       607.2125244140625,
+       467.935791015625,
+       654.268310546875,
+       495.7386779785156
+      ]
+     ],
+     "file": "frame001964_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.80100000058042,
+     "frame": 1965,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09709398448467255,
+     "boxes": [
+      [
+       605.4827270507812,
+       467.2889709472656,
+       653.74853515625,
+       497.8996276855469
+      ]
+     ],
+     "file": "frame001965_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.9010000005809,
+     "frame": 1966,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.0821666270494461,
+     "boxes": [
+      [
+       605.7340698242188,
+       467.18731689453125,
+       651.8060302734375,
+       497.74578857421875
+      ]
+     ],
+     "file": "frame001966_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 198.00100000058137,
+     "frame": 1967,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1124117448925972,
+     "boxes": [
+      [
+       607.2550048828125,
+       467.86383056640625,
+       655.6064453125,
+       495.9364929199219
+      ]
+     ],
+     "file": "frame001967_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 198.10100000058185,
+     "frame": 1968,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.0968625620007515,
+     "boxes": [
+      [
+       605.439208984375,
+       467.19287109375,
+       650.2526245117188,
+       497.8091125488281
+      ]
+     ],
+     "file": "frame001968_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 198.20100000058233,
+     "frame": 1969,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07420709729194641,
+     "boxes": [
+      [
+       605.586669921875,
+       467.2016906738281,
+       645.3521728515625,
+       497.88360595703125
+      ],
+      [
+       607.2557983398438,
+       468.41900634765625,
+       652.81591796875,
+       494.11328125
+      ]
+     ],
+     "file": "frame001969_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 198.3010000005828,
+     "frame": 1970,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09608183056116104,
+     "boxes": [
+      [
+       605.3501586914062,
+       467.2705383300781,
+       648.7467651367188,
+       497.8525085449219
+      ]
+     ],
+     "file": "frame001970_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "scenario: v3 'pairs', guarded None",
+   "step0_right: v3 True, guarded None",
+   "error: v3 '', guarded 'HoldTimeout: held 120 s without a break'",
+   "step1_readings_g: v3 {'sample_rack/1': 46.03, 'sample_rack/2': 26.85, 'sample_rack/5': 46.12, 'sample_rack/6': 27.2}, guarded None",
+   "step1_error_g: v3 {'sample_rack/1': -0.006, 'sample_rack/2': 0.0, 'sample_rack/5': -0.001, 'sample_rack/6': 0.004}, guarded None",
+   "step2_plan: v3 [{'hole': 0, 'name': 'sample_rack/1', 'grams': 46.03, 'balance': False}, {'hole': 2, 'name': 'sample_rack/2', 'grams': 26.85, 'balance': False}, {'hole': 3, 'name': 'sample_rack/5', 'grams': 46.12, 'balance': False}, {'hole': 5, 'name': 'sample_rack/6', 'grams': 27.2, 'balance': False}], guarded None",
+   "step3_fills_g: v3 {}, guarded None",
+   "step5_seen_mm: v3 {'0': 1.2, '2': 0.9, '3': 0.9, '5': 1.4}, guarded None",
+   "report: v3 \"Balanced: 0.32 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.31 g; lid left open (out of the arm's reach)\", guarded None",
+   "robot_g: v3 0.315, guarded None",
+   "examiner_g: v3 0.312, guarded None",
+   "tubes_planned: v3 4, guarded None",
+   "tubes_seated: v3 4, guarded None",
+   "all_samples_loaded: v3 True, guarded None",
+   "balanced: v3 True, guarded None",
+   "balls_spilled: v3 0, guarded None",
+   "sim_blew_up: v3 False, guarded None",
+   "sim_seconds: v3 215.2, guarded None",
+   "robot_says_done: v3 True, guarded None",
+   "success: v3 True, guarded False"
+  ]
+ },
+ {
+  "seed": 9,
+  "scenario": "odd_one",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 33.18,
+   "sample_rack/6": 43.28,
+   "sample_rack/7": 32.89
+  },
+  "step1_error_g": {
+   "sample_rack/3": 0.005,
+   "sample_rack/6": 0.0,
+   "sample_rack/7": -0.0
+  },
+  "step2_plan": [
+   {
+    "hole": 4,
+    "name": "balance A",
+    "grams": 43.43,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 33.18,
+    "balance": false
+   },
+   {
+    "hole": 1,
+    "name": "sample_rack/6",
+    "grams": 43.28,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/7",
+    "grams": 32.89,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 43.21
+  },
+  "step5_seen_mm": {
+   "4": 1.0,
+   "0": 1.4,
+   "1": 1.0,
+   "3": 0.8
+  },
+  "report": "Balanced: 0.33 g out (limit 1.0 g), 4 tubes in holes 0, 1, 3, 4; examiner 0.33 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.331,
+  "examiner_g": 0.325,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 10,
+  "sim_blew_up": false,
+  "sim_seconds": 408.7,
+  "wall_seconds": 549.1,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 1.146
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 410.707,
+   "ticks": 409207,
+   "physics_steps": 409207,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 4094,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4706,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7002,
+    0.6975,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4706
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6975,
+    0.8359
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 207707,
+     "q": [
+      -3.2388,
+      -0.7064,
+      1.0212,
+      -0.3148,
+      -1.668,
+      -1.3978
+     ],
+     "q_window_start": [
+      -3.2414,
+      -0.7127,
+      1.0139,
+      -0.3012,
+      -1.6706,
+      -1.5713
+     ],
+     "tool": [
+      0.45,
+      0.0658,
+      0.2175
+     ],
+     "elbow": [
+      0.3225,
+      -0.0244,
+      0.4389
+     ]
+    },
+    "tool_speed": {
+     "tick": 300682,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 300716,
+     "q": [
+      -1.0791,
+      -1.9701,
+      0.5421,
+      -1.9189,
+      -2.9342,
+      0.6665
+     ],
+     "q_window_start": [
+      -1.0665,
+      -1.9803,
+      0.5157,
+      -1.9278,
+      -2.9692,
+      0.6836
+     ],
+     "tool": [
+      0.1395,
+      -0.0141,
+      1.0512
+     ],
+     "elbow": [
+      0.0718,
+      -0.1489,
+      0.5546
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.4999,
+     0.0789
+    ],
+    [
+     0.6244,
+     0.5357,
+     1.0512
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2213,
+     0.4346
+    ],
+    [
+     0.326,
+     0.0948,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 4095,
+   "log_head": "866318f2ac6394c75f2195f7e644ba7b981328b2278f79d19c9657ed738cf0db",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 10,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/2": 40.82,
+   "sample_rack/4": 41.15,
+   "sample_rack/5": 41.59
+  },
+  "step1_error_g": {
+   "sample_rack/2": 0.0,
+   "sample_rack/4": -0.0,
+   "sample_rack/5": 0.004
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/2",
+    "grams": 40.82,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 41.15,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/5",
+    "grams": 41.59,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 1.0,
+   "4": 1.2
+  },
+  "report": "Balanced: 0.67 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.67 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.669,
+  "examiner_g": 0.666,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 160.1,
+  "wall_seconds": 227.4,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.912
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 162.113,
+   "ticks": 160613,
+   "physics_steps": 160613,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 1608,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7002,
+    0.6352,
+    0.6996,
+    0.7001,
+    0.7001,
+    0.7002
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.373,
+    0.6275,
+    0.6973,
+    0.6975,
+    0.6917
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 64644,
+     "q": [
+      -2.1556,
+      -1.7664,
+      1.7847,
+      -1.589,
+      -1.5708,
+      0.0353
+     ],
+     "q_window_start": [
+      -2.1206,
+      -1.7646,
+      1.781,
+      -1.5872,
+      -1.5708,
+      0.0348
+     ],
+     "tool": [
+      0.1142,
+      0.4153,
+      0.3169
+     ],
+     "elbow": [
+      -0.0514,
+      -0.065,
+      0.5799
+     ]
+    },
+    "tool_speed": {
+     "tick": 156881,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0313,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 138557,
+     "q": [
+      -1.7315,
+      -1.948,
+      0.5407,
+      -1.9576,
+      -2.9478,
+      0.8182
+     ],
+     "q_window_start": [
+      -1.7602,
+      -1.9374,
+      0.5681,
+      -1.95,
+      -2.9128,
+      0.8046
+     ],
+     "tool": [
+      0.1048,
+      -0.0847,
+      1.0533
+     ],
+     "elbow": [
+      -0.032,
+      -0.1534,
+      0.5581
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.529,
+     0.1206
+    ],
+    [
+     0.7011,
+     0.5252,
+     1.0533
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.1066,
+     -0.2205,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.0505,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 1609,
+   "log_head": "5f71bb6b5c0575f98fc70c797ca410678f2a0cf9796734e95132462899ce1018",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 11,
+  "scenario": "mismatch",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 34.62,
+   "sample_rack/4": 41.44
+  },
+  "step1_error_g": {
+   "sample_rack/3": 0.001,
+   "sample_rack/4": -0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 34.62,
+    "balance": true
+   },
+   {
+    "hole": 5,
+    "name": "balance B",
+    "grams": 41.44,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 34.62,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 41.44,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 34.61,
+   "balance B": 41.39
+  },
+  "step5_seen_mm": {
+   "3": 0.8,
+   "5": 1.3,
+   "0": 1.4,
+   "2": 0.9
+  },
+  "report": "Balanced: 0.05 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.05 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.046,
+  "examiner_g": 0.048,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 23,
+  "sim_blew_up": false,
+  "sim_seconds": 550.5,
+  "wall_seconds": 715.2,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.903
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 556.467,
+   "ticks": 551013,
+   "physics_steps": 554967,
+   "held_seconds": 2.5,
+   "slow_seconds": 0.904,
+   "catch_up_seconds": 1.002,
+   "frames": 5551,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4675,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7001,
+    0.6979,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4675
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5417,
+    0.6881,
+    0.6973,
+    0.6976,
+    0.8402
+   ],
+   "measured_tool_peak": 0.7865,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 354169,
+     "q": [
+      -3.2388,
+      -0.7064,
+      1.0212,
+      -0.3148,
+      -1.668,
+      -1.3985
+     ],
+     "q_window_start": [
+      -3.2414,
+      -0.7127,
+      1.0138,
+      -0.3011,
+      -1.6706,
+      -1.5719
+     ],
+     "tool": [
+      0.45,
+      0.0658,
+      0.2175
+     ],
+     "elbow": [
+      0.3225,
+      -0.0244,
+      0.4389
+     ]
+    },
+    "tool_speed": {
+     "tick": 459110,
+     "q": [
+      -1.3196,
+      -1.9972,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      0.4872
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      0.483
+     ],
+     "tool": [
+      -0.341,
+      -0.2379,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 477741,
+     "q": [
+      -0.9953,
+      -1.9715,
+      0.5929,
+      -1.9597,
+      -0.1533,
+      0.3139
+     ],
+     "q_window_start": [
+      -0.9811,
+      -1.9814,
+      0.5687,
+      -1.9693,
+      -0.1183,
+      0.3216
+     ],
+     "tool": [
+      -0.2852,
+      -0.271,
+      1.0448
+     ],
+     "elbow": [
+      0.0844,
+      -0.1429,
+      0.5543
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4305,
+     -0.6861,
+     0.0786
+    ],
+    [
+     0.7028,
+     0.5729,
+     1.0448
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2039,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 461.40199999600117,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33399999999210195,
+     "distance": 0.18227698647143054,
+     "peak_speed": 0.7377
+    },
+    {
+     "t": 463.10199999596097,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33199999999214924,
+     "distance": 0.11103382211825741,
+     "peak_speed": 0.2962
+    },
+    {
+     "t": 481.20199999553296,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3329999999921256,
+     "distance": 0.16607462180400528,
+     "peak_speed": 0.6319
+    }
+   ],
+   "log_entries": 5552,
+   "log_head": "c8eda33bb39773ff44bc97c380b547abccfe368c8bd4968235f7d3d411a4cfbb",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 5,
+   "saved": [
+    {
+     "t": 461.30199999600353,
+     "frame": 4600,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07496380060911179,
+     "boxes": [
+      [
+       582.5160522460938,
+       544.5032958984375,
+       632.2297973632812,
+       575.3302001953125
+      ],
+      [
+       581.8908081054688,
+       520.7544555664062,
+       632.1930541992188,
+       575.4141845703125
+      ]
+     ],
+     "file": "frame004600_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 461.60199999599644,
+     "frame": 4603,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08173412084579468,
+     "boxes": [
+      [
+       605.2566528320312,
+       446.48590087890625,
+       646.201171875,
+       497.5618591308594
+      ]
+     ],
+     "file": "frame004603_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 463.00199999596333,
+     "frame": 4617,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12890397012233734,
+     "boxes": [
+      [
+       609.386962890625,
+       425.47430419921875,
+       644.707275390625,
+       475.4460754394531
+      ]
+     ],
+     "file": "frame004617_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 481.1019999955353,
+     "frame": 4798,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.16355565190315247,
+     "boxes": [
+      [
+       591.6405639648438,
+       380.34881591796875,
+       635.5034790039062,
+       430.14739990234375
+      ]
+     ],
+     "file": "frame004798_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 481.20199999553296,
+     "frame": 4799,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11681712418794632,
+     "boxes": [
+      [
+       585.8089599609375,
+       399.23370361328125,
+       637.8284301757812,
+       452.0268249511719
+      ]
+     ],
+     "file": "frame004799_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 12,
+  "scenario": "pairs",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/1": 28.97,
+   "sample_rack/5": 45.39,
+   "sample_rack/6": 45.88,
+   "sample_rack/7": 29.09
+  },
+  "step1_error_g": {
+   "sample_rack/1": 0.004,
+   "sample_rack/5": 0.005,
+   "sample_rack/6": 0.002,
+   "sample_rack/7": -0.003
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/1",
+    "grams": 28.97,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 45.39,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/7",
+    "grams": 29.09,
+    "balance": false
+   },
+   {
+    "hole": 5,
+    "name": "sample_rack/6",
+    "grams": 45.88,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 0.9,
+   "3": 0.8,
+   "5": 1.3
+  },
+  "report": "Balanced: 0.44 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.44 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.442,
+  "examiner_g": 0.444,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 224.2,
+  "wall_seconds": 302.0,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 1.039
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 229.977,
+   "ticks": 224704,
+   "physics_steps": 228477,
+   "held_seconds": 2.4,
+   "slow_seconds": 0.992,
+   "catch_up_seconds": 0.907,
+   "frames": 2286,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.7562,
+   "joint_peaks": [
+    0.7001,
+    0.648,
+    0.7001,
+    0.7002,
+    0.6804,
+    0.7002
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.4283,
+    0.6329,
+    0.6974,
+    0.6714,
+    0.6993
+   ],
+   "measured_tool_peak": 0.7489,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 198745,
+     "q": [
+      -0.3768,
+      -2.166,
+      -0.8608,
+      -2.0042,
+      1.4823,
+      -5.6726
+     ],
+     "q_window_start": [
+      -0.3794,
+      -2.1451,
+      -0.8893,
+      -1.9692,
+      1.4888,
+      -5.6774
+     ],
+     "tool": [
+      0.5401,
+      -0.3821,
+      0.2865
+     ],
+     "elbow": [
+      0.219,
+      -0.0942,
+      0.5149
+     ]
+    },
+    "tool_speed": {
+     "tick": 194359,
+     "q": [
+      -1.5279,
+      -1.7099,
+      0.1197,
+      -1.6235,
+      0.0721,
+      -4.1799
+     ],
+     "q_window_start": [
+      -1.5532,
+      -1.7046,
+      0.1489,
+      -1.624,
+      0.0381,
+      -4.1449
+     ],
+     "tool": [
+      -0.3848,
+      -0.1088,
+      1.0742
+     ],
+     "elbow": [
+      -0.0045,
+      -0.0592,
+      0.5839
+     ]
+    },
+    "tool_high": {
+     "tick": 194271,
+     "q": [
+      -1.5725,
+      -1.7005,
+      0.171,
+      -1.6244,
+      0.0122,
+      -4.1183
+     ],
+     "q_window_start": [
+      -1.5978,
+      -1.6951,
+      0.2002,
+      -1.625,
+      -0.0218,
+      -4.0833
+     ],
+     "tool": [
+      -0.3899,
+      -0.0425,
+      1.076
+     ],
+     "elbow": [
+      -0.0071,
+      -0.0549,
+      0.5844
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6647,
+     0.1206
+    ],
+    [
+     0.7027,
+     0.598,
+     1.076
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0894,
+     -0.2039,
+     0.4444
+    ],
+    [
+     0.2964,
+     0.0702,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 195.10100000056752,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.17741596327170464,
+     "peak_speed": 0.6853
+    },
+    {
+     "t": 198.20100000058233,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.17124501157482247,
+     "peak_speed": 0.6927
+    },
+    {
+     "t": 201.30100000059713,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.32000000000152795,
+     "distance": 0.058766733657136735,
+     "peak_speed": 0.2658
+    }
+   ],
+   "log_entries": 2287,
+   "log_head": "a40a136a1a0d2c3cf9d2d62e6286b466887000cd60b56ffe96ab3b4908768dc2",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 5,
+   "saved": [
+    {
+     "t": 195.00100000056705,
+     "frame": 1937,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.20638850331306458,
+     "boxes": [
+      [
+       169.18765258789062,
+       523.1060791015625,
+       233.0875701904297,
+       552.6286010742188
+      ],
+      [
+       169.33273315429688,
+       523.34814453125,
+       205.0144500732422,
+       550.7348022460938
+      ]
+     ],
+     "file": "frame001937_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 195.10100000056752,
+     "frame": 1938,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.17606468498706818,
+     "boxes": [
+      [
+       173.4939422607422,
+       551.542236328125,
+       237.3011932373047,
+       581.390380859375
+      ],
+      [
+       173.8848114013672,
+       550.5825805664062,
+       210.24154663085938,
+       581.5499877929688
+      ]
+     ],
+     "file": "frame001938_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 198.10100000058185,
+     "frame": 1968,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06906314939260483,
+     "boxes": [
+      [
+       626.1156616210938,
+       562.5778198242188,
+       652.7816772460938,
+       582.9554443359375
+      ],
+      [
+       618.7371215820312,
+       560.1775512695312,
+       652.8201904296875,
+       583.2879028320312
+      ]
+     ],
+     "file": "frame001968_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 198.3010000005828,
+     "frame": 1970,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05202460661530495,
+     "boxes": [
+      [
+       624.9091186523438,
+       491.3774108886719,
+       659.4953002929688,
+       519.1964721679688
+      ]
+     ],
+     "file": "frame001970_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 201.20100000059665,
+     "frame": 1999,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06621492654085159,
+     "boxes": [
+      [
+       480.2499694824219,
+       329.7625732421875,
+       501.3614196777344,
+       358.51165771484375
+      ]
+     ],
+     "file": "frame001999_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "sim_seconds: v3 224.5, guarded 224.2"
+  ]
+ },
+ {
+  "seed": 13,
+  "scenario": "odd_one",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 24.64,
+   "sample_rack/5": 24.78,
+   "sample_rack/7": 42.03
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.004,
+   "sample_rack/5": 0.0,
+   "sample_rack/7": -0.002
+  },
+  "step2_plan": [
+   {
+    "hole": 1,
+    "name": "balance A",
+    "grams": 17.32,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 24.64,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 24.78,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/7",
+    "grams": 42.03,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 18.6
+  },
+  "step5_seen_mm": {
+   "1": 1.1,
+   "0": 1.3,
+   "2": 0.8,
+   "4": 1.2
+  },
+  "report": "NOT balanced: 1.29 g out (limit 1.0 g), 4 tubes in holes 0, 1, 2, 4; examiner 1.28 g; lid left open (out of the arm's reach)",
+  "robot_g": 1.286,
+  "examiner_g": 1.282,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": false,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 337.6,
+  "wall_seconds": 398.3,
+  "robot_says_done": false,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.884
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 340.785,
+   "ticks": 338070,
+   "physics_steps": 339285,
+   "held_seconds": 0.7,
+   "slow_seconds": 0.3,
+   "catch_up_seconds": 0.364,
+   "frames": 3394,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4706,
+   "peak_tool_speed": 0.6086,
+   "joint_peaks": [
+    0.7001,
+    0.6974,
+    1.2502,
+    0.9251,
+    0.7001,
+    3.4706
+   ],
+   "measured_joint_peaks": [
+    0.6957,
+    0.5416,
+    0.6881,
+    0.6969,
+    0.6975,
+    0.8352
+   ],
+   "measured_tool_peak": 0.6065,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 134905,
+     "q": [
+      -3.238,
+      -0.7019,
+      1.0263,
+      -0.3243,
+      -1.6672,
+      -1.2795
+     ],
+     "q_window_start": [
+      -3.2394,
+      -0.7084,
+      1.0186,
+      -0.3103,
+      -1.6686,
+      -1.453
+     ],
+     "tool": [
+      0.45,
+      0.0663,
+      0.2125
+     ],
+     "elbow": [
+      0.3237,
+      -0.0243,
+      0.4374
+     ]
+    },
+    "tool_speed": {
+     "tick": 334338,
+     "q": [
+      -1.0703,
+      -1.9771,
+      0.5244,
+      -1.9251,
+      -2.9581,
+      0.6782
+     ],
+     "q_window_start": [
+      -1.0577,
+      -1.9873,
+      0.498,
+      -1.934,
+      -2.9931,
+      0.6954
+     ],
+     "tool": [
+      0.151,
+      -0.0311,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 314022,
+     "q": [
+      -1.6279,
+      -1.86,
+      0.4424,
+      -1.9455,
+      -2.9464,
+      -0.0146
+     ],
+     "q_window_start": [
+      -1.654,
+      -1.8472,
+      0.4673,
+      -1.9376,
+      -2.9114,
+      -0.0485
+     ],
+     "tool": [
+      0.1148,
+      -0.0415,
+      1.0662
+     ],
+     "elbow": [
+      -0.0139,
+      -0.1206,
+      0.5704
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.5032,
+     0.0796
+    ],
+    [
+     0.7026,
+     0.5357,
+     1.0662
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2048,
+     0.4346
+    ],
+    [
+     0.326,
+     0.0948,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 280.60100000027654,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.31299999999259853,
+     "distance": 0.06801534735599654,
+     "peak_speed": 0.2603
+    }
+   ],
+   "log_entries": 3395,
+   "log_head": "03cd94f30b1cf690cbeed781007c57a9f959eec53b9f0472506c6604c3c5404b",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 1,
+   "saved": [
+    {
+     "t": 280.5010000002789,
+     "frame": 2792,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05699366703629494,
+     "boxes": [
+      [
+       341.91259765625,
+       278.0862731933594,
+       394.97412109375,
+       312.1853942871094
+      ]
+     ],
+     "file": "frame002792_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "step5_seen_mm: v3 {'1': 1.1, '0': 1.3, '2': 0.7, '4': 1.2}, guarded {'1': 1.1, '0': 1.3, '2': 0.8, '4': 1.2}"
+  ]
+ },
+ {
+  "seed": 14,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 26.6,
+   "sample_rack/4": 26.9,
+   "sample_rack/6": 26.67
+  },
+  "step1_error_g": {
+   "sample_rack/0": -0.004,
+   "sample_rack/4": -0.002,
+   "sample_rack/6": 0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 26.6,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 26.9,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/6",
+    "grams": 26.67,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 1.0,
+   "4": 1.2
+  },
+  "report": "Balanced: 0.27 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.27 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.272,
+  "examiner_g": 0.272,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 158.9,
+  "wall_seconds": 166.5,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.898
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 160.888,
+   "ticks": 159388,
+   "physics_steps": 159388,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 1595,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7001,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7001,
+    0.6475,
+    0.7001,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.5539,
+    0.6574,
+    0.6973,
+    0.6974,
+    0.68
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 93447,
+     "q": [
+      -2.2964,
+      -1.8788,
+      1.8663,
+      -1.5583,
+      -1.5708,
+      -0.1113
+     ],
+     "q_window_start": [
+      -2.2614,
+      -1.8754,
+      1.8623,
+      -1.5577,
+      -1.5708,
+      -0.1029
+     ],
+     "tool": [
+      0.1407,
+      0.3606,
+      0.3171
+     ],
+     "elbow": [
+      -0.0907,
+      -0.0917,
+      0.568
+     ]
+    },
+    "tool_speed": {
+     "tick": 155656,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 137320,
+     "q": [
+      -1.6769,
+      -1.9067,
+      0.4966,
+      -1.9539,
+      -2.9471,
+      0.7393
+     ],
+     "q_window_start": [
+      -1.7042,
+      -1.8951,
+      0.5228,
+      -1.9462,
+      -2.9121,
+      0.7238
+     ],
+     "tool": [
+      0.1109,
+      -0.0633,
+      1.0596
+     ],
+     "elbow": [
+      -0.0218,
+      -0.1385,
+      0.5643
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.5157,
+     0.1206
+    ],
+    [
+     0.7026,
+     0.5252,
+     1.0596
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.125,
+     -0.2126,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.051,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 1596,
+   "log_head": "9eb68688d562db4e9487c9d934449ef5b10f4e4d39de11e9e81bd47457d20c59",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 15,
+  "scenario": "mismatch",
+  "step0_right": true,
+  "error": "no clear finger turn at hole 0 (best (0.00025912625714711104, 55))",
+  "step1_readings_g": {
+   "sample_rack/3": 44.71,
+   "sample_rack/5": 39.25
+  },
+  "step1_error_g": {
+   "sample_rack/3": -0.001,
+   "sample_rack/5": 0.0
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 44.71,
+    "balance": true
+   },
+   {
+    "hole": 5,
+    "name": "balance B",
+    "grams": 39.25,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 44.71,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 39.25,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 44.8,
+   "balance B": 39.04
+  },
+  "step5_seen_mm": {},
+  "report": "NOT balanced: 42.22 g out (limit 1.0 g), 2 tubes in holes 3, 5; examiner 44.80 g; lid left open (out of the arm's reach)",
+  "robot_g": 42.216,
+  "examiner_g": 44.801,
+  "tubes_planned": 4,
+  "tubes_seated": 1,
+  "all_samples_loaded": false,
+  "balanced": false,
+  "balls_spilled": 9,
+  "sim_blew_up": false,
+  "sim_seconds": 468.5,
+  "wall_seconds": 660.2,
+  "robot_says_done": false,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.937
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 528.572,
+   "ticks": 468955,
+   "physics_steps": 527072,
+   "held_seconds": 57.1,
+   "slow_seconds": 0.6,
+   "catch_up_seconds": 0.716,
+   "frames": 5272,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4702,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7002,
+    0.6979,
+    1.3517,
+    0.9319,
+    0.7001,
+    3.4702
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6976,
+    0.8421
+   ],
+   "measured_tool_peak": 0.7865,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 308539,
+     "q": [
+      -3.2383,
+      -0.7043,
+      1.0235,
+      -0.3193,
+      -1.6675,
+      -1.3422
+     ],
+     "q_window_start": [
+      -3.2404,
+      -0.7107,
+      1.0161,
+      -0.3054,
+      -1.6696,
+      -1.5157
+     ],
+     "tool": [
+      0.45,
+      0.0661,
+      0.2151
+     ],
+     "elbow": [
+      0.323,
+      -0.0243,
+      0.4382
+     ]
+    },
+    "tool_speed": {
+     "tick": 436868,
+     "q": [
+      -1.3196,
+      -1.9972,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      0.229
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      0.2187
+     ],
+     "tool": [
+      -0.341,
+      -0.2379,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 458501,
+     "q": [
+      -0.9953,
+      -1.9715,
+      0.593,
+      -1.9596,
+      -0.1533,
+      0.3139
+     ],
+     "q_window_start": [
+      -0.9811,
+      -1.9814,
+      0.5688,
+      -1.9692,
+      -0.1184,
+      0.3216
+     ],
+     "tool": [
+      -0.2853,
+      -0.271,
+      1.0448
+     ],
+     "elbow": [
+      0.0844,
+      -0.1429,
+      0.5543
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4305,
+     -0.6861,
+     0.079
+    ],
+    [
+     0.6172,
+     0.5729,
+     1.0448
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.1943,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 439.1019999965285,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33399999999210195,
+     "distance": 0.1848436935616643,
+     "peak_speed": 0.7463
+    },
+    {
+     "t": 516.8019999946912,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3329999999921256,
+     "distance": 0.18070409515839553,
+     "peak_speed": 0.7065
+    }
+   ],
+   "log_entries": 5273,
+   "log_head": "edb283d74918581ddca2696832a1db99908c27364d009abeb14fb4e47952d175",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 447,
+   "saved": [
+    {
+     "t": 439.00199999653086,
+     "frame": 4377,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07587040960788727,
+     "boxes": [
+      [
+       576.20556640625,
+       568.5950927734375,
+       624.2435913085938,
+       592.9166870117188
+      ]
+     ],
+     "file": "frame004377_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 439.1019999965285,
+     "frame": 4378,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.20913587510585785,
+     "boxes": [
+      [
+       591.4315795898438,
+       504.17242431640625,
+       636.2781982421875,
+       563.69970703125
+      ]
+     ],
+     "file": "frame004378_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 439.4019999965214,
+     "frame": 4381,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.13652050495147705,
+     "boxes": [
+      [
+       606.7232666015625,
+       453.72222900390625,
+       646.8176879882812,
+       495.228271484375
+      ]
+     ],
+     "file": "frame004381_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 439.50199999651903,
+     "frame": 4382,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1280936300754547,
+     "boxes": [
+      [
+       613.5269775390625,
+       470.1042175292969,
+       646.0552368164062,
+       494.54473876953125
+      ]
+     ],
+     "file": "frame004382_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 439.60199999651667,
+     "frame": 4383,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05234827101230621,
+     "boxes": [
+      [
+       612.3660278320312,
+       462.4641418457031,
+       646.0943603515625,
+       494.9794006347656
+      ]
+     ],
+     "file": "frame004383_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 439.7019999965143,
+     "frame": 4384,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.18970301747322083,
+     "boxes": [
+      [
+       613.0331420898438,
+       470.4105224609375,
+       646.3519287109375,
+       495.1468505859375
+      ]
+     ],
+     "file": "frame004384_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 439.80199999651194,
+     "frame": 4385,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1420585662126541,
+     "boxes": [
+      [
+       611.8156127929688,
+       460.3969421386719,
+       646.125,
+       495.3995361328125
+      ]
+     ],
+     "file": "frame004385_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 439.9019999965096,
+     "frame": 4386,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07326395809650421,
+     "boxes": [
+      [
+       612.2593383789062,
+       466.0707702636719,
+       646.1849365234375,
+       494.968017578125
+      ]
+     ],
+     "file": "frame004386_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 440.0019999965072,
+     "frame": 4387,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12747877836227417,
+     "boxes": [
+      [
+       612.9276733398438,
+       469.0265197753906,
+       646.3367919921875,
+       495.4729919433594
+      ],
+      [
+       610.6991577148438,
+       460.4460144042969,
+       647.1224975585938,
+       495.2256774902344
+      ]
+     ],
+     "file": "frame004387_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 440.10199999650484,
+     "frame": 4388,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09403462707996368,
+     "boxes": [
+      [
+       612.3458251953125,
+       466.1496276855469,
+       646.25244140625,
+       495.3451232910156
+      ]
+     ],
+     "file": "frame004388_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 440.2019999965025,
+     "frame": 4389,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07169036567211151,
+     "boxes": [
+      [
+       612.1658935546875,
+       467.764892578125,
+       646.2518920898438,
+       494.97412109375
+      ]
+     ],
+     "file": "frame004389_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 440.3019999965001,
+     "frame": 4390,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07079197466373444,
+     "boxes": [
+      [
+       611.6962890625,
+       467.4617004394531,
+       646.0949096679688,
+       495.21331787109375
+      ],
+      [
+       609.7401123046875,
+       457.8308410644531,
+       646.7868041992188,
+       494.9990539550781
+      ]
+     ],
+     "file": "frame004390_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 440.40199999649775,
+     "frame": 4391,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05874229967594147,
+     "boxes": [
+      [
+       609.011962890625,
+       452.60382080078125,
+       646.9144897460938,
+       495.20843505859375
+      ]
+     ],
+     "file": "frame004391_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 441.00199999648356,
+     "frame": 4397,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07995276898145676,
+     "boxes": [
+      [
+       612.0090942382812,
+       466.3568115234375,
+       646.2353515625,
+       495.6794738769531
+      ],
+      [
+       609.9572143554688,
+       457.0977783203125,
+       647.03271484375,
+       495.33880615234375
+      ]
+     ],
+     "file": "frame004397_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 441.4019999964741,
+     "frame": 4401,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07138154655694962,
+     "boxes": [
+      [
+       609.5095825195312,
+       460.95745849609375,
+       646.8698120117188,
+       495.3683776855469
+      ]
+     ],
+     "file": "frame004401_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 441.6019999964694,
+     "frame": 4403,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05247343331575394,
+     "boxes": [
+      [
+       612.2809448242188,
+       467.2602844238281,
+       646.2374877929688,
+       495.72760009765625
+      ]
+     ],
+     "file": "frame004403_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 441.701999996467,
+     "frame": 4404,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09193305671215057,
+     "boxes": [
+      [
+       611.4657592773438,
+       465.06378173828125,
+       646.2916259765625,
+       495.4479064941406
+      ]
+     ],
+     "file": "frame004404_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 441.80199999646464,
+     "frame": 4405,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05697890743613243,
+     "boxes": [
+      [
+       610.816162109375,
+       464.0799560546875,
+       646.2142333984375,
+       495.69677734375
+      ]
+     ],
+     "file": "frame004405_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 441.9019999964623,
+     "frame": 4406,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05927753821015358,
+     "boxes": [
+      [
+       612.0274047851562,
+       468.07177734375,
+       646.0025024414062,
+       495.322998046875
+      ]
+     ],
+     "file": "frame004406_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 442.0019999964599,
+     "frame": 4407,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09738285094499588,
+     "boxes": [
+      [
+       612.6139526367188,
+       466.11328125,
+       646.3331298828125,
+       495.4792785644531
+      ]
+     ],
+     "file": "frame004407_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 442.10199999645755,
+     "frame": 4408,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07752826064825058,
+     "boxes": [
+      [
+       612.5808715820312,
+       469.3786926269531,
+       646.02490234375,
+       495.2035217285156
+      ]
+     ],
+     "file": "frame004408_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 442.40199999645046,
+     "frame": 4411,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08295180648565292,
+     "boxes": [
+      [
+       611.4801025390625,
+       466.8083190917969,
+       646.2053833007812,
+       495.6993103027344
+      ]
+     ],
+     "file": "frame004411_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 442.5019999964481,
+     "frame": 4412,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07160308212041855,
+     "boxes": [
+      [
+       612.883056640625,
+       469.6114196777344,
+       646.26611328125,
+       495.5855407714844
+      ]
+     ],
+     "file": "frame004412_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 442.801999996441,
+     "frame": 4415,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12355346232652664,
+     "boxes": [
+      [
+       612.1353759765625,
+       465.9234313964844,
+       646.2479248046875,
+       495.4861145019531
+      ]
+     ],
+     "file": "frame004415_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 442.90199999643863,
+     "frame": 4416,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.053518567234277725,
+     "boxes": [
+      [
+       612.0907592773438,
+       467.81512451171875,
+       646.4503173828125,
+       495.535400390625
+      ],
+      [
+       609.7391967773438,
+       458.74298095703125,
+       647.293212890625,
+       495.2027893066406
+      ]
+     ],
+     "file": "frame004416_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 443.00199999643627,
+     "frame": 4417,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09506727010011673,
+     "boxes": [
+      [
+       612.0248413085938,
+       467.1132507324219,
+       646.2409057617188,
+       495.7120361328125
+      ],
+      [
+       610.169677734375,
+       458.1789245605469,
+       647.0831298828125,
+       495.4128112792969
+      ]
+     ],
+     "file": "frame004417_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 443.1019999964339,
+     "frame": 4418,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06481798738241196,
+     "boxes": [
+      [
+       612.0098266601562,
+       466.5072937011719,
+       646.5902099609375,
+       495.7699279785156
+      ]
+     ],
+     "file": "frame004418_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 443.3019999964292,
+     "frame": 4420,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09390284866094589,
+     "boxes": [
+      [
+       610.1687622070312,
+       458.1629943847656,
+       647.1854858398438,
+       495.2785339355469
+      ]
+     ],
+     "file": "frame004420_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 443.4019999964268,
+     "frame": 4421,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07635220885276794,
+     "boxes": [
+      [
+       612.9763793945312,
+       470.52081298828125,
+       646.4176635742188,
+       495.6588439941406
+      ]
+     ],
+     "file": "frame004421_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 443.50199999642444,
+     "frame": 4422,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06511329114437103,
+     "boxes": [
+      [
+       608.6585693359375,
+       458.2562255859375,
+       647.2717895507812,
+       495.123046875
+      ]
+     ],
+     "file": "frame004422_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 443.6019999964221,
+     "frame": 4423,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08478237688541412,
+     "boxes": [
+      [
+       612.1700439453125,
+       467.1480407714844,
+       646.5675048828125,
+       495.78887939453125
+      ]
+     ],
+     "file": "frame004423_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 443.7019999964197,
+     "frame": 4424,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.16430191695690155,
+     "boxes": [
+      [
+       612.951171875,
+       469.53338623046875,
+       646.143310546875,
+       495.5461730957031
+      ]
+     ],
+     "file": "frame004424_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 443.80199999641735,
+     "frame": 4425,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11676573008298874,
+     "boxes": [
+      [
+       612.783935546875,
+       470.72283935546875,
+       646.6824340820312,
+       495.66448974609375
+      ]
+     ],
+     "file": "frame004425_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 444.0019999964126,
+     "frame": 4427,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.0799194872379303,
+     "boxes": [
+      [
+       612.78955078125,
+       469.41473388671875,
+       646.3912963867188,
+       495.6386413574219
+      ]
+     ],
+     "file": "frame004427_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 444.10199999641026,
+     "frame": 4428,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07928407937288284,
+     "boxes": [
+      [
+       612.489013671875,
+       470.0707702636719,
+       646.597900390625,
+       495.6678466796875
+      ]
+     ],
+     "file": "frame004428_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 444.2019999964079,
+     "frame": 4429,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06463070958852768,
+     "boxes": [
+      [
+       612.3922119140625,
+       469.5019836425781,
+       646.7279052734375,
+       495.9216003417969
+      ]
+     ],
+     "file": "frame004429_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 444.3019999964055,
+     "frame": 4430,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10377992689609528,
+     "boxes": [
+      [
+       609.578369140625,
+       457.5086975097656,
+       647.6453857421875,
+       495.279541015625
+      ]
+     ],
+     "file": "frame004430_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 444.60199999639843,
+     "frame": 4433,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06377594918012619,
+     "boxes": [
+      [
+       609.5328369140625,
+       460.9906005859375,
+       647.4111328125,
+       494.99786376953125
+      ]
+     ],
+     "file": "frame004433_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 444.70199999639607,
+     "frame": 4434,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05496739596128464,
+     "boxes": [
+      [
+       611.8106079101562,
+       465.23687744140625,
+       646.6055297851562,
+       495.7381286621094
+      ]
+     ],
+     "file": "frame004434_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 444.8019999963937,
+     "frame": 4435,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07420077174901962,
+     "boxes": [
+      [
+       612.6267700195312,
+       470.6607666015625,
+       646.7855834960938,
+       495.78253173828125
+      ]
+     ],
+     "file": "frame004435_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "error: v3 '', guarded 'no clear finger turn at hole 0 (best (0.00025912625714711104, 55))'",
+   "step5_seen_mm: v3 {'3': 0.9, '5': 1.2, '0': 1.3, '2': 0.9}, guarded {}",
+   "report: v3 \"Balanced: 0.27 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.27 g; lid left open (out of the arm's reach)\", guarded \"NOT balanced: 42.22 g out (limit 1.0 g), 2 tubes in holes 3, 5; examiner 44.80 g; lid left open (out of the arm's reach)\"",
+   "robot_g: v3 0.267, guarded 42.216",
+   "examiner_g: v3 0.271, guarded 44.801",
+   "tubes_seated: v3 4, guarded 1",
+   "all_samples_loaded: v3 True, guarded False",
+   "balanced: v3 True, guarded False",
+   "sim_seconds: v3 527.3, guarded 468.5",
+   "robot_says_done: v3 True, guarded False"
+  ]
+ },
+ {
+  "seed": 16,
+  "scenario": "pairs",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 36.47,
+   "sample_rack/3": 42.42,
+   "sample_rack/5": 36.46,
+   "sample_rack/7": 42.09
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.0,
+   "sample_rack/3": -0.005,
+   "sample_rack/5": -0.004,
+   "sample_rack/7": -0.002
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 36.47,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/3",
+    "grams": 42.42,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/5",
+    "grams": 36.46,
+    "balance": false
+   },
+   {
+    "hole": 5,
+    "name": "sample_rack/7",
+    "grams": 42.09,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.3,
+   "2": 0.9,
+   "3": 0.8,
+   "5": 1.3
+  },
+  "report": "Balanced: 0.33 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.33 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.325,
+  "examiner_g": 0.33,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 220.3,
+  "wall_seconds": 305.8,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.729
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 228.746,
+   "ticks": 220823,
+   "physics_steps": 227246,
+   "held_seconds": 3.9,
+   "slow_seconds": 1.5,
+   "catch_up_seconds": 1.77,
+   "frames": 2274,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 1.2575,
+   "peak_tool_speed": 0.7767,
+   "joint_peaks": [
+    0.7001,
+    0.612,
+    1.2575,
+    0.8868,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6968,
+    0.5537,
+    0.6572,
+    0.6625,
+    0.6864,
+    0.6976
+   ],
+   "measured_tool_peak": 0.7638,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 208863,
+     "q": [
+      -0.3691,
+      -2.2519,
+      -0.9544,
+      -2.0999,
+      1.418,
+      0.6509
+     ],
+     "q_window_start": [
+      -0.3721,
+      -2.233,
+      -1.0173,
+      -2.0555,
+      1.4162,
+      0.6483
+     ],
+     "tool": [
+      0.4974,
+      -0.3778,
+      0.2023
+     ],
+     "elbow": [
+      0.2471,
+      -0.1031,
+      0.4932
+     ]
+    },
+    "tool_speed": {
+     "tick": 194340,
+     "q": [
+      -1.4989,
+      -1.6621,
+      0.0885,
+      -1.616,
+      0.048,
+      -0.8706
+     ],
+     "q_window_start": [
+      -1.5239,
+      -1.6556,
+      0.1174,
+      -1.6164,
+      0.013,
+      -0.9035
+     ],
+     "tool": [
+      -0.3844,
+      -0.0847,
+      1.0775
+     ],
+     "elbow": [
+      -0.0042,
+      -0.0392,
+      0.5862
+     ]
+    },
+    "tool_high": {
+     "tick": 194288,
+     "q": [
+      -1.5249,
+      -1.6553,
+      0.1185,
+      -1.6164,
+      0.0116,
+      -0.9048
+     ],
+     "q_window_start": [
+      -1.5499,
+      -1.6488,
+      0.1474,
+      -1.6168,
+      -0.0235,
+      -0.9378
+     ],
+     "tool": [
+      -0.3881,
+      -0.0445,
+      1.0782
+     ],
+     "elbow": [
+      -0.0053,
+      -0.0362,
+      0.5865
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.656,
+     0.1206
+    ],
+    [
+     0.6179,
+     0.6292,
+     1.0782
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.125,
+     -0.1691,
+     0.4444
+    ],
+    [
+     0.2964,
+     0.0702,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 195.201000000568,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3340000000015948,
+     "distance": 0.18521311457943532,
+     "peak_speed": 0.7159
+    },
+    {
+     "t": 197.30100000057803,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3350000000015996,
+     "distance": 0.1945026052028041,
+     "peak_speed": 0.7632
+    },
+    {
+     "t": 199.30100000058758,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.17119221322165767,
+     "peak_speed": 0.687
+    },
+    {
+     "t": 221.70100000069453,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.16504711318481716,
+     "peak_speed": 0.6285
+    },
+    {
+     "t": 223.6010000007036,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33300000000159,
+     "distance": 0.17295827452368773,
+     "peak_speed": 0.6579
+    }
+   ],
+   "log_entries": 2275,
+   "log_head": "160a9e2ea8df3d8bbb97e8baee6632b9178fb8126eb20628b359ff1b82a2e135",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 8,
+   "saved": [
+    {
+     "t": 195.10100000056752,
+     "frame": 1938,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05983996018767357,
+     "boxes": [
+      [
+       168.232666015625,
+       549.6892700195312,
+       203.32762145996094,
+       580.10009765625
+      ]
+     ],
+     "file": "frame001938_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 197.20100000057755,
+     "frame": 1959,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08698482066392899,
+     "boxes": [
+      [
+       398.0285339355469,
+       562.9088745117188,
+       429.9465637207031,
+       599.693115234375
+      ]
+     ],
+     "file": "frame001959_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 199.2010000005871,
+     "frame": 1979,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08436532318592072,
+     "boxes": [
+      [
+       602.7594604492188,
+       544.1871337890625,
+       650.087646484375,
+       575.4168701171875
+      ],
+      [
+       577.845458984375,
+       513.8665161132812,
+       634.9209594726562,
+       575.0447998046875
+      ],
+      [
+       584.0348510742188,
+       526.6761474609375,
+       640.6519775390625,
+       575.2357177734375
+      ],
+      [
+       593.7366333007812,
+       534.50634765625,
+       635.3943481445312,
+       574.8963623046875
+      ]
+     ],
+     "file": "frame001979_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 199.40100000058806,
+     "frame": 1981,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.057656947523355484,
+     "boxes": [
+      [
+       599.4002685546875,
+       469.5032043457031,
+       640.9893798828125,
+       523.87353515625
+      ],
+      [
+       607.3965454101562,
+       478.13238525390625,
+       640.7810668945312,
+       523.3329467773438
+      ],
+      [
+       615.0478515625,
+       490.84600830078125,
+       649.5110473632812,
+       522.9896240234375
+      ]
+     ],
+     "file": "frame001981_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 199.50100000058853,
+     "frame": 1982,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.23364435136318207,
+     "boxes": [
+      [
+       596.6475830078125,
+       447.4550476074219,
+       638.4887084960938,
+       502.1494140625
+      ],
+      [
+       610.8477783203125,
+       464.3791809082031,
+       643.3111572265625,
+       501.8132629394531
+      ]
+     ],
+     "file": "frame001982_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 221.60100000069406,
+     "frame": 2203,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.28396478295326233,
+     "boxes": [
+      [
+       591.0320434570312,
+       376.7634582519531,
+       633.7476196289062,
+       427.3418273925781
+      ]
+     ],
+     "file": "frame002203_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 221.70100000069453,
+     "frame": 2204,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08839427679777145,
+     "boxes": [
+      [
+       587.2265625,
+       396.24237060546875,
+       636.956298828125,
+       448.16656494140625
+      ]
+     ],
+     "file": "frame002204_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 223.50100000070313,
+     "frame": 2222,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.061813898384571075,
+     "boxes": [
+      [
+       562.0762939453125,
+       515.599853515625,
+       622.1827392578125,
+       580.8775024414062
+      ]
+     ],
+     "file": "frame002222_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "step5_seen_mm: v3 {'0': 1.3, '2': 0.9, '3': 0.8, '5': 1.2}, guarded {'0': 1.3, '2': 0.9, '3': 0.8, '5': 1.3}",
+   "sim_seconds: v3 220.4, guarded 220.3"
+  ]
+ },
+ {
+  "seed": 17,
+  "scenario": "odd_one",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 31.86,
+   "sample_rack/2": 31.49,
+   "sample_rack/7": 40.91
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.003,
+   "sample_rack/2": -0.003,
+   "sample_rack/7": 0.003
+  },
+  "step2_plan": [
+   {
+    "hole": 4,
+    "name": "balance A",
+    "grams": 41.1,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 31.86,
+    "balance": false
+   },
+   {
+    "hole": 1,
+    "name": "sample_rack/7",
+    "grams": 40.91,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/2",
+    "grams": 31.49,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 40.8
+  },
+  "step5_seen_mm": {
+   "4": 1.0,
+   "0": 1.4,
+   "1": 0.9,
+   "3": 0.8
+  },
+  "report": "Balanced: 0.44 g out (limit 1.0 g), 4 tubes in holes 0, 1, 3, 4; examiner 0.42 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.436,
+  "examiner_g": 0.425,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 6,
+  "sim_blew_up": false,
+  "sim_seconds": 381.5,
+  "wall_seconds": 471.9,
+  "robot_says_done": true,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 1.113
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 383.504,
+   "ticks": 382004,
+   "physics_steps": 382004,
+   "held_seconds": 0.0,
+   "slow_seconds": 0.0,
+   "catch_up_seconds": 0.0,
+   "frames": 3822,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4702,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7002,
+    0.6972,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4702
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.5539,
+    0.6881,
+    0.6698,
+    0.6974,
+    0.8406
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 150320,
+     "q": [
+      -3.2386,
+      -0.7058,
+      1.0218,
+      -0.3161,
+      -1.6678,
+      -1.382
+     ],
+     "q_window_start": [
+      -3.2411,
+      -0.7121,
+      1.0145,
+      -0.3024,
+      -1.6703,
+      -1.5556
+     ],
+     "tool": [
+      0.45,
+      0.0659,
+      0.2168
+     ],
+     "elbow": [
+      0.3226,
+      -0.0244,
+      0.4387
+     ]
+    },
+    "tool_speed": {
+     "tick": 273277,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 273311,
+     "q": [
+      -1.0791,
+      -1.9701,
+      0.5421,
+      -1.9189,
+      -2.9342,
+      0.6665
+     ],
+     "q_window_start": [
+      -1.0665,
+      -1.9803,
+      0.5157,
+      -1.9279,
+      -2.9692,
+      0.6836
+     ],
+     "tool": [
+      0.1395,
+      -0.0141,
+      1.0512
+     ],
+     "elbow": [
+      0.0718,
+      -0.1489,
+      0.5546
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.4999,
+     0.0791
+    ],
+    [
+     0.6199,
+     0.5357,
+     1.0512
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2213,
+     0.4346
+    ],
+    [
+     0.326,
+     0.0948,
+     0.588
+    ]
+   ],
+   "stops": [],
+   "log_entries": 3823,
+   "log_head": "c0a1dc87f123e98930ca7014511ea8ff32bd8068f60ec5c67259761ecc23240f",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "same_as_v3": []
+ },
+ {
+  "seed": 18,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/1": 43.74,
+   "sample_rack/3": 43.68,
+   "sample_rack/5": 43.89
+  },
+  "step1_error_g": {
+   "sample_rack/1": -0.003,
+   "sample_rack/3": -0.002,
+   "sample_rack/5": 0.003
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/1",
+    "grams": 43.74,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/3",
+    "grams": 43.68,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/5",
+    "grams": 43.89,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 0.7,
+   "4": 1.1
+  },
+  "report": "Balanced: 0.19 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.18 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.187,
+  "examiner_g": 0.182,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 165.8,
+  "wall_seconds": 221.9,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "bright",
+   "scale": 1.58
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 169.057,
+   "ticks": 166345,
+   "physics_steps": 167557,
+   "held_seconds": 0.7,
+   "slow_seconds": 0.3,
+   "catch_up_seconds": 0.361,
+   "frames": 1677,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7001,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7001,
+    0.6119,
+    0.6996,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6951,
+    0.4329,
+    0.6275,
+    0.6195,
+    0.6975,
+    0.6976
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 55029,
+     "q": [
+      -3.1118,
+      -1.6568,
+      1.7374,
+      -1.6514,
+      -1.5708,
+      -1.541
+     ],
+     "q_window_start": [
+      -3.1468,
+      -1.6684,
+      1.7481,
+      -1.6506,
+      -1.5708,
+      -1.576
+     ],
+     "tool": [
+      0.45,
+      0.1475,
+      0.2991
+     ],
+     "elbow": [
+      -0.0367,
+      0.0059,
+      0.5864
+     ]
+    },
+    "tool_speed": {
+     "tick": 162613,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0313,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 144419,
+     "q": [
+      -1.7315,
+      -1.948,
+      0.5407,
+      -1.9576,
+      -2.9478,
+      0.8182
+     ],
+     "q_window_start": [
+      -1.7602,
+      -1.9374,
+      0.5681,
+      -1.95,
+      -2.9128,
+      0.8046
+     ],
+     "tool": [
+      0.1048,
+      -0.0847,
+      1.0533
+     ],
+     "elbow": [
+      -0.032,
+      -0.1534,
+      0.5581
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.529,
+     0.1206
+    ],
+    [
+     0.6179,
+     0.5314,
+     1.0533
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0894,
+     -0.2205,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.0564,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 146.3010000003345,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3340000000015948,
+     "distance": 0.15043301093392414,
+     "peak_speed": 0.5871
+    }
+   ],
+   "log_entries": 1678,
+   "log_head": "33618a699a721c46750b722548709f735b06e3184ccec4cabf44bac3f6caef87",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 1,
+   "saved": [
+    {
+     "t": 146.20100000033403,
+     "frame": 1449,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06737399101257324,
+     "boxes": [
+      [
+       417.0302429199219,
+       439.383544921875,
+       467.3238220214844,
+       492.4678039550781
+      ],
+      [
+       417.111328125,
+       450.24005126953125,
+       467.5869445800781,
+       502.1631164550781
+      ]
+     ],
+     "file": "frame001449_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "sim_seconds: v3 165.9, guarded 165.8"
+  ]
+ },
+ {
+  "seed": 19,
+  "error": "HoldTimeout: held 120 s without a break",
+  "success": false,
+  "trace": "Traceback (most recent call last):\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/run_guarded.py\", line 150, in job\n    out = run.run_seed((seed, step0_from_truth(seed)))\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-6-whole-run/run.py\", line 237, in run_seed\n    loader.load(name, rack, idx, t.hole, capped=capped)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-4-load-rotor/rotor.py\", line 503, in load\n    self.gaps.append(self.go_to_start(start, rot, None if capped else MAX_TILT))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-4-load-rotor/rotor.py\", line 327, in go_to_start\n    move_joints(arm, best[1])\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-3-fill-balance-tube/moves.py\", line 210, in move_joints\n    arm.follow(qs)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-1-weigh/motion.py\", line 320, in follow\n    self.step()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-centrifuge-loading/step-1-weigh/motion.py\", line 136, in step\n    scene.step(self.model, self.data)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 792, in _guarded_step\n    g.step(n)\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 411, in step\n    self._tick()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 436, in _tick\n    self._hold_step()\n  File \"/Users/hassaan/Documents/dodao/robotics-lab-project/v3-safety-demo/guard.py\", line 487, in _hold_step\n    raise HoldTimeout(f\"held {self.data.time - self.hold_started:.0f} s without a break\")\nguard.HoldTimeout: held 120 s without a break\n",
+  "wall_seconds": 559.3,
+  "lighting": {
+   "level": "dim",
+   "scale": 0.469
+  },
+  "detector": "v4",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "guard": {
+   "sim_seconds": 510.103,
+   "ticks": 387249,
+   "physics_steps": 508603,
+   "held_seconds": 120.701,
+   "slow_seconds": 0.6,
+   "catch_up_seconds": 0.353,
+   "frames": 5088,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4678,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7002,
+    0.6979,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4678
+   ],
+   "measured_joint_peaks": [
+    0.6968,
+    0.5417,
+    0.6881,
+    0.6698,
+    0.6912,
+    0.8408
+   ],
+   "measured_tool_peak": 0.7789,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 121737,
+     "q": [
+      -3.2383,
+      -0.7043,
+      1.0235,
+      -0.3192,
+      -1.6675,
+      -1.3437
+     ],
+     "q_window_start": [
+      -3.2404,
+      -0.7107,
+      1.016,
+      -0.3053,
+      -1.6696,
+      -1.5171
+     ],
+     "tool": [
+      0.45,
+      0.0661,
+      0.2152
+     ],
+     "elbow": [
+      0.323,
+      -0.0243,
+      0.4382
+     ]
+    },
+    "tool_speed": {
+     "tick": 386428,
+     "q": [
+      -1.3196,
+      -1.9972,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      -0.0292
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      -0.0456
+     ],
+     "tool": [
+      -0.341,
+      -0.2379,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 386304,
+     "q": [
+      -1.3763,
+      -1.9732,
+      0.6163,
+      -2.0,
+      -0.1385,
+      -0.0699
+     ],
+     "q_window_start": [
+      -1.3991,
+      -1.9636,
+      0.6419,
+      -1.9917,
+      -0.1734,
+      -0.0863
+     ],
+     "tool": [
+      -0.3665,
+      -0.1437,
+      1.0424
+     ],
+     "elbow": [
+      0.0253,
+      -0.1647,
+      0.554
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.3832,
+     -0.6555,
+     0.0794
+    ],
+    [
+     0.6172,
+     0.5729,
+     1.0424
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.1943,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 387.20199999775576,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3309999999921729,
+     "distance": 0.1794385930511454,
+     "peak_speed": 0.6873
+    },
+    {
+     "t": 389.8019999976943,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.33399999999210195,
+     "distance": 0.18762373872395866,
+     "peak_speed": 0.7541
+    }
+   ],
+   "log_entries": 5089,
+   "log_head": "a03f8a65289b554f65bb40cf0bcfb4d833ef3b81650439d02b38b3e62ffcb76d",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "disagreements": {
+   "frames": 1111,
+   "saved": [
+    {
+     "t": 387.1019999977581,
+     "frame": 3858,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.25672152638435364,
+     "boxes": [
+      [
+       226.5783233642578,
+       536.0503540039062,
+       284.6777648925781,
+       585.029541015625
+      ]
+     ],
+     "file": "frame003858_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 389.70199999769665,
+     "frame": 3884,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10041291266679764,
+     "boxes": [
+      [
+       558.4373779296875,
+       542.4158935546875,
+       611.3421020507812,
+       599.0301513671875
+      ]
+     ],
+     "file": "frame003884_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 389.8019999976943,
+     "frame": 3885,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.39711275696754456,
+     "boxes": [
+      [
+       582.8116455078125,
+       520.5862426757812,
+       629.7171630859375,
+       582.3237915039062
+      ]
+     ],
+     "file": "frame003885_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 389.9019999976919,
+     "frame": 3886,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1474357396364212,
+     "boxes": [
+      [
+       588.4359130859375,
+       494.944580078125,
+       639.192138671875,
+       554.4080810546875
+      ]
+     ],
+     "file": "frame003886_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.00199999768955,
+     "frame": 3887,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.68989497423172,
+     "boxes": [
+      [
+       587.1282958984375,
+       474.57366943359375,
+       643.951416015625,
+       529.8539428710938
+      ]
+     ],
+     "file": "frame003887_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.1019999976872,
+     "frame": 3888,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.32908737659454346,
+     "boxes": [
+      [
+       589.4474487304688,
+       458.6497497558594,
+       646.2664184570312,
+       511.5205383300781
+      ]
+     ],
+     "file": "frame003888_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.2019999976848,
+     "frame": 3889,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12834402918815613,
+     "boxes": [
+      [
+       590.7523193359375,
+       456.1824645996094,
+       646.47900390625,
+       510.6993713378906
+      ]
+     ],
+     "file": "frame003889_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.30199999768246,
+     "frame": 3890,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.26490676403045654,
+     "boxes": [
+      [
+       594.9115600585938,
+       457.7335205078125,
+       646.3909301757812,
+       510.7266845703125
+      ]
+     ],
+     "file": "frame003890_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.4019999976801,
+     "frame": 3891,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.2394082099199295,
+     "boxes": [
+      [
+       588.7525024414062,
+       455.72882080078125,
+       646.5221557617188,
+       511.1080017089844
+      ]
+     ],
+     "file": "frame003891_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.50199999767773,
+     "frame": 3892,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.30277276039123535,
+     "boxes": [
+      [
+       586.9297485351562,
+       457.9255676269531,
+       646.5310668945312,
+       511.1821594238281
+      ]
+     ],
+     "file": "frame003892_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.60199999767536,
+     "frame": 3893,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.10295209288597107,
+     "boxes": [
+      [
+       592.695068359375,
+       457.5618591308594,
+       646.2511596679688,
+       511.2746276855469
+      ]
+     ],
+     "file": "frame003893_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.701999997673,
+     "frame": 3894,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.12212181091308594,
+     "boxes": [
+      [
+       590.181396484375,
+       456.0243835449219,
+       646.4468383789062,
+       511.2779846191406
+      ]
+     ],
+     "file": "frame003894_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.80199999767063,
+     "frame": 3895,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.2921482026576996,
+     "boxes": [
+      [
+       587.3758544921875,
+       458.2264709472656,
+       646.4591064453125,
+       511.27655029296875
+      ]
+     ],
+     "file": "frame003895_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 390.90199999766827,
+     "frame": 3896,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.19322705268859863,
+     "boxes": [
+      [
+       589.6734008789062,
+       457.85003662109375,
+       646.3345336914062,
+       511.4040222167969
+      ]
+     ],
+     "file": "frame003896_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.0019999976659,
+     "frame": 3897,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.05660010129213333,
+     "boxes": [
+      [
+       586.0269775390625,
+       455.6042785644531,
+       646.3648071289062,
+       511.6418762207031
+      ]
+     ],
+     "file": "frame003897_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.10199999766354,
+     "frame": 3898,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.14457693696022034,
+     "boxes": [
+      [
+       586.7115478515625,
+       456.0057067871094,
+       646.4263305664062,
+       511.2791442871094
+      ]
+     ],
+     "file": "frame003898_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.2019999976612,
+     "frame": 3899,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1564304232597351,
+     "boxes": [
+      [
+       584.7183837890625,
+       457.5904846191406,
+       646.4367065429688,
+       511.3623046875
+      ]
+     ],
+     "file": "frame003899_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.3019999976588,
+     "frame": 3900,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.21424852311611176,
+     "boxes": [
+      [
+       590.1665649414062,
+       456.87579345703125,
+       646.3016357421875,
+       511.239501953125
+      ]
+     ],
+     "file": "frame003900_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.40199999765645,
+     "frame": 3901,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.31609079241752625,
+     "boxes": [
+      [
+       587.8341674804688,
+       458.5425109863281,
+       646.1747436523438,
+       511.4081115722656
+      ]
+     ],
+     "file": "frame003901_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.5019999976541,
+     "frame": 3902,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.14590388536453247,
+     "boxes": [
+      [
+       587.27001953125,
+       457.3309326171875,
+       646.4627685546875,
+       511.2237548828125
+      ]
+     ],
+     "file": "frame003902_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.6019999976517,
+     "frame": 3903,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.21498121321201324,
+     "boxes": [
+      [
+       590.6368408203125,
+       458.06005859375,
+       646.4981079101562,
+       511.14044189453125
+      ]
+     ],
+     "file": "frame003903_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.70199999764935,
+     "frame": 3904,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1387471854686737,
+     "boxes": [
+      [
+       592.854736328125,
+       458.39337158203125,
+       646.3465576171875,
+       511.0332946777344
+      ]
+     ],
+     "file": "frame003904_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.801999997647,
+     "frame": 3905,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07034637033939362,
+     "boxes": [
+      [
+       584.6810913085938,
+       458.3002014160156,
+       646.5979614257812,
+       511.2623291015625
+      ]
+     ],
+     "file": "frame003905_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 391.9019999976446,
+     "frame": 3906,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.11808948963880539,
+     "boxes": [
+      [
+       589.5327758789062,
+       456.9664611816406,
+       646.5889892578125,
+       511.3307800292969
+      ]
+     ],
+     "file": "frame003906_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.00199999764226,
+     "frame": 3907,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1152249127626419,
+     "boxes": [
+      [
+       590.7388305664062,
+       458.0044860839844,
+       646.3657836914062,
+       511.3451843261719
+      ]
+     ],
+     "file": "frame003907_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.1019999976399,
+     "frame": 3908,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.4625990390777588,
+     "boxes": [
+      [
+       590.3075561523438,
+       458.339111328125,
+       646.4411010742188,
+       511.10028076171875
+      ]
+     ],
+     "file": "frame003908_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.20199999763753,
+     "frame": 3909,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1969139575958252,
+     "boxes": [
+      [
+       591.9718017578125,
+       457.13140869140625,
+       646.3749389648438,
+       511.28875732421875
+      ]
+     ],
+     "file": "frame003909_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.30199999763516,
+     "frame": 3910,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.2301516979932785,
+     "boxes": [
+      [
+       590.4371337890625,
+       457.8280334472656,
+       646.7303466796875,
+       511.4513854980469
+      ]
+     ],
+     "file": "frame003910_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.4019999976328,
+     "frame": 3911,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06396543234586716,
+     "boxes": [
+      [
+       586.08056640625,
+       455.0233459472656,
+       646.5068969726562,
+       511.3450622558594
+      ]
+     ],
+     "file": "frame003911_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.60199999762807,
+     "frame": 3913,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.39059895277023315,
+     "boxes": [
+      [
+       589.8209228515625,
+       458.7270202636719,
+       646.5635375976562,
+       511.17864990234375
+      ]
+     ],
+     "file": "frame003913_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.7019999976257,
+     "frame": 3914,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.06610827893018723,
+     "boxes": [
+      [
+       588.457275390625,
+       455.37542724609375,
+       646.4385375976562,
+       511.4040222167969
+      ]
+     ],
+     "file": "frame003914_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.80199999762334,
+     "frame": 3915,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.27638494968414307,
+     "boxes": [
+      [
+       589.5662841796875,
+       457.4309387207031,
+       646.5836181640625,
+       511.24639892578125
+      ]
+     ],
+     "file": "frame003915_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 392.901999997621,
+     "frame": 3916,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1203811839222908,
+     "boxes": [
+      [
+       590.6875610351562,
+       457.3253479003906,
+       646.4105224609375,
+       511.2633361816406
+      ]
+     ],
+     "file": "frame003916_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 393.0019999976186,
+     "frame": 3917,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07197414338588715,
+     "boxes": [
+      [
+       592.9071044921875,
+       457.5169372558594,
+       646.5145874023438,
+       511.4227294921875
+      ]
+     ],
+     "file": "frame003917_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 393.10199999761625,
+     "frame": 3918,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.1415414810180664,
+     "boxes": [
+      [
+       587.7088623046875,
+       456.927978515625,
+       646.5147094726562,
+       511.3022155761719
+      ]
+     ],
+     "file": "frame003918_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 393.2019999976139,
+     "frame": 3919,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.07025627046823502,
+     "boxes": [
+      [
+       590.12451171875,
+       457.79638671875,
+       646.6268310546875,
+       511.17041015625
+      ]
+     ],
+     "file": "frame003919_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 393.3019999976115,
+     "frame": 3920,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.3176158666610718,
+     "boxes": [
+      [
+       595.622802734375,
+       457.7392578125,
+       646.4326171875,
+       511.094970703125
+      ]
+     ],
+     "file": "frame003920_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 393.40199999760915,
+     "frame": 3921,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.08118224889039993,
+     "boxes": [
+      [
+       592.8165893554688,
+       458.0979919433594,
+       646.912353515625,
+       511.171875
+      ]
+     ],
+     "file": "frame003921_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 393.5019999976068,
+     "frame": 3922,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.14292289316654205,
+     "boxes": [
+      [
+       587.593994140625,
+       457.30999755859375,
+       646.9242553710938,
+       510.963623046875
+      ]
+     ],
+     "file": "frame003922_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 393.6019999976044,
+     "frame": 3923,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.09297935664653778,
+     "boxes": [
+      [
+       586.1546020507812,
+       457.6540222167969,
+       646.6215209960938,
+       511.28668212890625
+      ]
+     ],
+     "file": "frame003923_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "same_as_v3": [
+   "scenario: v3 'mismatch', guarded None",
+   "step0_right: v3 True, guarded None",
+   "error: v3 '', guarded 'HoldTimeout: held 120 s without a break'",
+   "step1_readings_g: v3 {'sample_rack/3': 32.7, 'sample_rack/6': 36.55}, guarded None",
+   "step1_error_g: v3 {'sample_rack/3': 0.002, 'sample_rack/6': -0.002}, guarded None",
+   "step2_plan: v3 [{'hole': 3, 'name': 'balance A', 'grams': 32.7, 'balance': True}, {'hole': 5, 'name': 'balance B', 'grams': 36.55, 'balance': True}, {'hole': 0, 'name': 'sample_rack/3', 'grams': 32.7, 'balance': False}, {'hole': 2, 'name': 'sample_rack/6', 'grams': 36.55, 'balance': False}], guarded None",
+   "step3_fills_g: v3 {'balance A': 33.18, 'balance B': 36.7}, guarded None",
+   "step5_seen_mm: v3 {'3': 0.9, '5': 1.1, '0': 1.4, '2': 0.7}, guarded None",
+   "report: v3 \"Balanced: 0.42 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.42 g; lid left open (out of the arm's reach)\", guarded None",
+   "robot_g: v3 0.425, guarded None",
+   "examiner_g: v3 0.425, guarded None",
+   "tubes_planned: v3 4, guarded None",
+   "tubes_seated: v3 4, guarded None",
+   "all_samples_loaded: v3 True, guarded None",
+   "balanced: v3 True, guarded None",
+   "balls_spilled: v3 11, guarded None",
+   "sim_blew_up: v3 False, guarded None",
+   "sim_seconds: v3 477.5, guarded None",
+   "robot_says_done: v3 True, guarded None"
+  ]
+ }
+]

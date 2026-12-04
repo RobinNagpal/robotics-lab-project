@@ -1,0 +1,5 @@
+BAD seed  4 pairs    reaches 19 touched-while-moving 0 held 74.55 s slow 46.025 s longest stop 0.333 s log ok True replay ok True   760 s
+ok  seed  5 odd_one  reaches 29 touched-while-moving 0 held 80.85 s slow 67.766 s longest stop 0.089 s log ok True replay ok True   953 s
+ok  seed  6 triangle reaches 13 touched-while-moving 0 held 48.725 s slow 17.806 s longest stop 0.326 s log ok True replay ok True   246 s
+BAD seed  7 mismatch reaches 48 touched-while-moving 0 held 187.482 s slow 88.742 s longest stop 0.322 s log ok True replay ok True   1661 s
+loaded and balanced: 2 of 4

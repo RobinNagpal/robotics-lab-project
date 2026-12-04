@@ -1,0 +1,25 @@
+{
+ "version": "v5",
+ "jobs": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "every": 2,
+ "pictures": 2671,
+ "pictures with a box": 0,
+ "false alarms (zone not clear)": {
+  "k": 0,
+  "n": 2671,
+  "rate": 0.0,
+  "upper95": 0.001120948307443974
+ },
+ "by job": {
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0
+ },
+ "alarms": []
+}
