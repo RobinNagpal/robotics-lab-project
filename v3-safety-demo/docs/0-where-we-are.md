@@ -24,10 +24,11 @@ closed-loop test failed: in 3 of 295 counted reaches the stop came late, with no
 
 ## Not done
 
-- **The closed-loop test fails.** In 3 of 295 counted reaches, hands just outside the bench edge were a few
-  centimetres inside the stop distance, the camera measured them further away, and the stop came late or not at
-  all (no touch). Why the gap was measured too far is not yet known. And 60 of the 295 were hands first seen
-  already too close (the camera's blind spot at the bench edge); a second camera is the likely fix.
+- **The closed-loop test fails.** In 3 of 295 counted reaches the person's sleeved arm came up to 4 cm inside the
+  stop distance while the hand stayed outside it; the detector measures from the hand only, so the stop came late
+  or not at all (no touch). The fix is to measure from the whole arm, with no retraining. And 60 of the 295 were
+  hands first seen already too close (the camera's blind spot at the bench edge); a second camera is the likely
+  fix.
 - **Partly hidden hands.** 10 of 97 missed on the sealed set (fully visible: 4 of 3,152). Not claimed; a finding.
 - **The release rules have no margin.** v5 fails the count rules against v4 by 2 pictures; the new paired test
   shows that is chance. Margins should be decided before the next version.
