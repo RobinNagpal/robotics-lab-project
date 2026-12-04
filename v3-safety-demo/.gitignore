@@ -11,3 +11,5 @@ keys/
 results/*/disagreements_*/
 results/nobody_test_*/
 results/nobody_mine_*/
+# The stop-and-resume demo video (demo_video.py): shared on Drive, not kept in the repo
+docs/2-solution/images/demo-stop-and-resume.*

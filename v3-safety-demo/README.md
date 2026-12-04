@@ -135,7 +135,7 @@ pixi run python run_guarded.py --hand person --detector yolo --seeds 4 5 6 7 --w
 pixi run python run_guarded.py --hand none --detector yolo --workers 4 --name nobody_yolo_v5_20  # about 45 min
 
 # A short video: one job, a person reaches in, the arm slows, holds and carries on (about 2 min, one process)
-pixi run python demo_video.py              # docs/2-solution/images/demo-stop-and-resume.mp4 and .gif
+pixi run python demo_video.py              # docs/2-solution/images/demo-stop-and-resume.mp4 and .gif (not in git; shared on Drive)
 
 # 3 Dec: data fingerprints and the frozen test procedure (test plan P2-1 and section 4.4), seconds each
 pixi run python data_manifest.py                              # manifests/; add --check to verify the data
