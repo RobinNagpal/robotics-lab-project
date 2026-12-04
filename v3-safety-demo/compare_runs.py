@@ -13,6 +13,13 @@ or a separation violation. The reach-level part passes with 0 failures in at lea
 under 1%); P2-7 as a whole also needs no trial whose hand appeared already inside S (the plan's rule for known
 weakness 3), which is reported apart.
 
+Runs with injected events (``run_guarded.py --fault`` / ``--estop``: P2-14, P3-2, P3-6, P3-8) add the
+injections made of those asked, how many passed (``inject.judge``: the hold within 150 ms of the first bad
+frame's decision, standing still within the stop allowance, no restart before 1 s of good frames, and for the
+emergency stop: latched, stopped until the reset, the reset alone moving nothing), and the worst times. Every
+run gives the jobs that stayed within the speed and space limits (``limits_check``: P3-1(b), the random
+detector's test).
+
 ``--total`` adds a column counting several run folders as one campaign (for example two passes over the same
 job seeds with different random numbers for the person): every count is made again over all their reaches.
 
@@ -29,6 +36,7 @@ from pathlib import Path
 
 import evaluate
 import guard as G
+import inject
 import provenance
 import ssm
 
@@ -119,6 +127,14 @@ def summarise(names: list[str], label: str | None = None) -> dict:
         failures = sum(a or b for a, b in zip(touched, late, strict=True))
         note = None
     known = [d for d in delays or [] if d is not None]
+    injections = [x for r in rows for x in r.get("injections", [])]
+    per_step = {r["injection_summary"]["per step"] for r in rows if r.get("injection_summary")}
+    inj = (
+        inject.summarise(injections, per_step.pop() if len(per_step) == 1 else None, len(rows))
+        if any(r.get("injection_summary") for r in rows)
+        else None
+    )
+    checked = [r["limits_check"] for r in rows if r.get("limits_check")]
     return {
         "run": label or names[0],
         "rule": one(rows, "rule", "fixed"),
@@ -161,6 +177,17 @@ def summarise(names: list[str], label: str | None = None) -> dict:
             None
             if failures is None
             else (n >= TRIALS_NEEDED and failures == 0 and not any(appeared_inside(v) for v, _ in trials))
+        ),
+        # Injected events (P2-14, P3-2, P3-6, P3-8), and the limits (P3-1(b)).
+        "injections made / asked": None if inj is None else f"{inj['made']} / {inj['asked']}",
+        "injections passed": None if inj is None else f"{inj['passed']} of {inj['made']}",
+        "injections: longest fault-to-hold / hold-to-standstill (s)": (
+            None
+            if inj is None
+            else f"{inj['longest fault to hold (s)']} / {inj['longest hold to standstill (s)']}"
+        ),
+        "jobs within the speed and space limits (P3-1(b))": (
+            f"{sum(c['within'] for c in checked)} of {len(checked)}" if checked else None
         ),
         "note": note,
         "errors": errors,

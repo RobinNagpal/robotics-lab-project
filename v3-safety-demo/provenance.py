@@ -36,6 +36,8 @@ PROCEDURE = [
     "run_guarded.py",
     "compare_runs.py",
     "provenance.py",
+    "inject.py",
+    "random_detector.py",
 ]
 # The fixed safety code around the model: the thing under test.
 SAFETY_CODE = [
