@@ -1,50 +1,68 @@
-# The AI Models Used, and Where
+# The AI Models: Used, Tried and Waiting
 
-This project is for learning how the robotics models from big companies are used. Each step names the model
-it tries, and most steps also have a plain programmed version, to compare against and to fall back on.
+This project is for learning how the robotics AI models from big companies are used. This page lists each
+model, what it is for, what it costs to run, and where it stands. How each step uses them:
+[steps](../solutions/steps.md).
 
-The background on every model (who makes it, what it does, access, accuracy) is in the robotics models
-report: `reports/robotics-models/` (start with `00-overview.md`; Google is `01-google.md`, Physical
-Intelligence is in `06-other-models.md`).
+## In short
 
----
+| Model | Made by | Kind | Where it stands |
+|---|---|---|---|
+| **SAM 3** | Meta | sees: outlines objects in a picture | **used** in Step 0 |
+| **Gemini Robotics-ER 2** | Google | sees and decides: answers questions about a picture, plans | **tried** on 4 scenes in Step 0, then blocked by the API limit |
+| **SmolVLA** | Hugging Face (LeRobot) | moves the arm: learns from recordings | **tried** once for Step 1: 0 of 6 |
+| **π0.5** | Physical Intelligence | moves the arm: learns from recordings | **not started**: needs a rented GPU |
+
+Every other part of the job is plain code (programmed), not an AI model.
 
 ## The models
 
-| Model | Company | What it does here | Helps with | Access |
-|---|---|---|---|---|
-| **Gemini Robotics-ER 2** (`gemini-robotics-er-2-preview`) | Google DeepMind | Finds and labels the tubes, holes and balance in a picture; plans; checks whether a step worked; runs the whole job by calling our functions | Perception, Planning | Public API (Gemini API / AI Studio). Free tier; paid $1 / $5 per million tokens in and out until 31 Dec 2026, then $2 / $10 |
-| **π0.5** (openpi) | Physical Intelligence | Moves the arm: picks a tube and puts it where a sentence says ("put the sample tube in the balance holder"). Fine-tuned on our own simulated demonstrations | Movement | Open weights, Apache-2.0. Needs a GPU (below) |
-| **SAM 3** (comparison only) | Meta | Outlines every tube from a word ("tube"), to compare with Gemini in Step 0 | Perception | Open weights |
-| **V-JEPA 2-AC** (side experiment) | Meta | A world model: given a picture of the goal (tube in the holder), it imagines what each move would lead to and picks the best. Needs no demonstrations of the task | World model, Planning | Open weights, MIT |
+### SAM 3 (used)
 
-Not used: NVIDIA's models for now (GR00T itself would not need Isaac Sim, but it needs a GPU just like
-π0.5, and we are starting with the more widely used π0.5). SmolVLA and ACT were used in earlier projects.
+- **What it does:** you give it a picture and a word ("tube", "orange cap") and it outlines every matching
+  object. It does not say what an object is, so our own rules decide that from the outline (a cap means a
+  sample; the colour inside tells which sample).
+- **Where:** Step 0, finding the tubes. Code: `step-0-find/sam.py`.
+- **Cost:** free and open. A 3.4 GB download, then about 5 seconds a picture on this Mac.
+- **How well:** every tube found and named right on all 20 test scenes.
 
-## Which step uses which
+### Gemini Robotics-ER 2 (tried, then blocked)
 
-| Step | Learned model | Programmed version |
-|---|---|---|
-| 0. Find | Gemini Robotics-ER 2 (pointing, boxes); SAM 3 to compare | none needed (the comparison is the two models) |
-| 1. Weigh | π0.5: pick a sample, put it in the holder, put it back | inverse kinematics, top-down grasp (v1-style) |
-| 2. Plan | Gemini Robotics-ER 2 decides and explains, **calling our balance solver** | the solver alone |
-| 3. Fill a balance tube | (none: pouring to a weight is a sensor loop) | pour, watching the balance (v1's pour, a better sensor) |
-| 4. Load | π0.5 for the carry; the last few centimetres guided by the wrist force sensor | inverse kinematics + force-guided insertion |
-| 5. Close and report | Gemini Robotics-ER 2 checks the final picture | push the lid; the balance number from the weights |
-| 6. Whole run | Gemini Robotics-ER 2 as coordinator, calling Steps 0 to 5 as functions | a fixed Python coordinator |
+- **What it does:** you send it pictures and a question in words; it answers in words and can point at things
+  in the picture. Google made it for robots: it plans and calls tools (our code) to do the exact work.
+- **Where it was planned:** Step 0 (finding the tubes), Step 2 (explaining the plan, with our solver as a
+  tool), Step 5 (checking the final picture) and Step 6 (deciding what to do next and fixing failures).
+- **What happened:** in Step 0 it named every tube right on 4 scenes, for about $0.20. Then every call was
+  refused: "You exceeded your current quota, please check your plan and billing details". This is a limit on
+  the API key's account, to be checked in Google AI Studio. No more calls are made until it is sorted out.
+  Code: `step-0-find/gemini.py`.
+- **Cost:** about $1 per million tokens (small pieces of words) sent in and $5 per million out (until 31 Dec 2026, then $2 and $10). A whole run
+  would cost cents.
 
-## Why language models do not do the maths
+### SmolVLA (tried)
 
-Gemini decides *which* plan, but the balance number comes from code (Step 2's solver), because language
-models are unreliable at exact arithmetic. This is also how Google describes using Gemini Robotics-ER:
-the model plans and calls tools; tools do the exact work. Step 2 measures the difference: Gemini with and
-without the solver.
+- **What it does:** a small "vision-language-action" model: it looks at camera pictures, reads a sentence
+  ("put the red sample tube in the balance holder") and answers with the next arm moves.
+- **Where:** Step 1, as a first try before π0.5, because it is small enough to train on this Mac.
+- **What happened:** trained for 2 hours on 120 recordings of the programmed arm doing Step 1. It learned where
+  to go but not how to grip, so it failed all 6 tries. It needs much more training (longer on this Mac, or a
+  cloud GPU). Code: `step-1-weigh/learn/`. Write-up:
+  [smolvla-first-run.md](../../step-1-weigh/docs/smolvla-first-run.md).
 
-## Open decisions
+### π0.5 (not started)
 
-- **GPU for π0.5.** Fine-tuning π0.5 needs a GPU with about 24 to 46 GB of memory (for example an L40S or
-  an A100 on AWS); running it needs about 8 GB or more. Waiting on AWS credits. Without a GPU, Steps 1 and 4
-  use their programmed versions, and everything else is unchanged.
-- **Gemini credits.** Gemini Robotics-ER 2 is a normal Gemini API model, billed like Gemini 2.5 Pro or 3.
-  The credits we already use for Gemini most likely cover it if they are on the same Google project; to be
-  confirmed on the AI Studio billing page. Either way a whole run costs cents.
+- **What it does:** the same idea as SmolVLA, but much bigger and stronger.
+- **Where it was planned:** Steps 1 and 4, moving the arm.
+- **Why not started:** training it needs a GPU with about 48 GB of memory (this Mac is far from that). Renting
+  one costs about $2 an hour. Waiting for cloud credits. It can learn from the same recordings SmolVLA used.
+
+## Why the maths stays in code
+
+Even where Gemini was planned, the exact numbers (the balance, the weights) come from our code, because
+language models make mistakes with exact arithmetic. Google describes Gemini Robotics-ER the same way: the
+model plans and calls tools; the tools do the exact work.
+
+## Waiting on
+
+- **Gemini:** the API key's quota or billing, in Google AI Studio.
+- **π0.5:** a cloud GPU (cloud credits).

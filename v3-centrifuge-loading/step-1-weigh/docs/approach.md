@@ -1,7 +1,8 @@
 # Step 1 Approach: Weigh Each Sample
 
 **Status: part A (programmed) built and measured: 60 of 60 tubes weighed and put back on 20 seeds
-([results.md](results.md)). Part B (π0.5) waits for a GPU.** The overview is in [steps.md](../../docs/solutions/steps.md#step-1-weigh-each-sample).
+([results.md](results.md)). Part B: SmolVLA had one 2-hour training run on this Mac and failed all 6 tries
+([smolvla-first-run.md](smolvla-first-run.md)); π0.5 is not started (it needs a 48 GB GPU).** The overview is in [steps.md](../../docs/solutions/steps.md#step-1-weigh-each-sample).
 
 ## Goal
 
@@ -63,13 +64,13 @@ second of arm movement (a "chunk" of joint targets), over and over until the job
 What we want to learn: how many demonstrations it needs, whether one model does both sentences (into the
 holder, back to a cell), and whether it copes with cells it never saw in training.
 
-## How it will be measured (`results.md`)
+## How it is measured (`results.md`)
 
-On 20 test seeds, for A and B: weighings that worked (tube in holder, steady reading, back in its cell);
+A is measured on 20 test seeds; B (SmolVLA) was only tried on 6 tasks so far. On 20 test seeds: weighings that worked (tube in holder, steady reading, back in its cell);
 weight read vs the tube's true weight (should be within 0.05 g); tubes knocked or dropped; time per tube.
 
 ## Open questions
 
-- Needs a GPU (waiting on AWS credits). Until then, A only.
+- π0.5 needs a 48 GB GPU (waiting on cloud credits). SmolVLA trains on this Mac (one run so far, 0 of 6).
 - Weigh all samples first and then load, or carry each tube from the balance straight to the rotor once the
   plan is known? First version: weigh all, then plan, then load (simpler, and the plan needs every weight).

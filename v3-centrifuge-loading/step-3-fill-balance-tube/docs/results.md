@@ -1,8 +1,15 @@
 # Step 3 Results: Fill a Balance Tube
 
-How it works: [approach.md](approach.md). Measured 2026-11-19 on the programmed arm. Raw results:
-`results/evaluation_programmed.json` (every pour round of every tube), the earlier run in
-`results/evaluation_run1.json`, the bench tests in `results/tilt_study_*.json`.
+How it works: [approach.md](approach.md). Measured 2026-11-19 on the programmed arm, again on 2026-11-23.
+Raw results (every pour round of every tube): `results/evaluation_programmed_no_pad_torsion.json` (19 Nov) and
+`results/evaluation_pad_torsion.json` (23 Nov; `evaluation_programmed.json` is a copy of it). The earlier run is
+in `results/evaluation_run1.json`, the bench tests in `results/tilt_study_*.json`.
+
+**Since 23 Nov:** balance tubes get a spare cap after filling (24 Nov), and the whole run stops a pour within
+0.4 g under its target. Step 3's own evaluation was not rerun with these. In the whole run (30 Nov, 20 scenes)
+14 of 15 capped balance tubes were within 0.5 g; seed 13 was 1.28 g over (a round of 10 balls when about 6 were
+wanted), and 2 to 23 balls spilled on 9 of the 10 jobs with balance tubes
+([Step 6 results](../../step-6-whole-run/docs/results.md)).
 
 ## Update 2026-11-23: rerun with the pads' twist friction
 
@@ -120,6 +127,7 @@ tube empty by 92°. While balls land the reading jumps by up to 5 g; it is exact
 - **Oversized rounds** (2 misses in 20 seeds). The longer the creep goes without anything flowing, the bigger the
   slide when it comes. A next try: creep a shorter way, or tip back further between rounds, so the pile at the
   mouth stays small; or stop one ball early when only a ball or two is left.
+  The current case: seed 13 in the whole run (30 Nov), a small tube overfilled by 1.28 g.
 - **`water0` stands back leaning 4 to 5°** in 6 of 20 seeds (never `water1`). It is not used again in the job
   and knocks nothing over, so it was left for now.
 - **Each step moves the water tube from the side at 40 mm under its rim**, between the rack plate (deeper) and

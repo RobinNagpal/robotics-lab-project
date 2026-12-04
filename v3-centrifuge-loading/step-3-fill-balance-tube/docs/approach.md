@@ -26,7 +26,8 @@ says, within **0.5 g** (one balance tube) or **0.3 g** (two balance tubes, whose
  empty tube (held from above):  supply rack ──► balance holder ──► let go ──► read its empty weight
  water tube (side grip):        supply rack ──► tipped 60°, above the balance ──► down to its pour place
                                 ──► pour in rounds, watching the balance (below) ──► tipped back to 60°
-                                ──► up, upright ──► back to its cell
+                                ──► up, upright ──► back to its cell, lowered until the wrist
+                                force sensor feels the seat (at most 2 cm)
  read the balance again (the arm is away)
  balance tube (held from above): holder ──► back to its cell (Step 4 takes it from there to the rotor)
 ```
@@ -85,11 +86,11 @@ for is about one ball.
 
 **So the pour goes in rounds:**
 
-1. Tip fast to 70°, then **creep** at 0.7° a second (0.3° a second when less than 1 g is still to add).
+1. Tip fast to 70°, then **creep** at 0.7° a second (0.3° a second when less than 2 g is still to add).
 2. When the reading jumps 0.25 g above the last settled reading, a ball has landed:
    - **much still to add** (4 g or more): hold the tilt and let the burst run, unless the reading comes within
-     2 g of the target, then tip back;
-   - **little still to add:** tip straight back 8°, fast.
+     3 g of the target, then tip back;
+   - **little still to add:** tip straight back 10°, at once.
 3. Wait for the reading to settle, and read it.
 4. Done when the reading is within half a ball of the target. Otherwise start the next round from 2° short of
    where the flow last started (the flow starts a little further over each time, as the water tube empties).
@@ -99,10 +100,9 @@ was wanted ends 0.33 g over; with two balance tubes the second one's new target 
 
 ## The balance tube's grip
 
-Held from above by its body, the pinch point 25 mm under the rim, squeezed 1 mm: the 38 mm pads then lie along
-the straight body. Held 6 mm under the rim (the grip Step 4 needs in the rotor), they touch only its top 15 mm;
-a full tube pivoted in the fingers when it rubbed the rack's hole (0.9 mm wider than the tube), and stood back in
-its cell 4.5° off upright. Step 4 will take it from the rack with the grip the rotor needs.
+Held from above, the pinch point 6 mm under the rim, squeezed 1 mm (`moves.TOP_DEPTH`). Tested on 8 seeds
+against a grip 25 mm down the body: in the holder it leans at most 1.7° (25 mm grip: 4.8°), and put back full at
+most 2.0° (4.3°). In the whole run the tube is then capped, and Step 4 takes it by its cap.
 
 ## The cap (the whole run)
 
@@ -122,8 +122,10 @@ The whole run also stops a pour once it is within 0.4 g under its target (`Fille
 evaluation still stops only within half a ball (0.16 g). The last ball is the riskiest round: on seed 13 with
 the cap, a round meant to add one ball (0.35 g short) brought 10 (3.3 g over). Step 3 allows 0.5 g either way.
 
-Tested so far on scene 13 only: 3.60 g of water (target 3.95 g), 16.97 g with the cap (target 17.32 g),
-loaded by its cap and seen seated by the rotor camera. Not yet run on all 20 scenes.
+Measured in the whole run (30 Nov, 20 scenes): 14 of 15 capped balance tubes within 0.5 g. Seed 13 ended
+1.28 g over (rounds of 2, 4, then 10 balls), so its rotor is not balanced
+([Step 6 results](../../step-6-whole-run/docs/results.md)). Step 3's own evaluation (`evaluate.py`) has not
+been rerun with caps: it fills open tubes and does not cap them.
 
 ## What is reused
 

@@ -16,8 +16,8 @@ raw results: `results/lid_reach.json`. The closing planner it uses: `close.py`.
 - **But there the open lid hangs over the balance**, 33 mm from the balance holder's centre line, where Steps
   1 and 3 put tubes down and pour. With a stop so the lid rests at 85° (or 75°) instead of 99°, it is about
   65 mm away, and the lid can still be closed from there. Whether Steps 1 and 3 still work then is not tested.
-- The scene is **unchanged** (the centrifuge as before). Step 4's 20 of 20 is for this layout. A decision is
-  needed (below).
+- The scene is **unchanged** (the centrifuge as before). Step 4's 20 of 20 is for this layout. **Decided
+  2026-11-23: the lid is left open** (option 3 below).
 
 ## A first study that was wrong
 

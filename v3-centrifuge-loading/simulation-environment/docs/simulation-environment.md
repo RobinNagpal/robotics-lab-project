@@ -149,3 +149,33 @@ That is why the odd-one job has 3 samples (4 tubes with its balance tube), not 5
 | The wrist force/torque sensor (`arm/wrist_force`, `arm/wrist_torque`) | `liquid.balls_in`, `grading.*` |
 | The balance's display (`scale.Balance.grams()`) | |
 | The lid's state as a person sees it (from the cameras) | |
+
+## 10. The cameras
+
+Six cameras. Five give the robot pictures, in colour and with depth (how far away each pixel is). The sixth,
+`front`, is only for people watching and for videos.
+
+![Where each camera stands](../../docs/images/camera-map.png)
+
+*The bench from above. Each dot is a camera, shown at the spot on the bench right below it, with its height.
+The two lines from a camera show how wide it sees. The `overhead` camera hangs 1.25 m above the yellow dot and
+looks straight down (the circle). The `front` camera stands just outside the top-left corner.*
+
+| Camera | Where it is | What it sees |
+|---|---|---|
+| `overhead` | 1.25 m above the bench, looking straight down | the whole bench at once: racks, balance, centrifuge, anything knocked over |
+| `racks_high` | on a post at the far edge, 0.70 m up, looking down at the racks | every tube and cap, big and with nothing in front |
+| `racks_low` | on a post at the far edge, 0.22 m up, looking almost level at the racks | the liquid inside the tubes, through the racks' open sides |
+| `rotor` | 0.62 m up, beside the centrifuge, looking down into it | the six holes, and whether each tube is fully in |
+| `wrist` | on the arm's wrist, moving with it | a close-up while picking and placing |
+| `front` | 0.78 m up at the far corner | the scene, for people and videos |
+
+The two rack cameras stand beyond the arm's reach, so the arm never blocks them or hits them. Why the rack
+cameras were added and how their places were chosen: [Step 0's approach](../../step-0-find/docs/approach.md#the-pictures).
+
+| | | |
+|---|---|---|
+| ![overhead](../images/overhead.png) | ![racks_high](../images/racks-high.png) | ![racks_low](../images/racks-low.png) |
+| `overhead` | `racks_high` | `racks_low` |
+| ![rotor](../images/rotor.png) | ![wrist](../images/wrist.png) | ![front](../images/front.png) |
+| `rotor` | `wrist` (arm at its start pose) | `front` |
