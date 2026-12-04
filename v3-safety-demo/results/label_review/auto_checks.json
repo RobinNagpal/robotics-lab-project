@@ -1,0 +1,20 @@
+{
+ "pictures checked": 14250,
+ "by split": {
+  "train": 1200,
+  "train_extra": 600,
+  "train_extra2": 600,
+  "val": 300,
+  "val_extra": 900,
+  "test": 3000,
+  "sealed": 7650
+ },
+ "pictures with a problem": 0,
+ "problems": {},
+ "flagged (first 200)": [],
+ "rules": {
+  "label file vs recorded box": "same box within 1.5 px; a box in one only if in the other",
+  "visibility": "a box exactly when at least 12 hand pixels show",
+  "zone": "stop if reach < 0.85 m, warning if < 1.15 m, else clear"
+ }
+}

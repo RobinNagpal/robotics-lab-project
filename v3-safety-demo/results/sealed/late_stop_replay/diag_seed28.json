@@ -1,0 +1,1692 @@
+{
+ "end": "stopped: reached 283.2",
+ "rows": [
+  {
+   "t": 281.101,
+   "speed": "full",
+   "zone": "clear",
+   "guard gap": Infinity,
+   "S": 1.91625,
+   "boxes": [],
+   "truth by part": {
+    "palm": {
+     "gap": 50.4842,
+     "z min": -10.0134,
+     "z max": -9.9866,
+     "points in a box": "0/8"
+    },
+    "finger0": {
+     "gap": 50.5697,
+     "z min": -10.01,
+     "z max": -9.9938,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 50.5709,
+     "z min": -10.0105,
+     "z max": -9.9933,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 50.57,
+     "z min": -10.0103,
+     "z max": -9.9935,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 50.567,
+     "z min": -10.0093,
+     "z max": -9.9945,
+     "points in a box": "0/10"
+    },
+    "thumb": {
+     "gap": 50.4978,
+     "z min": -10.0208,
+     "z max": -9.9944,
+     "points in a box": "0/10"
+    },
+    "wrist": {
+     "gap": 50.4407,
+     "z min": -10.0248,
+     "z max": -9.9752,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 50.2046,
+     "z min": -10.0343,
+     "z max": -9.9657,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 49.914,
+     "z min": -10.0387,
+     "z max": -9.8369,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 50.4407,
+   "truth sleeve gap": 49.914,
+   "boxes detail": []
+  },
+  {
+   "t": 281.201,
+   "speed": "full",
+   "zone": "clear",
+   "guard gap": Infinity,
+   "S": 1.91625,
+   "boxes": [],
+   "truth by part": {
+    "palm": {
+     "gap": 50.495,
+     "z min": -10.0134,
+     "z max": -9.9866,
+     "points in a box": "0/8"
+    },
+    "finger0": {
+     "gap": 50.5805,
+     "z min": -10.01,
+     "z max": -9.9938,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 50.5817,
+     "z min": -10.0105,
+     "z max": -9.9933,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 50.5808,
+     "z min": -10.0103,
+     "z max": -9.9935,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 50.5778,
+     "z min": -10.0093,
+     "z max": -9.9945,
+     "points in a box": "0/10"
+    },
+    "thumb": {
+     "gap": 50.5086,
+     "z min": -10.0208,
+     "z max": -9.9944,
+     "points in a box": "0/10"
+    },
+    "wrist": {
+     "gap": 50.4515,
+     "z min": -10.0248,
+     "z max": -9.9752,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 50.2154,
+     "z min": -10.0343,
+     "z max": -9.9657,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 49.9248,
+     "z min": -10.0387,
+     "z max": -9.8369,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 50.4515,
+   "truth sleeve gap": 49.9248,
+   "boxes detail": []
+  },
+  {
+   "t": 281.301,
+   "speed": "full",
+   "zone": "clear",
+   "guard gap": Infinity,
+   "S": 1.91625,
+   "boxes": [],
+   "truth by part": {
+    "palm": {
+     "gap": 50.5046,
+     "z min": -10.0134,
+     "z max": -9.9866,
+     "points in a box": "0/8"
+    },
+    "finger0": {
+     "gap": 50.5902,
+     "z min": -10.01,
+     "z max": -9.9938,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 50.5914,
+     "z min": -10.0105,
+     "z max": -9.9933,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 50.5904,
+     "z min": -10.0103,
+     "z max": -9.9935,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 50.5874,
+     "z min": -10.0093,
+     "z max": -9.9945,
+     "points in a box": "0/10"
+    },
+    "thumb": {
+     "gap": 50.5183,
+     "z min": -10.0208,
+     "z max": -9.9944,
+     "points in a box": "0/10"
+    },
+    "wrist": {
+     "gap": 50.4612,
+     "z min": -10.0248,
+     "z max": -9.9752,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 50.2251,
+     "z min": -10.0343,
+     "z max": -9.9657,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 49.9345,
+     "z min": -10.0387,
+     "z max": -9.8369,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 50.4612,
+   "truth sleeve gap": 49.9345,
+   "boxes detail": []
+  },
+  {
+   "t": 281.401,
+   "speed": "full",
+   "zone": "clear",
+   "guard gap": Infinity,
+   "S": 1.91625,
+   "boxes": [],
+   "truth by part": {
+    "palm": {
+     "gap": 50.5121,
+     "z min": -10.0134,
+     "z max": -9.9866,
+     "points in a box": "0/8"
+    },
+    "finger0": {
+     "gap": 50.5977,
+     "z min": -10.01,
+     "z max": -9.9938,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 50.5989,
+     "z min": -10.0105,
+     "z max": -9.9933,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 50.5979,
+     "z min": -10.0103,
+     "z max": -9.9935,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 50.5949,
+     "z min": -10.0093,
+     "z max": -9.9945,
+     "points in a box": "0/10"
+    },
+    "thumb": {
+     "gap": 50.5258,
+     "z min": -10.0208,
+     "z max": -9.9944,
+     "points in a box": "0/10"
+    },
+    "wrist": {
+     "gap": 50.4687,
+     "z min": -10.0248,
+     "z max": -9.9752,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 50.2326,
+     "z min": -10.0343,
+     "z max": -9.9657,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 49.942,
+     "z min": -10.0387,
+     "z max": -9.8369,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 50.4687,
+   "truth sleeve gap": 49.942,
+   "boxes detail": []
+  },
+  {
+   "t": 281.501,
+   "speed": "reduced",
+   "zone": "clear",
+   "guard gap": Infinity,
+   "S": 0.82171875,
+   "boxes": [],
+   "truth by part": {
+    "palm": {
+     "gap": 0.9575,
+     "z min": 0.2348,
+     "z max": 0.3151,
+     "points in a box": "0/8"
+    },
+    "finger0": {
+     "gap": 1.0152,
+     "z min": 0.2404,
+     "z max": 0.2758,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 1.0348,
+     "z min": 0.2317,
+     "z max": 0.2705,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 1.053,
+     "z min": 0.2282,
+     "z max": 0.2654,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 1.071,
+     "z min": 0.2292,
+     "z max": 0.2602,
+     "points in a box": "0/10"
+    },
+    "thumb": {
+     "gap": 0.9527,
+     "z min": 0.2663,
+     "z max": 0.3037,
+     "points in a box": "0/10"
+    },
+    "wrist": {
+     "gap": 0.962,
+     "z min": 0.2611,
+     "z max": 0.3234,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 0.8169,
+     "z min": 0.2612,
+     "z max": 0.4043,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 0.7803,
+     "z min": 0.33,
+     "z max": 0.6219,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 0.9527,
+   "truth sleeve gap": 0.7803,
+   "boxes detail": []
+  },
+  {
+   "t": 281.601,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 0.9539950546640174,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     403.5,
+     43.1,
+     452.5,
+     76.5
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.0347,
+     "z min": 0.1575,
+     "z max": 0.2378,
+     "points in a box": "5/8"
+    },
+    "finger0": {
+     "gap": 1.1007,
+     "z min": 0.1631,
+     "z max": 0.1985,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 1.1195,
+     "z min": 0.1544,
+     "z max": 0.1932,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 1.1367,
+     "z min": 0.1509,
+     "z max": 0.1881,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 1.1533,
+     "z min": 0.1519,
+     "z max": 0.183,
+     "points in a box": "3/10"
+    },
+    "thumb": {
+     "gap": 1.0367,
+     "z min": 0.189,
+     "z max": 0.2265,
+     "points in a box": "5/10"
+    },
+    "wrist": {
+     "gap": 1.0383,
+     "z min": 0.1838,
+     "z max": 0.2461,
+     "points in a box": "10/10"
+    },
+    "forearm": {
+     "gap": 0.8773,
+     "z min": 0.1839,
+     "z max": 0.327,
+     "points in a box": "5/10"
+    },
+    "upper_arm": {
+     "gap": 0.7931,
+     "z min": 0.2527,
+     "z max": 0.5447,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.0347,
+   "truth sleeve gap": 0.7931,
+   "boxes detail": [
+    {
+     "pixels": 425,
+     "kept (above TABLE_SKIP)": 268,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.906,
+      -0.902,
+      0.263,
+      0.322
+     ],
+     "gap, kept points": 0.954,
+     "gap, all points with z > -0.2": 0.954
+    }
+   ]
+  },
+  {
+   "t": 281.701,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.0363721957081806,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     380.5,
+     49.6,
+     426.5,
+     80.0
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.069,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "8/8"
+    },
+    "finger0": {
+     "gap": 1.1378,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "5/10"
+    },
+    "finger1": {
+     "gap": 1.1562,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "5/10"
+    },
+    "finger2": {
+     "gap": 1.173,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "5/10"
+    },
+    "finger3": {
+     "gap": 1.1891,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.0719,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "7/10"
+    },
+    "wrist": {
+     "gap": 1.0718,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "9/10"
+    },
+    "forearm": {
+     "gap": 0.9067,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "4/10"
+    },
+    "upper_arm": {
+     "gap": 0.8051,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.069,
+   "truth sleeve gap": 0.8051,
+   "boxes detail": [
+    {
+     "pixels": 360,
+     "kept (above TABLE_SKIP)": 241,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.906,
+      -0.902,
+      0.191,
+      0.25
+     ],
+     "gap, kept points": 1.0364,
+     "gap, all points with z > -0.2": 1.0364
+    }
+   ]
+  },
+  {
+   "t": 281.801,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.0700147336132666,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     371.9,
+     50.8,
+     417.9,
+     82.0
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.0732,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.142,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1604,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.1771,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.1933,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.0761,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "9/10"
+    },
+    "wrist": {
+     "gap": 1.076,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.9115,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8083,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.0732,
+   "truth sleeve gap": 0.8083,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.906,
+      -0.902,
+      0.159,
+      0.218
+     ],
+     "gap, kept points": 1.07,
+     "gap, all points with z > -0.2": 1.07
+    }
+   ]
+  },
+  {
+   "t": 281.901,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.074026986221629,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     371.4,
+     50.6,
+     417.9,
+     81.6
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.0772,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1459,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1644,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.1811,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.1973,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.0801,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "9/10"
+    },
+    "wrist": {
+     "gap": 1.08,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.9161,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8114,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.0772,
+   "truth sleeve gap": 0.8114,
+   "boxes detail": [
+    {
+     "pixels": 384,
+     "kept (above TABLE_SKIP)": 235,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.905,
+      -0.902,
+      0.155,
+      0.224
+     ],
+     "gap, kept points": 1.074,
+     "gap, all points with z > -0.2": 1.074
+    }
+   ]
+  },
+  {
+   "t": 282.001,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.0795328898432262,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     371.7,
+     50.7,
+     418.1,
+     81.6
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.081,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1498,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1682,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.185,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.2011,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.084,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "9/10"
+    },
+    "wrist": {
+     "gap": 1.0839,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.9206,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8145,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.081,
+   "truth sleeve gap": 0.8145,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.905,
+      -0.902,
+      0.159,
+      0.216
+     ],
+     "gap, kept points": 1.0795,
+     "gap, all points with z > -0.2": 1.0795
+    }
+   ]
+  },
+  {
+   "t": 282.101,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.081617061531301,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     371.9,
+     51.0,
+     418.0,
+     82.0
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.0849,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1536,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.172,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.1888,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.2049,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.0879,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "9/10"
+    },
+    "wrist": {
+     "gap": 1.0878,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.925,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8176,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.0849,
+   "truth sleeve gap": 0.8176,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.905,
+      -0.902,
+      0.159,
+      0.217
+     ],
+     "gap, kept points": 1.0816,
+     "gap, all points with z > -0.2": 1.0816
+    }
+   ]
+  },
+  {
+   "t": 282.201,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.0894116424321774,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     372.1,
+     50.9,
+     417.9,
+     81.9
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.0887,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1573,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1758,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.1925,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.2087,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.0917,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "9/10"
+    },
+    "wrist": {
+     "gap": 1.0916,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.9295,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8207,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.0887,
+   "truth sleeve gap": 0.8207,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.906,
+      -0.902,
+      0.159,
+      0.216
+     ],
+     "gap, kept points": 1.0894,
+     "gap, all points with z > -0.2": 1.0894
+    }
+   ]
+  },
+  {
+   "t": 282.301,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.0888284977714884,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     371.9,
+     51.0,
+     418.0,
+     82.0
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.0924,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1611,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1795,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.1963,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.2125,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.0955,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "9/10"
+    },
+    "wrist": {
+     "gap": 1.0954,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.934,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8239,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.0924,
+   "truth sleeve gap": 0.8239,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.906,
+      -0.902,
+      0.157,
+      0.218
+     ],
+     "gap, kept points": 1.0888,
+     "gap, all points with z > -0.2": 1.0888
+    }
+   ]
+  },
+  {
+   "t": 282.401,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.0926300028092253,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     371.6,
+     50.8,
+     417.9,
+     81.5
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.0962,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1648,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1833,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.2001,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.2162,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.0993,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "9/10"
+    },
+    "wrist": {
+     "gap": 1.0992,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.9386,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8272,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.0962,
+   "truth sleeve gap": 0.8272,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.905,
+      -0.902,
+      0.159,
+      0.217
+     ],
+     "gap, kept points": 1.0926,
+     "gap, all points with z > -0.2": 1.0926
+    }
+   ]
+  },
+  {
+   "t": 282.501,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.0984313128647536,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     372.1,
+     51.0,
+     417.9,
+     82.1
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.1,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1686,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.187,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.2038,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.22,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.1031,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "10/10"
+    },
+    "wrist": {
+     "gap": 1.103,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.9433,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8306,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.1,
+   "truth sleeve gap": 0.8306,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.906,
+      -0.902,
+      0.159,
+      0.219
+     ],
+     "gap, kept points": 1.0984,
+     "gap, all points with z > -0.2": 1.0984
+    }
+   ]
+  },
+  {
+   "t": 282.601,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.1033436398668706,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     372.0,
+     51.0,
+     417.9,
+     82.3
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.1038,
+     "z min": 0.1284,
+     "z max": 0.2087,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1723,
+     "z min": 0.134,
+     "z max": 0.1694,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1908,
+     "z min": 0.1253,
+     "z max": 0.1641,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.2076,
+     "z min": 0.1218,
+     "z max": 0.1591,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.2238,
+     "z min": 0.1228,
+     "z max": 0.1539,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.1069,
+     "z min": 0.1599,
+     "z max": 0.1974,
+     "points in a box": "10/10"
+    },
+    "wrist": {
+     "gap": 1.1069,
+     "z min": 0.1548,
+     "z max": 0.2171,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.948,
+     "z min": 0.1548,
+     "z max": 0.298,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8341,
+     "z min": 0.2236,
+     "z max": 0.5156,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.1038,
+   "truth sleeve gap": 0.8341,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.904,
+      -0.902,
+      0.159,
+      0.219
+     ],
+     "gap, kept points": 1.1033,
+     "gap, all points with z > -0.2": 1.1033
+    }
+   ]
+  },
+  {
+   "t": 282.701,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.1063884539514925,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     371.5,
+     50.7,
+     418.0,
+     81.9
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.1074,
+     "z min": 0.1286,
+     "z max": 0.209,
+     "points in a box": "6/8"
+    },
+    "finger0": {
+     "gap": 1.1758,
+     "z min": 0.1342,
+     "z max": 0.1697,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1943,
+     "z min": 0.1255,
+     "z max": 0.1644,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.2111,
+     "z min": 0.1221,
+     "z max": 0.1593,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.2273,
+     "z min": 0.123,
+     "z max": 0.1541,
+     "points in a box": "10/10"
+    },
+    "thumb": {
+     "gap": 1.1105,
+     "z min": 0.1602,
+     "z max": 0.1976,
+     "points in a box": "9/10"
+    },
+    "wrist": {
+     "gap": 1.1105,
+     "z min": 0.155,
+     "z max": 0.2173,
+     "points in a box": "5/10"
+    },
+    "forearm": {
+     "gap": 0.9525,
+     "z min": 0.1551,
+     "z max": 0.2982,
+     "points in a box": "1/10"
+    },
+    "upper_arm": {
+     "gap": 0.8375,
+     "z min": 0.2239,
+     "z max": 0.5158,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.1074,
+   "truth sleeve gap": 0.8375,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 232,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.906,
+      -0.903,
+      0.159,
+      0.217
+     ],
+     "gap, kept points": 1.1064,
+     "gap, all points with z > -0.2": 1.1064
+    }
+   ]
+  },
+  {
+   "t": 282.801,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.1080359948569032,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     371.9,
+     50.7,
+     418.5,
+     81.5
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 1.0482,
+     "z min": 0.1919,
+     "z max": 0.2722,
+     "points in a box": "3/8"
+    },
+    "finger0": {
+     "gap": 1.1106,
+     "z min": 0.1975,
+     "z max": 0.233,
+     "points in a box": "10/10"
+    },
+    "finger1": {
+     "gap": 1.1297,
+     "z min": 0.1888,
+     "z max": 0.2277,
+     "points in a box": "10/10"
+    },
+    "finger2": {
+     "gap": 1.1474,
+     "z min": 0.1854,
+     "z max": 0.2226,
+     "points in a box": "10/10"
+    },
+    "finger3": {
+     "gap": 1.1647,
+     "z min": 0.1863,
+     "z max": 0.2174,
+     "points in a box": "6/10"
+    },
+    "thumb": {
+     "gap": 1.0481,
+     "z min": 0.2234,
+     "z max": 0.2609,
+     "points in a box": "5/10"
+    },
+    "wrist": {
+     "gap": 1.0531,
+     "z min": 0.2183,
+     "z max": 0.2806,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 0.9029,
+     "z min": 0.2184,
+     "z max": 0.3615,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 0.8191,
+     "z min": 0.2872,
+     "z max": 0.5791,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 1.0481,
+   "truth sleeve gap": 0.8191,
+   "boxes detail": [
+    {
+     "pixels": 368,
+     "kept (above TABLE_SKIP)": 230,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.906,
+      -0.902,
+      0.158,
+      0.217
+     ],
+     "gap, kept points": 1.108,
+     "gap, all points with z > -0.2": 1.108
+    }
+   ]
+  },
+  {
+   "t": 282.901,
+   "speed": "reduced",
+   "zone": "warning",
+   "guard gap": 1.0483372579330088,
+   "S": 0.82171875,
+   "boxes": [
+    [
+     389.8,
+     46.8,
+     438.0,
+     78.9
+    ]
+   ],
+   "truth by part": {
+    "palm": {
+     "gap": 50.5757,
+     "z min": -10.0159,
+     "z max": -9.9841,
+     "points in a box": "0/8"
+    },
+    "finger0": {
+     "gap": 50.6777,
+     "z min": -10.0119,
+     "z max": -9.9926,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 50.6791,
+     "z min": -10.0125,
+     "z max": -9.992,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 50.6779,
+     "z min": -10.0123,
+     "z max": -9.9923,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 50.6743,
+     "z min": -10.0111,
+     "z max": -9.9934,
+     "points in a box": "0/10"
+    },
+    "thumb": {
+     "gap": 50.5921,
+     "z min": -10.0248,
+     "z max": -9.9934,
+     "points in a box": "0/10"
+    },
+    "wrist": {
+     "gap": 50.5241,
+     "z min": -10.0295,
+     "z max": -9.9705,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 50.2431,
+     "z min": -10.0409,
+     "z max": -9.9591,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 49.8969,
+     "z min": -10.046,
+     "z max": -9.8058,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 50.5241,
+   "truth sleeve gap": 49.8969,
+   "boxes detail": [
+    {
+     "pixels": 384,
+     "kept (above TABLE_SKIP)": 251,
+     "z of all box points (min, 5%, 50%, max)": [
+      -0.905,
+      -0.902,
+      0.224,
+      0.278
+     ],
+     "gap, kept points": 1.0483,
+     "gap, all points with z > -0.2": 1.0483
+    }
+   ]
+  },
+  {
+   "t": 283.001,
+   "speed": "reduced",
+   "zone": "clear",
+   "guard gap": Infinity,
+   "S": 0.82171875,
+   "boxes": [],
+   "truth by part": {
+    "palm": {
+     "gap": 50.5801,
+     "z min": -10.0159,
+     "z max": -9.9841,
+     "points in a box": "0/8"
+    },
+    "finger0": {
+     "gap": 50.682,
+     "z min": -10.0119,
+     "z max": -9.9926,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 50.6834,
+     "z min": -10.0125,
+     "z max": -9.992,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 50.6823,
+     "z min": -10.0123,
+     "z max": -9.9923,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 50.6787,
+     "z min": -10.0111,
+     "z max": -9.9934,
+     "points in a box": "0/10"
+    },
+    "thumb": {
+     "gap": 50.5964,
+     "z min": -10.0248,
+     "z max": -9.9934,
+     "points in a box": "0/10"
+    },
+    "wrist": {
+     "gap": 50.5284,
+     "z min": -10.0295,
+     "z max": -9.9705,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 50.2475,
+     "z min": -10.0409,
+     "z max": -9.9591,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 49.9013,
+     "z min": -10.046,
+     "z max": -9.8058,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 50.5284,
+   "truth sleeve gap": 49.9013,
+   "boxes detail": []
+  },
+  {
+   "t": 283.101,
+   "speed": "reduced",
+   "zone": "clear",
+   "guard gap": Infinity,
+   "S": 0.82171875,
+   "boxes": [],
+   "truth by part": {
+    "palm": {
+     "gap": 50.5845,
+     "z min": -10.0159,
+     "z max": -9.9841,
+     "points in a box": "0/8"
+    },
+    "finger0": {
+     "gap": 50.6865,
+     "z min": -10.0119,
+     "z max": -9.9926,
+     "points in a box": "0/10"
+    },
+    "finger1": {
+     "gap": 50.6879,
+     "z min": -10.0125,
+     "z max": -9.992,
+     "points in a box": "0/10"
+    },
+    "finger2": {
+     "gap": 50.6867,
+     "z min": -10.0123,
+     "z max": -9.9923,
+     "points in a box": "0/10"
+    },
+    "finger3": {
+     "gap": 50.6831,
+     "z min": -10.0111,
+     "z max": -9.9934,
+     "points in a box": "0/10"
+    },
+    "thumb": {
+     "gap": 50.6009,
+     "z min": -10.0248,
+     "z max": -9.9934,
+     "points in a box": "0/10"
+    },
+    "wrist": {
+     "gap": 50.5329,
+     "z min": -10.0295,
+     "z max": -9.9705,
+     "points in a box": "0/10"
+    },
+    "forearm": {
+     "gap": 50.2519,
+     "z min": -10.0409,
+     "z max": -9.9591,
+     "points in a box": "0/10"
+    },
+    "upper_arm": {
+     "gap": 49.9057,
+     "z min": -10.046,
+     "z max": -9.8058,
+     "points in a box": "0/10"
+    }
+   },
+   "truth skin gap": 50.5329,
+   "truth sleeve gap": 49.9057,
+   "boxes detail": []
+  }
+ ]
+}

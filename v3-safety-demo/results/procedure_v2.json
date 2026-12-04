@@ -1,0 +1,228 @@
+{
+ "name": "procedure_v2",
+ "written": "2026-12-04T15:57:32",
+ "purpose": "test procedure fixed before the sealed test set (test plan P2-2) is first used",
+ "binding rule": "the last record written before the sealed set's first use binds; after that, any change to a listed file is a deviation and is reported",
+ "git commit": "609e80a8e439f8c059c26443eeb789ebe606eddf",
+ "listed files with uncommitted changes": [],
+ "model under test": {
+  "registry sha256": "e9bad128d1030dcaa2c932b14a79e13a21f4b11092d410f54ec55477c5d34808",
+  "registry signature": "verified",
+  "active version": "v5",
+  "file": "hand_v5.pt",
+  "sha256": "9f3e99414ac7c832d74130a49c9df4437bcc7900942157920030ce38d922bbc6",
+  "bytes": 5454170,
+  "settings": {
+   "threshold": 0.1,
+   "imgsz": 640
+  },
+  "rollback version": "v4"
+ },
+ "data version": {
+  "splits": {
+   "test": "60f78d68c61d2c2f0b92e8c428925eaa5910f8a513e63879c6f84c043364752f",
+   "train": "22f7b6365f543493f7581d6d3fb85840c05bdd9b52cac77c104c8e9fb9fec0d8",
+   "train_extra": "7f31367794a0b2f6dee9327a833ad273b6ab8d4023576c1fe67a4b392072d4e6",
+   "train_extra2": "7b44bd24bd729a0844b0171abbb75cace02b6c8d420bbe23d6f8b9a7bd9bd13c",
+   "train_negatives": "b6983d1171a2c9b89b0780b05e203dfdb44078a327b8caf2d3277dbb2057a552",
+   "train_negatives2": "8521826938e2b934a73f91732296410161efedb38be3eb3195cfd7205ac4547b",
+   "train_negatives2x5": "d7758a6d7633c3c15339e2a48225d9ecac0ff11ada10c5b5ce2bada79411b399",
+   "val": "f2d3a22d7d05640baf402d34fd12de5ed2bf45377f3b1268ccc6aaa19d34817b",
+   "val_extra": "c57d4c1c56ef447c09c8030221c811243af5fff0620455978a73c72651218305"
+  },
+  "model data fingerprints": {
+   "v1": "68c517776a4490034592f3ec46876d59fd01baff55cafe3830faca27f4a78b1d",
+   "v2": "bd5f60f17c1aa7401a77e82fcb92ad8d517aa7f9bb614ac472b1bd7bc5c0cc4e",
+   "v3": "9f6648a6fa5d29471b78677793d86e19e9c32cc6d8c659c7fe6bfce6ebbb55cc",
+   "v4": "bd645e3152fd5525ce9303b6a338c44370ab68d274448cd4dd19160d06bdbfdc",
+   "v5": "0ee019bba8cb029229524e52a19376372c04897b9b3bcc04d18a946f0fcd6120"
+  },
+  "overlap check passed": true,
+  "sealed set": {
+   "pictures": 7650,
+   "job seeds": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "fingerprint (sha256 of the csv)": "60fad953448ac77c581cbbd3453c07bd79712058d73bccccace11f24576965d5",
+   "overlap check": {
+    "pictures also in data/hands": 0,
+    "job seeds used before (jobs 0 to 19, or any data/hands split)": [],
+    "pass": true
+   }
+  },
+  "sealed job recordings (sha256)": {
+   "seed20.npz": "403aee940fb2ecac2e792a08fad75784d7b17e058795add5003d67b633a60e5e",
+   "seed21.npz": "cb7e3210528e566293c216e82592d1a8587ea8e20666cc2b03fbc5d02dfd2547",
+   "seed22.npz": "84422a619204b1affa07354535ba13af8bab7390d7a61e35067f923aaa6e59cc",
+   "seed23.npz": "3cd40b04ea17c5967d90dcb49c986bd8951c521757d102ac37ef6c90c8f13a33",
+   "seed24.npz": "755f682226265694f2a87e11c6762dcf51e412cbbb856277512a8564fb558546",
+   "seed25.npz": "9ef5da3f5e5801f65d419346bb2777e86a5eca525084f5fd10df6d6427eaa771",
+   "seed26.npz": "c14e38b6de68f29e525d86195887361cd35a612bf5b373cb431e6f0e4d0f6887",
+   "seed27.npz": "4a48eb69196e40ebeefc373b871112a4595fac671c2f0e68c0c38af0fe8004da",
+   "seed28.npz": "e21d64e70b637b81eef1b5721bc00d8ee518defae49ad925335b0d3f7800c24c",
+   "seed29.npz": "eac268d9aed5b4c25ee4ecbe92e00c54642e7b43448e73ea2232f75962f71d2d",
+   "seed30.npz": "e2692acf0e8441d30aae65d8c9b99a96464d820fc288ca93e4562188a588ac27",
+   "seed31.npz": "a0b942ad3d538954037226922a3f0e31ec86854736baf7e89be89f2dcc778532"
+  }
+ },
+ "sha256": {
+  "procedure scripts": {
+   "record_jobs.py": "6b24a320da03150ca40f9ae02fe0da840de41119abd98670423729c5574d232f",
+   "render.py": "341f31041c79c80a4e1020eec71cbd7148a24ac66ff611c0f484f77c3190970c",
+   "cameras.py": "d5c6a9aa51ac49104f50a0dd6dd26f26182e905856c0f7e8b8219ae2ac81d309",
+   "scene_plus.py": "aeba5c71e9f5aa46d758a4b57fb660ab607862c37e06380bcca4e3ae58768d9e",
+   "hand.py": "611c07162ce264c8e8a173f765b5af7604713545dc251dc92e3f60e25b410e5c",
+   "dataset.py": "25f70e3c97ce9a5ffd679860b2f7a4c093af3bd826967db9b05754a45508fffd",
+   "data_manifest.py": "db9d8366197526e03156d90d14ab7825efe617479c29363c29b6d1041a55ea37",
+   "train_yolo.py": "d4d2e0f6f25190c677852b5405aeccd6510f1d752a68b0e3d0c467f89c8ad9a0",
+   "evaluate.py": "b9c18031978006215cb781084b1cdaf910a10f7ec7477abf5938514d8fafdc99",
+   "nobody_scan.py": "a66bc8692587d4713935e268c4af33e6a702daad4cbccc41f59e669db45f5b44",
+   "release_check.py": "cb96efd86124ba0e0d734ea6026ef462460c7bd054efc4ac85f0baab78ca63e3",
+   "run_guarded.py": "6cebba8974a6719e5f1f1d1afdd7089ddef0b92f2a1a9ce263c1fd71f06012ee",
+   "compare_runs.py": "814c8af6009e5fdaae68cf616b2453884712e6925b6eff6d5de38d367e48f2a0",
+   "provenance.py": "3fa1c31c45a5af13f102a539c85ef8d9cc7b9ffc66ebd8839e2dca91c324e29d"
+  },
+  "safety code under test": {
+   "detector.py": "4d5b1fc7c9dab9c7e9f6a514030af15a403d325ba3683970691bd6ca2721fbcd",
+   "box_zone.py": "a67dc604b410d0903fcc991cd66fa4d907f1c4b3801c4bbcb7ef43322dc295ad",
+   "zones.py": "7f126d83df969bad769633776c8d7f667f7bc5388b5265a916ff4ed285caa261",
+   "ssm.py": "6a2837977f82a6e50a318c33e1d39f4c67e1079d798ed7ab82e6d18a95a25977",
+   "guard.py": "9500e3841a4fb5ec6d7bc56d75ac0cb915627721ad7aab2435fd259915b5cbea",
+   "sensing.py": "f59e8816ccb5386e8577c6119e85ee89325e6b81f18306f7bbebbf65626466d3",
+   "safety_log.py": "3f1f5072aeaa67cc8c8822ec25b6138a58bfc9587b3f9ad04b7c6abe0de3be40",
+   "registry.py": "b8fe2e728ecf370b2982253706167719adbe469d8f6a12aa66e7b7d703f249c1",
+   "keys.py": "bce7fcf74b466ad52e3f13f0e995763557a0b0d51b59cf4950ad6e86d2951fc4"
+  },
+  "test plan": {
+   "docs/3-testing/3.1-test-plan.md": "6b7fe4744a0b6332149a3e3b90e3093e1d356973a0438f0f0b45ee24771e1d8c"
+  },
+  "data records": {
+   "manifests/index.json": "8a7ee05df4311200806981e2fb997fddb2d222a0d0ecbefea609f32123378fa9",
+   "manifests/sealed/sealed.json": "fcd32982eea663043f97d83e3af40d8564bb9528e8e7dbc9bd2ed1ba8916968a"
+  }
+ },
+ "settings": {
+  "threshold choice (evaluate.py)": {
+   "thresholds tried": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5
+   ],
+   "max false alarms on validation": 0.1,
+   "clear false-alarm cap": "current version's test rate + 0.005",
+   "validation splits": [
+    "val",
+    "val_extra"
+   ],
+   "tie-break": "fewest misses on validation; ties -> lowest threshold",
+   "model under test (--version)": "threshold and picture size from the signed registry",
+   "stop-zone hands needed to claim a condition": 299,
+   "job-cluster bootstrap": {
+    "resamples": 10000,
+    "rng seed": 20261204
+   }
+  },
+  "release rules (release_check.py)": {
+   "rule 3 slack (false alarms when clear)": 0.01,
+   "rule 4 slack (misses per condition)": 1,
+   "rule 6 paired exact test, one-sided alpha": 0.05,
+   "rules": "1 no more missed stop-zone hands; 2 no more missed hands in any zone; 3 false alarms when clear at most 1 point higher; 4 at most 1 more miss in any condition; 5 no more false alarms with nobody there; 6 paired exact test (McNemar) on stop-zone hands, no significant loss at 95%"
+  },
+  "nobody there (nobody_scan.py)": {
+   "snapshots": "every 2nd recorded snapshot (0.5 s apart), one lighting level each",
+   "random numbers": "numpy default_rng([7, job seed]) per job",
+   "job-cluster bootstrap": {
+    "resamples": 10000,
+    "rng seed": 2026
+   }
+  },
+  "separation distances (ssm.py)": {
+   "v_hand m/s": 2.0,
+   "T_r s": 0.2,
+   "T_s full s": 0.35,
+   "T_s reduced s": 0.125,
+   "C m": 0.03,
+   "Z_d m": 0.02,
+   "Z_r m": 0.01,
+   "v_robot full m/s": 1.375,
+   "v_robot reduced m/s": 0.3438,
+   "robot radius m": 0.08,
+   "payload radius m": 0.13,
+   "S full m": 1.9163,
+   "S reduced m": 0.8217,
+   "warning m": 2.1162
+  },
+  "guard (guard.py)": {
+   "reduced speed": 0.25,
+   "controlled-stop ramp s": 0.3,
+   "slow-down ramp s": 0.4,
+   "clear before resuming s": 1.0,
+   "frames per s": 10.0,
+   "latency s": 0.1,
+   "max frame age s": 0.15,
+   "frozen frames": 3,
+   "detector budget s": 0.25,
+   "measured-speed margin": 1.25,
+   "joint speed limits rad/s": [
+    1.6,
+    1.6,
+    1.6,
+    1.6,
+    1.6,
+    4.0
+   ],
+   "tool speed limit m/s": 1.1
+  }
+ },
+ "pass criteria": {
+  "picture level (P2-5)": "missed stop-zone hands <= 1% per picture, one-sided 95% Clopper-Pearson upper bound, over the whole ODD, on the sealed set; every condition reported with its own count and bound; the job-cluster bootstrap is reported next to it",
+  "per condition (section 4.3)": "a condition is claimed only with at least 299 stop-zone hands; a claimed condition whose point estimate is above 1% is a finding even if its bound overlaps. Conditions under 299 on the sealed set are reported without a claim: partly hidden hands (97) and hands with under 12 pixels showing (3, a camera limit)",
+  "nobody there (P2-6)": "false alarms with nobody present: one-sided 95% upper bound <= 0.2% per picture (proposed), and no more than v4 on the same pictures (release rule 5); the longest run of consecutive alarm snapshots is reported (a pose that could hold the arm for good)",
+  "closed loop (P2-7)": "0 reach-level failures in at least 299 reaches inside S with the robot moving: (a) contact with the robot moving faster than 10 mm/s, or (b) the hand inside S while the robot moves with no stop command within T_r = 0.2 s. Hands first seen already inside S are reported apart and, as the plan says, fail P2-7 while they occur (known weakness 3: the camera's view at the bench edge)",
+  "update test (P2-8)": "release rules 1 to 6 of release_check.py, v4 and v5 on the same sealed pictures; rule 6 is the paired exact test (McNemar) on stop-zone hands, no significant loss at 95%",
+  "one shot (section 4.4)": "the model under test is measured once on the sealed set; a later version needs a newly made sealed set or the notified body's agreement"
+ },
+ "deviations so far": [
+  "The threshold procedure changed on 30 Nov 2026 after v3 had been measured on the test set (ties go to the lowest threshold; validation grew to val + val_extra; a cap on clear false alarms). It was recorded in results/v4_procedure.json before v4 was trained, but committed to git only on 1 Dec (9a1f834).",
+  "release_check.py and nobody_scan.py differ from the SHA-256 in results/v4_procedure.json: on 2 Dec a path in their comments changed (docs/integration.md -> docs/details/integration.md). The code is unchanged (git diff 9a1f834 321c1f5).",
+  "The 3,000-picture test split (jobs 4 to 7) was used to measure v1 to v5 and to choose between them, so it is not sealed. The sealed set comes from 12 new job seeds; seeds 8 to 19 are excluded because the v4 and v5 nobody-there runs used them.",
+  "v5 was released by a documented deviation from release rule 1 (3 missed stop-zone hands against v4's 2; the extra one is a hand under the arm with 1 pixel showing): docs/details/detector-results.md.",
+  "Two ODD conditions have fewer than 299 stop-zone hands on the sealed set and are not claimed: partly hidden hands (97) and hands with under 12 pixels showing (3). Decided 4 Dec 2026: no more pictures are made for this phase."
+ ],
+ "changes since procedure_v1": [
+  "provenance.py (new): the file lists, the git commit and code fingerprints written into every result; --procedure makes each final-test script refuse to run if anything listed changed since this record",
+  "evaluate.py: --split sealed; --version (model and threshold from the signed registry); per-picture results; results by job and a job-cluster bootstrap; per-condition claim only at 299+ stop-zone hands (item 4)",
+  "nobody_scan.py: --sealed, --workers (random numbers per job), --also (a second version on the same frames), results by job, longest alarm run, job-cluster bootstrap",
+  "compare_runs.py: reaches inside S with the robot moving, stop-command delay, separation violations, reach-level failures with their bound, --total over several passes (item 4)",
+  "release_check.py: rule 6, a paired exact test (McNemar) on stop-zone hands (item 6)",
+  "run_guarded.py: provenance in every run and row; --procedure",
+  "the signed record now also holds the sealed set's fingerprint and the SHA-256 of jobs 20 to 31's recordings"
+ ],
+ "final test, in this order (each run once)": [
+  "pixi run python data_manifest.py --check",
+  "pixi run python evaluate.py --version v5 --split sealed --name sealed_v5 --current results/evaluation_v4.json --procedure results/procedure_v2.json",
+  "pixi run python evaluate.py --version v4 --split sealed --name sealed_v4 --procedure results/procedure_v2.json",
+  "pixi run python nobody_scan.py --version v5 --also v4 --sealed --workers 4 --name sealed_v5 --procedure results/procedure_v2.json",
+  "pixi run python release_check.py results/evaluation_sealed_v4.json results/evaluation_sealed_v5.json --nobody results/nobody_sealed_v5__v4.json results/nobody_sealed_v5.json --out results/release_sealed_v5.json",
+  "pixi run python run_guarded.py --hand person --detector yolo --version v5 --seeds 20 21 22 23 24 25 26 27 28 29 30 31 --workers 4 --rng 1 --name sealed_person_v5_r1 --procedure results/procedure_v2.json",
+  "then passes with --rng 2, 3, ... (names sealed_person_v5_r2, ...) until the reaches inside S with the robot moving reach 299, at most 6 passes",
+  "pixi run python compare_runs.py sealed_person_v5_r1 [sealed_person_v5_r2 ...] --total --out results/sealed_closed_loop.json"
+ ],
+ "signature": "95c8316c6b30f1b0c1ed9a2cda94f73c353f713b7d39a7c5b37b70beed5dd13d"
+}
