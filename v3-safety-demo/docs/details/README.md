@@ -14,6 +14,7 @@ summarises.
 | [safety-layer.md](safety-layer.md) | [2.4 Safety layer](../2-solution/2.4-safety-layer.md) | the guard, the watchdog, the normal layer, the log, the registry; the limits set; first results |
 | [separation.md](separation.md) | [2.5 Stop distance](../2-solution/2.5-separation-and-floor-scanner.md) | the stop-distance formula term by term, the robot's outline, the gentle stop, the floor scanner, runs |
 | [integration.md](integration.md) | [2.6 Whole system](../2-solution/2.6-whole-system-runs.md) | joining the two tracks, measuring contact, the gripper lock-up, the camera fault |
+| [log-retention.md](log-retention.md) | [3.1 Test plan](../3-testing/3.1-test-plan.md) (P3-4, P3-5) | keeping the safety log a year and the version trace five years: size, storage, export, who |
 | [progress-log.md](progress-log.md) | [0. Where we are](../0-where-we-are.md) | the day-by-day status notes of 30 November and 1 December |
 
 Pictures used by these pages are in [`../figures/`](../figures/).

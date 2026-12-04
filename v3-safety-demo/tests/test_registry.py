@@ -135,3 +135,120 @@ def test_load_passes_the_approved_settings(tmp_path):
 
     load(model, reg, SafetyLog(), build)
     assert got == {"threshold": 0.3}
+
+
+# --- who and when (P3-5) ------------------------------------------------------------------------------------
+
+
+def test_every_action_says_who_and_when_and_survives_a_restart(files, monkeypatch):
+    from datetime import UTC, datetime
+
+    import keys
+
+    d, v1, v2 = files
+    key = b"t" * 32
+    monkeypatch.setenv("SAFETY_OPERATOR", "env operator")
+    reg = Registry(d / "registry.json", key=key)
+    reg.approve(v1, "v1", note="first", by="Ann")
+    reg.approve(v2, "v2", by="Ann")
+    reg.activate("v1", by="Bo")
+    reg.activate("v2")  # no name given: from the environment
+    reg.rollback(by="Cy")
+    reg.revoke("v2", by="Cy")
+    with pytest.raises(UnapprovedModel):
+        reg.activate("v2", by="Dee")  # refused: revoked
+    again = Registry(d / "registry.json", key=key)  # the restart: read back, signature checked
+    trace = again.trace
+    assert [(e["action"], e["version"], e["by"]) for e in trace] == [
+        ("approve", "v1", "Ann"),
+        ("approve", "v2", "Ann"),
+        ("activate", "v1", "Bo"),
+        ("activate", "v2", "env operator"),
+        ("rollback", "v1", "Cy"),
+        ("revoke", "v2", "Cy"),
+        ("activate", "v2", "Dee"),
+    ]
+    assert "revoked" not in trace[0] and "not an approved model" in trace[-1]["refused"]
+    assert trace[0]["sha256"] == fingerprint_file(v1) and trace[4]["replaced"] == "v2"
+    for e in trace:
+        assert abs((datetime.now(UTC) - datetime.fromisoformat(e["at"])).total_seconds()) < 60
+    assert keys.same(again.data["signature"], reg.data["signature"])
+
+
+def test_the_trace_cannot_be_edited_without_the_key(files):
+    import json as _json
+
+    from registry import RegistryTampered
+
+    d, v1, _ = files
+    key = b"t" * 32
+    reg = Registry(d / "registry.json", key=key)
+    reg.approve(v1, "v1", by="Ann")
+    data = _json.loads((d / "registry.json").read_text())
+    data["trace"][0]["by"] = "someone else"
+    (d / "registry.json").write_text(_json.dumps(data))
+    with pytest.raises(RegistryTampered):
+        Registry(d / "registry.json", key=key)
+
+
+def test_refused_approvals_and_rollbacks_are_in_the_trace(files):
+    d, v1, _ = files
+    reg = Registry(d / "registry.json")
+    reg.approve(v1, "v1", by="Ann")
+    with pytest.raises(ValueError):
+        reg.approve(v1, "v1", by="Bo")
+    reg.activate("v1", by="Ann")
+    with pytest.raises(UnapprovedModel):
+        reg.rollback(by="Bo")
+    with pytest.raises(KeyError):
+        reg.revoke("v9", by="Bo")
+    refused = [(e["action"], e["by"]) for e in Registry(d / "registry.json").trace if "refused" in e]
+    assert refused == [("approve", "Bo"), ("rollback", "Bo"), ("revoke", "Bo")]
+
+
+def test_operator_name_comes_from_the_argument_the_environment_or_the_login(monkeypatch):
+    import getpass
+
+    from registry import operator
+
+    monkeypatch.setenv("SAFETY_OPERATOR", "  Env   Op ")
+    assert operator("Given") == "Given"
+    assert operator() == "Env Op"
+    monkeypatch.delenv("SAFETY_OPERATOR")
+    assert operator() == getpass.getuser()
+
+
+def test_an_old_registry_still_loads_and_its_first_change_starts_the_trace(files):
+    import json as _json
+
+    import keys
+    from registry import _canonical
+
+    d, v1, v2 = files
+    key = b"t" * 32
+    old = {
+        "models": {"v1": {"version": "v1", "file": v1.name, "sha256": fingerprint_file(v1), "bytes": 11}},
+        "active": "v1",
+        "history": ["v1"],
+    }
+    old["signature"] = keys.sign(key, _canonical(old))  # as written before the trace existed
+    (d / "registry.json").write_text(_json.dumps(old))
+    reg = Registry(d / "registry.json", key=key)
+    assert reg.active == "v1" and reg.trace == [] and reg.read_active(d)[0] == b"weights one"
+    reg.approve(v2, "v2", by="Ann")
+    trace = Registry(d / "registry.json", key=key).trace
+    assert [e["action"] for e in trace] == ["trace started", "approve"]
+    assert "['v1']" in trace[0]["note"]
+
+
+def test_trace_entries_past_five_years_are_listed(files):
+    from datetime import UTC, datetime, timedelta
+
+    from safety_log import TRACE_KEEP_DAYS
+
+    d, v1, _ = files
+    reg = Registry(d / "registry.json")
+    reg.approve(v1, "v1", by="Ann")
+    assert reg.trace_older_than(TRACE_KEEP_DAYS) == []
+    later = datetime.now(UTC) + timedelta(days=TRACE_KEEP_DAYS + 1)
+    assert [e["action"] for e in reg.trace_older_than(TRACE_KEEP_DAYS, now=later)] == ["approve"]
