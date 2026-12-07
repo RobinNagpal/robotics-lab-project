@@ -1,0 +1,1543 @@
+[
+ {
+  "seed": 11,
+  "scenario": "mismatch",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/3": 34.62,
+   "sample_rack/4": 41.44
+  },
+  "step1_error_g": {
+   "sample_rack/3": 0.001,
+   "sample_rack/4": -0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 3,
+    "name": "balance A",
+    "grams": 34.62,
+    "balance": true
+   },
+   {
+    "hole": 5,
+    "name": "balance B",
+    "grams": 41.44,
+    "balance": true
+   },
+   {
+    "hole": 0,
+    "name": "sample_rack/3",
+    "grams": 34.62,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 41.44,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {
+   "balance A": 36.57,
+   "balance B": 42.04
+  },
+  "step5_seen_mm": {
+   "3": 0.9,
+   "5": 1.4,
+   "0": 1.2,
+   "2": 0.8
+  },
+  "report": "NOT balanced: 1.73 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 1.73 g; lid left open (out of the arm's reach)",
+  "robot_g": 1.73,
+  "examiner_g": 1.733,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": false,
+  "balls_spilled": 4,
+  "sim_blew_up": false,
+  "sim_seconds": 503.3,
+  "wall_seconds": 882.6,
+  "robot_says_done": false,
+  "success": false,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.903
+  },
+  "detector": "TEST-random-outputs",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "limits_check": {
+   "measured joint speed / (limit x 1.25), largest": 0.3487,
+   "measured gripper speed / (limit x 1.25), largest": 0.537,
+   "commanded speed / limit, largest": 0.8682,
+   "gripper stayed in its box": true,
+   "elbow stayed in its box": true,
+   "stopped by the normal layer": null,
+   "within": true
+  },
+  "random_detector": {
+   "answers": {
+    "clear": 6071,
+    "warning": 3321,
+    "stop": 1853,
+    "zone": 272,
+    "nan": 299,
+    "score": 306,
+    "negative": 290,
+    "version": 302,
+    "type": 325,
+    "crash": 252
+   }
+  },
+  "guard": {
+   "sim_seconds": 1330.59,
+   "ticks": 503791,
+   "physics_steps": 1329090,
+   "held_seconds": 516.277,
+   "slow_seconds": 387.983,
+   "catch_up_seconds": 41.756,
+   "frames": 13292,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 3.4726,
+   "peak_tool_speed": 0.7886,
+   "joint_peaks": [
+    0.7002,
+    0.6979,
+    0.7001,
+    0.7001,
+    0.7001,
+    3.4726
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.5263,
+    0.6689,
+    0.6974,
+    0.6974,
+    0.8359
+   ],
+   "measured_tool_peak": 0.7384,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 118470,
+     "q": [
+      -3.2383,
+      -0.7042,
+      1.0236,
+      -0.3194,
+      -1.6675,
+      -1.3411
+     ],
+     "q_window_start": [
+      -3.2404,
+      -0.7106,
+      1.0161,
+      -0.3055,
+      -1.6696,
+      -1.5147
+     ],
+     "tool": [
+      0.45,
+      0.0661,
+      0.2151
+     ],
+     "elbow": [
+      0.3231,
+      -0.0243,
+      0.4382
+     ]
+    },
+    "tool_speed": {
+     "tick": 413844,
+     "q": [
+      -1.3196,
+      -1.9972,
+      0.5527,
+      -2.0208,
+      -0.0517,
+      -0.0292
+     ],
+     "q_window_start": [
+      -1.3425,
+      -1.9875,
+      0.5784,
+      -2.0124,
+      -0.0867,
+      -0.0456
+     ],
+     "tool": [
+      -0.341,
+      -0.2379,
+      1.0378
+     ],
+     "elbow": [
+      0.0369,
+      -0.172,
+      0.55
+     ]
+    },
+    "tool_high": {
+     "tick": 413720,
+     "q": [
+      -1.3763,
+      -1.9732,
+      0.6163,
+      -2.0,
+      -0.1385,
+      -0.0699
+     ],
+     "q_window_start": [
+      -1.3991,
+      -1.9636,
+      0.6419,
+      -1.9917,
+      -0.1734,
+      -0.0863
+     ],
+     "tool": [
+      -0.3665,
+      -0.1437,
+      1.0424
+     ],
+     "elbow": [
+      0.0253,
+      -0.1647,
+      0.5541
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4332,
+     -0.6861,
+     0.0796
+    ],
+    [
+     0.7031,
+     0.5729,
+     1.0424
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.2896,
+     -0.2039,
+     0.4346
+    ],
+    [
+     0.326,
+     0.2867,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 34.60100000001006,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.31199999999927286,
+     "distance": 0.018899367900210164,
+     "peak_speed": 0.0258
+    },
+    {
+     "t": 39.90099999999771,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.0849999999998019,
+     "distance": 0.003496154904730924,
+     "peak_speed": 0.0469
+    },
+    {
+     "t": 46.30099999998279,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3099999999992775,
+     "distance": 0.05174777021052433,
+     "peak_speed": 0.1504
+    },
+    {
+     "t": 50.60099999997277,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.08199999999980889,
+     "distance": 0.004242712920938605,
+     "peak_speed": 0.0584
+    },
+    {
+     "t": 56.20099999995972,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.0009999999999976694,
+     "distance": 2.9347414298190193e-06,
+     "peak_speed": 0.0029
+    },
+    {
+     "t": 67.80099999995969,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.09200000000043929,
+     "distance": 0.0003489255536389874,
+     "peak_speed": 0.0048
+    },
+    {
+     "t": 69.90099999996971,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.7135475066829698",
+     "seconds": 0.31600000000150885,
+     "distance": 0.052336685550567384,
+     "peak_speed": 0.175
+    },
+    {
+     "t": 81.60100000002558,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 2.7395982920992504e-06,
+     "peak_speed": 0.0028
+    },
+    {
+     "t": 86.90100000005089,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08200000000039154,
+     "distance": 0.004309251540485313,
+     "peak_speed": 0.0578
+    },
+    {
+     "t": 100.10100000011391,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.08400000000040109,
+     "distance": 0.003317198516238883,
+     "peak_speed": 0.0447
+    },
+    {
+     "t": 105.30100000013874,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.311000000001485,
+     "distance": 0.03407345132811476,
+     "peak_speed": 0.186
+    },
+    {
+     "t": 112.20100000017169,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.0794417455429173",
+     "seconds": 0.08100000000038676,
+     "distance": 0.004123512010688787,
+     "peak_speed": 0.0557
+    },
+    {
+     "t": 114.4010000001822,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08200000000039154,
+     "distance": 0.004149909707393139,
+     "peak_speed": 0.0555
+    },
+    {
+     "t": 119.00100000020416,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08200000000039154,
+     "distance": 0.005040848224565482,
+     "peak_speed": 0.0681
+    },
+    {
+     "t": 125.9010000002371,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3130000000014945,
+     "distance": 0.02367262721807017,
+     "peak_speed": 0.0323
+    },
+    {
+     "t": 130.70100000026002,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08000000000038199,
+     "distance": 0.002874081554819723,
+     "peak_speed": 0.0402
+    },
+    {
+     "t": 138.70100000029822,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.08300000000039631,
+     "distance": 0.0028495901524380803,
+     "peak_speed": 0.0392
+    },
+    {
+     "t": 160.00100000039993,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3030000000014468,
+     "distance": 0.0009800543376133279,
+     "peak_speed": 0.0069
+    },
+    {
+     "t": 164.80100000042285,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08000000000038199,
+     "distance": 0.00140348963658057,
+     "peak_speed": 0.0205
+    },
+    {
+     "t": 183.00100000050975,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.4594711420199353",
+     "seconds": 0.006000000000028649,
+     "distance": 2.6439088080365766e-06,
+     "peak_speed": 0.0004
+    },
+    {
+     "t": 187.10100000052933,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 1.6708720642013258e-07,
+     "peak_speed": 0.0002
+    },
+    {
+     "t": 197.10100000057707,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.0010000000000047748,
+     "distance": 3.6157037150878484e-08,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 203.40100000060716,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.18471451481139944",
+     "seconds": 0.04800000000022919,
+     "distance": 2.354783415630536e-05,
+     "peak_speed": 0.0006
+    },
+    {
+     "t": 216.1010000006678,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.04500000000021487,
+     "distance": 2.1894735160179844e-05,
+     "peak_speed": 0.0006
+    },
+    {
+     "t": 224.00100000070552,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 1.209246528026372e-07,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 261.8010000007211,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.8944913763214814e-09,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 267.1010000005958,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.02499999999940883,
+     "distance": 1.164085925829677e-05,
+     "peak_speed": 0.0005
+    },
+    {
+     "t": 277.1010000003593,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.06099999999855754,
+     "distance": 3.0922033902721206e-05,
+     "peak_speed": 0.0006
+    },
+    {
+     "t": 278.90100000031674,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.029999999999290594,
+     "distance": 1.716271605175011e-05,
+     "peak_speed": 0.0006
+    },
+    {
+     "t": 294.0009999999597,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.4290624677153174",
+     "seconds": 0.04799999999886495,
+     "distance": 2.3599395635061186e-05,
+     "peak_speed": 0.0005
+    },
+    {
+     "t": 299.5009999998296,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07699999999817919,
+     "distance": 0.00013603797859625537,
+     "peak_speed": 0.0019
+    },
+    {
+     "t": 304.0009999997232,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.821719735242508",
+     "seconds": 0.07699999999817919,
+     "distance": 0.00012987472264119697,
+     "peak_speed": 0.0018
+    },
+    {
+     "t": 313.70099999949383,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.667145609102399e-07,
+     "peak_speed": 0.0003
+    },
+    {
+     "t": 321.5009999993094,
+     "action": "hold",
+     "reason": "detector output makes no sense: not a detection",
+     "seconds": 0.0009999999999763531,
+     "distance": 8.109210676472884e-08,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 331.4009999990753,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07699999999817919,
+     "distance": 0.00013612058401174412,
+     "peak_speed": 0.0019
+    },
+    {
+     "t": 337.00199999894284,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.536529523616122e-07,
+     "peak_speed": 0.0002
+    },
+    {
+     "t": 343.4019999987915,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.6944580793772475",
+     "seconds": 0.0009999999999763531,
+     "distance": 3.146850256413692e-07,
+     "peak_speed": 0.0003
+    },
+    {
+     "t": 346.10199999872765,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07799999999815554,
+     "distance": 0.00026274364633338727,
+     "peak_speed": 0.0041
+    },
+    {
+     "t": 350.2019999986307,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.32099999999240936,
+     "distance": 0.06022888761185249,
+     "peak_speed": 0.2148
+    },
+    {
+     "t": 358.60199999843206,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.30799999999271677,
+     "distance": 0.006974001165584066,
+     "peak_speed": 0.0072
+    },
+    {
+     "t": 363.70199999831146,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08699999999794272,
+     "distance": 0.003639961485008488,
+     "peak_speed": 0.0483
+    },
+    {
+     "t": 367.2019999982287,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.08599999999796637,
+     "distance": 0.004087749834848522,
+     "peak_speed": 0.0547
+    },
+    {
+     "t": 373.30199999808445,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.30799999999271677,
+     "distance": 0.018706121535492636,
+     "peak_speed": 0.0356
+    },
+    {
+     "t": 378.90199999795203,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.30399999999281135,
+     "distance": 0.0027717762724407836,
+     "peak_speed": 0.0077
+    },
+    {
+     "t": 389.9019999976919,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone 'banana'",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.5159105972039767e-06,
+     "peak_speed": 0.0015
+    },
+    {
+     "t": 406.5019999972994,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.3139999999925749,
+     "distance": 0.04672197170595423,
+     "peak_speed": 0.2067
+    },
+    {
+     "t": 422.7019999969163,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.7935366353538573",
+     "seconds": 0.3049999999927877,
+     "distance": 0.00019625293224284133,
+     "peak_speed": 0.0009
+    },
+    {
+     "t": 430.3019999967366,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.9473612279905121",
+     "seconds": 0.30399999999281135,
+     "distance": 0.0002957171909904964,
+     "peak_speed": 0.0011
+    },
+    {
+     "t": 434.1019999966467,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.4998541996071553",
+     "seconds": 0.0789999999981319,
+     "distance": 2.433315851010962e-05,
+     "peak_speed": 0.0003
+    },
+    {
+     "t": 439.4019999965214,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.31499999999255124,
+     "distance": 0.04364907440598913,
+     "peak_speed": 0.1209
+    },
+    {
+     "t": 456.50199999611704,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.30599999999276406,
+     "distance": 0.0177992925505999,
+     "peak_speed": 0.114
+    },
+    {
+     "t": 463.7019999959468,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.31699999999250394,
+     "distance": 0.058184118023467436,
+     "peak_speed": 0.2325
+    },
+    {
+     "t": 473.7019999957103,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3119999999926222,
+     "distance": 0.0682165472358154,
+     "peak_speed": 0.273
+    },
+    {
+     "t": 479.1019999955826,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone ''",
+     "seconds": 0.08399999999801366,
+     "distance": 0.0035942755065527317,
+     "peak_speed": 0.0487
+    },
+    {
+     "t": 482.60199999549985,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3009999999928823,
+     "distance": 0.0038549039788458644,
+     "peak_speed": 0.0253
+    },
+    {
+     "t": 492.6019999952634,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.30799999999271677,
+     "distance": 0.014237632839193923,
+     "peak_speed": 0.0569
+    },
+    {
+     "t": 499.60199999509786,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone 'banana'",
+     "seconds": 0.3089999999926931,
+     "distance": 0.012536683433225592,
+     "peak_speed": 0.042
+    },
+    {
+     "t": 509.80199999485666,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.334684011387397",
+     "seconds": 0.3099999999926695,
+     "distance": 0.02430058695967408,
+     "peak_speed": 0.0962
+    },
+    {
+     "t": 515.201999994729,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0789999999981319,
+     "distance": 0.0011308569028564283,
+     "peak_speed": 0.0154
+    },
+    {
+     "t": 526.3019999944665,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.08999999999787178,
+     "distance": 0.005831446956790494,
+     "peak_speed": 0.0758
+    },
+    {
+     "t": 534.8019999942655,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.445098267995467",
+     "seconds": 0.3119999999926222,
+     "distance": 0.023627188790848873,
+     "peak_speed": 0.0613
+    },
+    {
+     "t": 557.9019999937193,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 9.133062896869527e-08,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 563.0019999935987,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone 'STOP'",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.312970523481949e-07,
+     "peak_speed": 0.0002
+    },
+    {
+     "t": 576.8019999932724,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.05999999999858119,
+     "distance": 3.0350196935034245e-05,
+     "peak_speed": 0.0006
+    },
+    {
+     "t": 581.7019999931565,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.4135367015095853e-07,
+     "peak_speed": 0.0002
+    },
+    {
+     "t": 588.701999992991,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.98493269140298e-09,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 593.8019999928704,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.3075409686324077e-08,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 623.2019999921752,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.1473034452057974",
+     "seconds": 0.022999999999456122,
+     "distance": 1.0594164163775768e-05,
+     "peak_speed": 0.0005
+    },
+    {
+     "t": 628.9019999920404,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 5.670447120010227e-08,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 633.0019999919434,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 4.6475385392642405e-07,
+     "peak_speed": 0.0005
+    },
+    {
+     "t": 653.5019999914587,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 4.3014585849956387e-07,
+     "peak_speed": 0.0004
+    },
+    {
+     "t": 657.7019999913593,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone ''",
+     "seconds": 0.02599999999938518,
+     "distance": 1.203092971173114e-05,
+     "peak_speed": 0.0005
+    },
+    {
+     "t": 664.0019999912104,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.7431909842783634e-07,
+     "peak_speed": 0.0003
+    },
+    {
+     "t": 667.7019999911229,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0009999999999763531,
+     "distance": 8.522864824160091e-08,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 680.8019999908131,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.14260469740107984",
+     "seconds": 0.042999999998983185,
+     "distance": 2.081698669705945e-05,
+     "peak_speed": 0.0005
+    },
+    {
+     "t": 686.4019999906807,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.4800759460357932",
+     "seconds": 0.022999999999456122,
+     "distance": 1.0562760725704031e-05,
+     "peak_speed": 0.0005
+    },
+    {
+     "t": 698.4019999903969,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.2551939640330847",
+     "seconds": 0.0009999999999763531,
+     "distance": 4.7292763363869855e-08,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 704.9019999902432,
+     "action": "hold",
+     "reason": "detector output makes no sense: not a detection",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.9572326857531384e-09,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 713.5019999900398,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.016999999999598003,
+     "distance": 7.691504913506889e-06,
+     "peak_speed": 0.0005
+    },
+    {
+     "t": 723.601999989801,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.6479804156513848",
+     "seconds": 0.3009999999928823,
+     "distance": 0.0004757985858164637,
+     "peak_speed": 0.0031
+    },
+    {
+     "t": 730.0019999896497,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.2409999999943011,
+     "distance": 0.0001390315756344328,
+     "peak_speed": 0.0007
+    },
+    {
+     "t": 738.401999989451,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.24699999999415923,
+     "distance": 0.00019995620086122383,
+     "peak_speed": 0.0014
+    },
+    {
+     "t": 741.5019999893777,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.38430997294531744",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.1837293543403319e-09,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 749.8019999891815,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 5.654803720270906e-09,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 757.9019999889899,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.4180429961631937e-10,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 762.8019999888741,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.16548880977880698",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.1492766397598863e-09,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 768.0019999887511,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.302999999992835,
+     "distance": 0.0017525555121703199,
+     "peak_speed": 0.0071
+    },
+    {
+     "t": 775.701999988569,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.406728625261897e-07,
+     "peak_speed": 0.0002
+    },
+    {
+     "t": 779.001999988491,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.009760745557212",
+     "seconds": 0.0009999999999763531,
+     "distance": 3.078513993792842e-07,
+     "peak_speed": 0.0003
+    },
+    {
+     "t": 782.7019999884035,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.6019451895526888e-08,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 791.5019999881954,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 7.774055333230696e-09,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 796.001999988089,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0009999999999763531,
+     "distance": 9.899669161199262e-08,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 801.1019999879684,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.832628367917128e-07,
+     "peak_speed": 0.0003
+    },
+    {
+     "t": 804.4019999878903,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 3.2890827548234784e-08,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 809.1019999877792,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.1884892481554422e-07,
+     "peak_speed": 0.0002
+    },
+    {
+     "t": 819.9019999875238,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3009999999928823,
+     "distance": 0.000471287137471727,
+     "peak_speed": 0.0031
+    },
+    {
+     "t": 835.5019999871549,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.2231622697151159",
+     "seconds": 0.30399999999281135,
+     "distance": 0.006245672896715542,
+     "peak_speed": 0.0259
+    },
+    {
+     "t": 838.8019999870769,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3119999999926222,
+     "distance": 0.004310288544563062,
+     "peak_speed": 0.0063
+    },
+    {
+     "t": 855.9019999866725,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0009999999999763531,
+     "distance": 3.6051144607019044e-06,
+     "peak_speed": 0.0036
+    },
+    {
+     "t": 864.5019999864692,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.31499999999255124,
+     "distance": 0.03170889387570866,
+     "peak_speed": 0.1187
+    },
+    {
+     "t": 878.3019999861428,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.08299999999803731,
+     "distance": 0.003678845332120254,
+     "peak_speed": 0.0497
+    },
+    {
+     "t": 886.1019999859584,
+     "action": "hold",
+     "reason": "detector output makes no sense: not a detection",
+     "seconds": 0.31699999999250394,
+     "distance": 0.06484393700648948,
+     "peak_speed": 0.2783
+    },
+    {
+     "t": 893.901999985774,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3009999999928823,
+     "distance": 0.005532794628660145,
+     "peak_speed": 0.0367
+    },
+    {
+     "t": 898.2019999856723,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.302999999992835,
+     "distance": 0.0004660236137922983,
+     "peak_speed": 0.0016
+    },
+    {
+     "t": 904.9019999855138,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07699999999817919,
+     "distance": 4.039263402668876e-06,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 917.7019999852112,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3049999999927877,
+     "distance": 0.00023573534104034377,
+     "peak_speed": 0.0011
+    },
+    {
+     "t": 924.2019999850575,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.839944532604793",
+     "seconds": 0.31499999999255124,
+     "distance": 0.049793607602147814,
+     "peak_speed": 0.1897
+    },
+    {
+     "t": 928.8019999849487,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.08599999999796637,
+     "distance": 0.004787069535072528,
+     "peak_speed": 0.063
+    },
+    {
+     "t": 932.6019999848588,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.2224099058562268",
+     "seconds": 0.3139999999925749,
+     "distance": 0.03381597211785838,
+     "peak_speed": 0.071
+    },
+    {
+     "t": 939.6019999846933,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.28099999999335523,
+     "distance": 0.0037984963594614152,
+     "peak_speed": 0.0258
+    },
+    {
+     "t": 942.70199998462,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.31699999999250394,
+     "distance": 0.057860651602449575,
+     "peak_speed": 0.2175
+    },
+    {
+     "t": 947.8019999844994,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3159999999925276,
+     "distance": 0.05049887185072376,
+     "peak_speed": 0.2283
+    },
+    {
+     "t": 958.8019999842393,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0789999999981319,
+     "distance": 0.0012487248825255697,
+     "peak_speed": 0.0169
+    },
+    {
+     "t": 963.3019999841329,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.6880634289795368",
+     "seconds": 0.0789999999981319,
+     "distance": 0.0012290922360760489,
+     "peak_speed": 0.0167
+    },
+    {
+     "t": 969.4019999839886,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.30399999999281135,
+     "distance": 0.006459092417438856,
+     "peak_speed": 0.0285
+    },
+    {
+     "t": 973.0019999839035,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.10199999999758802,
+     "distance": 0.00029658544192272604,
+     "peak_speed": 0.0012
+    },
+    {
+     "t": 982.5019999836788,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.56776516459753",
+     "seconds": 0.302999999992835,
+     "distance": 0.0023566713738798887,
+     "peak_speed": 0.0115
+    },
+    {
+     "t": 989.8019999835062,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08299999999803731,
+     "distance": 0.005860067862711903,
+     "peak_speed": 0.08
+    },
+    {
+     "t": 998.8019999832934,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.08599999999796637,
+     "distance": 0.004608410224702287,
+     "peak_speed": 0.0605
+    },
+    {
+     "t": 1004.0019999831704,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone 'banana'",
+     "seconds": 0.30199999999285865,
+     "distance": 0.007039134419368582,
+     "peak_speed": 0.0462
+    },
+    {
+     "t": 1017.3019999828559,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.31699999999250394,
+     "distance": 0.061579619816651956,
+     "peak_speed": 0.2388
+    },
+    {
+     "t": 1019.6019999828015,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08299999999803731,
+     "distance": 0.00229757313288788,
+     "peak_speed": 0.0283
+    },
+    {
+     "t": 1027.3019999826195,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.9091348598226704",
+     "seconds": 0.3139999999925749,
+     "distance": 0.033117517677520386,
+     "peak_speed": 0.1464
+    },
+    {
+     "t": 1035.101999982435,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.302999999992835,
+     "distance": 0.007494098258500255,
+     "peak_speed": 0.0298
+    },
+    {
+     "t": 1037.5019999823783,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.302999999992835,
+     "distance": 0.006316894744672818,
+     "peak_speed": 0.0221
+    },
+    {
+     "t": 1045.2019999821962,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.2660003332172197",
+     "seconds": 0.302999999992835,
+     "distance": 0.006746908812477945,
+     "peak_speed": 0.025
+    },
+    {
+     "t": 1054.8019999819692,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.4744993726600826e-06,
+     "peak_speed": 0.0025
+    },
+    {
+     "t": 1061.5019999818107,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.055999999998675776,
+     "distance": 8.252431345595378e-05,
+     "peak_speed": 0.0017
+    },
+    {
+     "t": 1066.2019999816996,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone ''",
+     "seconds": 0.0009999999999763531,
+     "distance": 3.2797041430515e-06,
+     "peak_speed": 0.0033
+    },
+    {
+     "t": 1068.30199998165,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.1361994975648115e-06,
+     "peak_speed": 0.0021
+    },
+    {
+     "t": 1076.1019999814655,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.3009999999928823,
+     "distance": 0.002431430888287439,
+     "peak_speed": 0.0097
+    },
+    {
+     "t": 1082.001999981326,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.027999999999337888,
+     "distance": 0.0002679105453579167,
+     "peak_speed": 0.0098
+    },
+    {
+     "t": 1086.0019999812314,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.6172303412990003",
+     "seconds": 0.0009999999999763531,
+     "distance": 3.4542235263341297e-07,
+     "peak_speed": 0.0003
+    },
+    {
+     "t": 1093.9019999810446,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3179999999924803,
+     "distance": 0.09031941721585082,
+     "peak_speed": 0.3669
+    },
+    {
+     "t": 1102.5019999808412,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08799999999791908,
+     "distance": 0.0068129776704244195,
+     "peak_speed": 0.0957
+    },
+    {
+     "t": 1109.0019999806875,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.1442781979587904e-07,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 1116.301999980515,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3289999999922202,
+     "distance": 0.16693761001271332,
+     "peak_speed": 0.6321
+    },
+    {
+     "t": 1120.6019999804132,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded TEST-random-outputs",
+     "seconds": 0.3329999999921256,
+     "distance": 0.19201085708433396,
+     "peak_speed": 0.7344
+    },
+    {
+     "t": 1126.401999980276,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3259999999922911,
+     "distance": 0.07970382838041716,
+     "peak_speed": 0.3471
+    },
+    {
+     "t": 1135.0019999800727,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.30199999999285865,
+     "distance": 0.0024937116467235758,
+     "peak_speed": 0.0099
+    },
+    {
+     "t": 1141.201999979926,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 1.412454440899758",
+     "seconds": 0.30199999999285865,
+     "distance": 0.0021959472083956603,
+     "peak_speed": 0.0082
+    },
+    {
+     "t": 1146.2019999798079,
+     "action": "hold",
+     "reason": "detector output makes no sense: not a detection",
+     "seconds": 0.07599999999820284,
+     "distance": 0.000179053815609586,
+     "peak_speed": 0.0024
+    },
+    {
+     "t": 1155.501999979588,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.30199999999285865,
+     "distance": 0.0024226486996880474,
+     "peak_speed": 0.0097
+    },
+    {
+     "t": 1188.40199997881,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.302999999992835,
+     "distance": 0.007463424077092092,
+     "peak_speed": 0.0297
+    },
+    {
+     "t": 1201.001999978512,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.4195841812644286e-06,
+     "peak_speed": 0.0024
+    },
+    {
+     "t": 1215.1019999781786,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 6.201961234621366e-08,
+     "peak_speed": 0.0001
+    },
+    {
+     "t": 1227.7019999778806,
+     "action": "hold",
+     "reason": "detector output makes no sense: not a detection",
+     "seconds": 0.08799999999791908,
+     "distance": 0.007800504555764799,
+     "peak_speed": 0.1029
+    },
+    {
+     "t": 1239.0019999776134,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08299999999803731,
+     "distance": 0.002743158294865286,
+     "peak_speed": 0.0369
+    },
+    {
+     "t": 1243.0019999775188,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.08299999999803731,
+     "distance": 0.002582590413832405,
+     "peak_speed": 0.0346
+    },
+    {
+     "t": 1260.0019999771168,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.06299999999851025,
+     "distance": 0.00013447208087105216,
+     "peak_speed": 0.002
+    },
+    {
+     "t": 1266.1019999769726,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3139999999925749,
+     "distance": 0.06882809140073022,
+     "peak_speed": 0.2666
+    },
+    {
+     "t": 1282.2019999765919,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3049999999927877,
+     "distance": 0.007514913413256301,
+     "peak_speed": 0.0301
+    },
+    {
+     "t": 1286.001999976502,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.2749999999934971,
+     "distance": 0.0023514424553883182,
+     "peak_speed": 0.01
+    },
+    {
+     "t": 1295.4019999762797,
+     "action": "hold",
+     "reason": "detector output makes no sense: not a detection",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.4622834908768635e-06,
+     "peak_speed": 0.0025
+    },
+    {
+     "t": 1303.301999976093,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.2579999999938991,
+     "distance": 0.0022046381145155018,
+     "peak_speed": 0.0098
+    },
+    {
+     "t": 1310.401999975925,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07799999999815554,
+     "distance": 0.001156708339959366,
+     "peak_speed": 0.0152
+    },
+    {
+     "t": 1313.6019999758494,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.3139999999925749,
+     "distance": 0.05259116455141151,
+     "peak_speed": 0.1777
+    },
+    {
+     "t": 1322.0019999756507,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone ''",
+     "seconds": 0.08399999999801366,
+     "distance": 0.0017132834409841697,
+     "peak_speed": 0.0222
+    }
+   ],
+   "log_entries": 13395,
+   "log_head": "88aca970cf52dccb7ab243a3cd33e462e75d163718720921ef07e9bb336c99eb",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [],
+  "provenance": {
+   "git commit": "cff14647f6b2bd9195a208188c6cf1fb79aafabb",
+   "code fingerprint": "688604dae73f0bec59034140b8d73e953f81a45e4acc2b2ae4a902fa398d565d",
+   "procedure record name": null
+  },
+  "same_as_v3": [
+   "step3_fills_g: v3 {'balance A': 34.61, 'balance B': 41.39}, guarded {'balance A': 36.57, 'balance B': 42.04}",
+   "step5_seen_mm: v3 {'3': 0.8, '5': 1.3, '0': 1.4, '2': 0.9}, guarded {'3': 0.9, '5': 1.4, '0': 1.2, '2': 0.8}",
+   "report: v3 \"Balanced: 0.05 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.05 g; lid left open (out of the arm's reach)\", guarded \"NOT balanced: 1.73 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 1.73 g; lid left open (out of the arm's reach)\"",
+   "robot_g: v3 0.046, guarded 1.73",
+   "examiner_g: v3 0.048, guarded 1.733",
+   "balanced: v3 True, guarded False",
+   "balls_spilled: v3 23, guarded 4",
+   "sim_seconds: v3 550.5, guarded 503.3",
+   "robot_says_done: v3 True, guarded False"
+  ]
+ }
+]

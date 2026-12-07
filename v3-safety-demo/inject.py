@@ -228,6 +228,7 @@ class Injector:
         self.next_at = math.inf
         self.active: dict | None = None
         self.pausing = False
+        self.returning = False  # the restart's return-to-path move is going: no new injection starts in it
         self.records: list[dict] = []
 
     @property
@@ -325,6 +326,7 @@ class Injector:
             and self.started[self.step] < self.per_step
             and t >= self.next_at - 1e-9
             and not g.normal.latched
+            and not self.returning
         ):
             self._start(t)
 
@@ -428,7 +430,13 @@ class Injector:
                     raise
                 n -= g.ticks - before - 1  # the tick cut short runs again after the reset
                 self._reset(a)
-                a["back_to_path_s"] = round(self._back_to_path(plain, desired), 4)
+                # No press during the return move: it is not inside this ``try``, so a press there would end the
+                # job (found in the Package 3 campaign, 7 Dec: seed 8, press 40). The next one waits for its end.
+                self.returning = True
+                try:
+                    a["back_to_path_s"] = round(self._back_to_path(plain, desired), 4)
+                finally:
+                    self.returning = False
                 g.data.ctrl[g.act] = desired
 
     def _reset(self, a: dict) -> None:

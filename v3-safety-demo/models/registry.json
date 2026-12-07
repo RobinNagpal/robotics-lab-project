@@ -9,7 +9,8 @@
    "settings": {
     "threshold": 0.2,
     "imgsz": 640
-   }
+   },
+   "data fingerprint": "68c517776a4490034592f3ec46876d59fd01baff55cafe3830faca27f4a78b1d"
   },
   "v2": {
    "version": "v2",
@@ -20,7 +21,8 @@
    "settings": {
     "threshold": 0.1,
     "imgsz": 640
-   }
+   },
+   "data fingerprint": "bd5f60f17c1aa7401a77e82fcb92ad8d517aa7f9bb614ac472b1bd7bc5c0cc4e"
   },
   "v4": {
    "version": "v4",
@@ -31,7 +33,8 @@
    "settings": {
     "threshold": 0.05,
     "imgsz": 640
-   }
+   },
+   "data fingerprint": "bd645e3152fd5525ce9303b6a338c44370ab68d274448cd4dd19160d06bdbfdc"
   },
   "v5": {
    "version": "v5",
@@ -42,7 +45,8 @@
    "settings": {
     "threshold": 0.1,
     "imgsz": 640
-   }
+   },
+   "data fingerprint": "0ee019bba8cb029229524e52a19376372c04897b9b3bcc04d18a946f0fcd6120"
   }
  },
  "active": "v5",
@@ -52,5 +56,73 @@
   "v4",
   "v5"
  ],
- "signature": "dbe707074a49291085d6cc9a8e9eca00bfe005a77f5b3eb43ede2d2431220d78"
+ "signature": "7fbe22f1a8e26564de1c27a37b68637d1b547ec664d7372fa3746b6a38d3e569",
+ "trace": [
+  {
+   "at": "2026-12-07T11:45:49+00:00",
+   "by": "Claude Code (on the developer's instruction)",
+   "action": "trace started",
+   "version": null,
+   "note": "actions before this were recorded without who or when; activations until now, in order: ['v1', 'v2', 'v4', 'v5']"
+  },
+  {
+   "at": "2026-12-07T11:45:49+00:00",
+   "by": "Claude Code (on the developer's instruction)",
+   "action": "record data",
+   "version": "v1",
+   "data_fingerprint": "68c517776a4490034592f3ec46876d59fd01baff55cafe3830faca27f4a78b1d"
+  },
+  {
+   "at": "2026-12-07T11:45:49+00:00",
+   "by": "Claude Code (on the developer's instruction)",
+   "action": "record data",
+   "version": "v2",
+   "data_fingerprint": "bd5f60f17c1aa7401a77e82fcb92ad8d517aa7f9bb614ac472b1bd7bc5c0cc4e"
+  },
+  {
+   "at": "2026-12-07T11:45:49+00:00",
+   "by": "Claude Code (on the developer's instruction)",
+   "action": "record data",
+   "version": "v4",
+   "data_fingerprint": "bd645e3152fd5525ce9303b6a338c44370ab68d274448cd4dd19160d06bdbfdc"
+  },
+  {
+   "at": "2026-12-07T11:45:49+00:00",
+   "by": "Claude Code (on the developer's instruction)",
+   "action": "record data",
+   "version": "v5",
+   "data_fingerprint": "0ee019bba8cb029229524e52a19376372c04897b9b3bcc04d18a946f0fcd6120"
+  },
+  {
+   "at": "2026-12-07T11:45:49+00:00",
+   "by": "Claude Code (on the developer's instruction)",
+   "action": "approve separation",
+   "version": null,
+   "sha256": "f9954146cd11bcfcfd7cae385ebbf5ffcf400bc5b5f4c64043572cefcf9bb4db",
+   "replaced": null,
+   "note": "ssm.settings() as used in phase 1 (procedure_v2) and Package 3"
+  }
+ ],
+ "separation": {
+  "settings": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "sha256": "f9954146cd11bcfcfd7cae385ebbf5ffcf400bc5b5f4c64043572cefcf9bb4db"
+ }
 }

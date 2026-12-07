@@ -1,0 +1,63 @@
+{
+ "what": "F-5 / seed 7 diagnosis (7 Dec 2026): every v3 arm command whose joint speed over the normal layer's 0.05 s window was above 1.0 rad/s (joints 1-5), in 12 jobs (seeds 0-11, person, perfect detector, scanner, rng 0), with the guard's state and the v3 code that sent it. Made by diag_speed_stop.py (wraps guard.NormalLayer.check from outside; no repo code changed) at commit 3e1450a.",
+ "near-limit commands per seed": {
+  "0": 0,
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 0,
+  "9": 0,
+  "10": 0,
+  "11": 50
+ },
+ "one-tick jumps over 0.01 rad": [
+  {
+   "seed": 11,
+   "why": null,
+   "per_joint": [
+    0.061,
+    0.396,
+    1.288,
+    0.9,
+    0.034,
+    0.051
+   ],
+   "this_tick_jump": [
+    0.0031,
+    0.0201,
+    0.0652,
+    0.0456,
+    0.0017,
+    0.0026
+   ],
+   "stack": [
+    "process.py:108:run",
+    "process.py:264:_process_worker",
+    "run_guarded.py:210:job",
+    "run.py:237:run_seed",
+    "rotor.py:505:load",
+    "rotor.py:439:slide",
+    "motion.py:136:step"
+   ],
+   "t": 549.808,
+   "action": "run",
+   "s": 1.0,
+   "progress": 0.187,
+   "holding": false,
+   "resuming": false,
+   "cmd_minus_measured": [
+    0.0024,
+    -0.0199,
+    0.0606,
+    -0.0429,
+    0.0012,
+    0.0024
+   ]
+  }
+ ],
+ "reading": "One single-tick jump of v3's own command, joint 3 by 0.065 rad (1.29 rad/s over the window), in v3 Step 4's slide (rotor.py slide: data.ctrl = q; arm.step), guard at full speed, not resuming: v3 changes its slide target in steps (every 10 ms), and most likely its jam retry backs the tube out RETRY_BACK = 15 mm in one control step (normal steps 0.3 mm). F-5 (seed 5, Step 4) and seed 7 (1 Dec) were also joint 3. The normal layer stopping such a step is correct; the cause is in v3, not the guard."
+}

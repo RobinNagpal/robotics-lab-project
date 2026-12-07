@@ -252,3 +252,55 @@ def test_trace_entries_past_five_years_are_listed(files):
     assert reg.trace_older_than(TRACE_KEEP_DAYS) == []
     later = datetime.now(UTC) + timedelta(days=TRACE_KEEP_DAYS + 1)
     assert [e["action"] for e in reg.trace_older_than(TRACE_KEEP_DAYS, now=later)] == ["approve"]
+
+
+# --- data fingerprint and separation settings (P3-9, P1-5) ---------------------------------------------------
+
+SEP = {"v_hand": 2.0, "t_react": 0.2, "stop_full": 0.82}
+
+
+def test_data_fingerprint_is_kept_and_never_rewritten(files):
+    d, v1, v2 = files
+    reg = Registry(d / "registry.json")
+    assert reg.approve(v1, "v1", data_fingerprint="aa" * 32)["data fingerprint"] == "aa" * 32
+    reg.approve(v2, "v2")
+    reg.record_data("v2", "bb" * 32, by="tester")
+    assert Registry(d / "registry.json").models["v2"]["data fingerprint"] == "bb" * 32
+    reg.record_data("v2", "bb" * 32)  # the same again: fine
+    with pytest.raises(ValueError):
+        reg.record_data("v2", "cc" * 32)
+    with pytest.raises(KeyError):
+        reg.record_data("v9", "cc" * 32)
+    actions = [(e["action"], e.get("refused") is not None) for e in reg.trace if e["action"] == "record data"]
+    assert actions == [("record data", False), ("record data", False), ("record data", True), ("record data", True)]
+
+
+def test_separation_settings_must_match_the_approved_ones(files):
+    d, _, _ = files
+    reg = Registry(d / "registry.json")
+    log = SafetyLog()
+    with pytest.raises(UnapprovedModel, match="no separation settings"):
+        reg.check_separation(SEP, log)
+    reg.approve_separation(SEP, by="tester")
+    assert reg.check_separation(dict(SEP), log)["settings"] == SEP
+    with pytest.raises(UnapprovedModel, match="stop_full"):
+        reg.check_separation({**SEP, "stop_full": 0.7}, log)
+    with pytest.raises(UnapprovedModel, match="extra"):
+        reg.check_separation({**SEP, "extra": 1}, log)
+    assert [e["action"] for e in log.entries] == ["refused", "separation ok", "refused", "refused"]
+    assert verify(log.entries) == []
+    assert [e["action"] for e in reg.trace][-1] == "approve separation"
+
+
+def test_separation_settings_cannot_be_edited_without_the_key(files):
+    import json
+
+    d, _, _ = files
+    key = b"k" * 32
+    reg = Registry(d / "registry.json", key=key)
+    reg.approve_separation(SEP)
+    raw = json.loads((d / "registry.json").read_text())
+    raw["separation"]["settings"]["stop_full"] = 0.5
+    (d / "registry.json").write_text(json.dumps(raw))
+    with pytest.raises(UnapprovedModel):  # RegistryTampered is an UnapprovedModel
+        Registry(d / "registry.json", key=key)

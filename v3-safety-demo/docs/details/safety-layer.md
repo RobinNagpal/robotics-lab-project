@@ -17,7 +17,7 @@ No v3 file was changed. Everything is in `v3-safety-demo/`.
 > robot causes a **controlled (gentle) stop** instead of an instant hold, and the fixed zones were replaced in the
 > closed loop by **separation distances** that depend on the robot's speed, with a **floor scanner**
 > ([separation.md](separation.md)); the active model is **v5**, with v4 kept for rollback
-> ([detector-results.md](detector-results.md)); there are **93 unit tests**. The current description is
+> ([detector-results.md](detector-results.md)); there were **93 unit tests** then (132 by 7 December). The current description is
 > [2.4 Safety layer](../2-solution/2.4-safety-layer.md).
 
 ## What it does, in short

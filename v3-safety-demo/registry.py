@@ -21,6 +21,14 @@ trace existed still loads; its first saved change starts the trace with a note o
 before (``history``), which have no who or when. The trace is kept five years after each upload
 (``safety_log.TRACE_KEEP_DAYS``; docs/details/log-retention.md); ``trace_older_than`` lists entries past that.
 
+**Data and separation settings** (test plan P3-9, P1-5): each entry can hold the model's **data fingerprint**
+(``manifests/index.json``: the SHA-256 over the exact pictures it was trained, validated and tested on), so a
+version traces to its data inside the signed file (``approve(..., data_fingerprint=)``, or ``record_data`` for an
+entry approved before). The **separation settings** (``ssm.settings()``: hand speed, stop times, distances) change
+what the safety function does as much as the model does, so they are approved in the registry too
+(``approve_separation``), and ``check_separation`` refuses settings that differ from the approved ones (a run with
+the real detector does not start; the refusal is logged). Both go into the trace.
+
 Given a ``key`` (``keys.py``), the registry file is **signed** (HMAC-SHA256 over its whole contents). A
 registry whose signature is missing or wrong is refused as a whole (``RegistryTampered``): editing the file by
 hand to approve a model, or to change a threshold, does not work without the key.
@@ -38,6 +46,8 @@ From the command line:
     python registry.py models/registry.json rollback
     python registry.py models/registry.json show
     python registry.py models/registry.json trace            # who did what, when
+    python registry.py models/registry.json record-data v5   # its data fingerprint, from manifests/index.json
+    python registry.py models/registry.json approve-separation --by "A. Operator"   # ssm.settings() as they are
 """
 
 from __future__ import annotations
@@ -174,6 +184,7 @@ class Registry:
         note: str = "",
         settings: dict | None = None,
         by: str | None = None,
+        data_fingerprint: str | None = None,
     ) -> dict:
         blob = Path(model_path).read_bytes()
         if version in self.models:
@@ -188,6 +199,8 @@ class Registry:
             "note": note,
             "settings": dict(settings or {}),
         }
+        if data_fingerprint:
+            entry["data fingerprint"] = data_fingerprint
         self.models[version] = entry
         self._record("approve", version, by, sha256=entry["sha256"], file=entry["file"], note=note)
         self.save()
@@ -232,6 +245,64 @@ class Registry:
         self._record("rollback", earlier[-1], by, sha256=e["sha256"], replaced=current)
         self.save()
         return earlier[-1]
+
+    def record_data(self, version: str, data_fingerprint: str, by: str | None = None) -> dict:
+        """Add the data fingerprint to an entry approved without one. A different fingerprint already there is
+        refused: the record of a model's data is never rewritten."""
+        e = self.models.get(version)
+        if e is None:
+            raise KeyError(self._refuse("record data", version, by, f"no version {version!r} in the registry"))
+        had = e.get("data fingerprint")
+        if had and had != data_fingerprint:
+            reason = f"version {version!r} already has data fingerprint {had[:12]}...; it is not rewritten"
+            raise ValueError(self._refuse("record data", version, by, reason))
+        e["data fingerprint"] = data_fingerprint
+        self._record("record data", version, by, data_fingerprint=data_fingerprint)
+        self.save()
+        return e
+
+    @property
+    def separation(self) -> dict | None:
+        """The approved separation settings and their fingerprint, or None if none were approved."""
+        return self.data.get("separation")
+
+    def approve_separation(self, settings: dict, by: str | None = None, note: str = "") -> dict:
+        """Approve ``settings`` (``ssm.settings()``) as the separation settings; replaces any approved before."""
+        before = self.separation
+        entry = {"settings": dict(settings), "sha256": fingerprint(_canonical(dict(settings)).encode())}
+        self.data["separation"] = entry
+        self._record(
+            "approve separation",
+            None,
+            by,
+            sha256=entry["sha256"],
+            replaced=before["sha256"] if before else None,
+            note=note,
+        )
+        self.save()
+        return entry
+
+    def check_separation(self, settings: dict, log=None) -> dict:
+        """The approved entry if ``settings`` are exactly the approved ones; else ``UnapprovedModel`` (logged
+        if ``log`` is given), also when no separation settings were ever approved."""
+        sha = fingerprint(_canonical(dict(settings)).encode())
+        approved = self.separation
+        if approved is None or approved["sha256"] != sha:
+            if approved is None:
+                reason = "no separation settings are approved in the registry"
+            else:
+                changed = sorted(
+                    k
+                    for k in set(settings) | set(approved["settings"])
+                    if settings.get(k) != approved["settings"].get(k)
+                )
+                reason = f"separation settings differ from the approved ones: {', '.join(changed)}"
+            if log is not None:
+                log.append(kind="registry", action="refused", reason=reason, sha256=sha, file="ssm.settings()")
+            raise UnapprovedModel(reason)
+        if log is not None:
+            log.append(kind="registry", action="separation ok", reason="", sha256=sha, file="ssm.settings()")
+        return approved
 
     # --- loading -------------------------------------------------------------------------------------------
 
@@ -286,6 +357,11 @@ def main() -> None:
     sub.add_parser("activate", parents=[who]).add_argument("version")
     sub.add_parser("revoke", parents=[who]).add_argument("version")
     sub.add_parser("rollback", parents=[who])
+    rd = sub.add_parser("record-data", parents=[who], help="add a version's data fingerprint (manifests/index.json)")
+    rd.add_argument("version")
+    rd.add_argument("--manifest", default=str(Path(__file__).parent / "manifests" / "index.json"))
+    sep = sub.add_parser("approve-separation", parents=[who], help="approve ssm.settings() as they are now")
+    sep.add_argument("--note", default="")
     sub.add_parser("show")
     sub.add_parser("trace", help="who did what, when (the signed trace)")
     args = p.parse_args()
@@ -303,6 +379,14 @@ def main() -> None:
             reg.revoke(args.version, by=by)
         case "rollback":
             print("active:", reg.rollback(by=by))
+        case "record-data":
+            index = json.loads(Path(args.manifest).read_text())
+            fp = index["model versions"][args.version]["data fingerprint"]
+            reg.record_data(args.version, fp, by=by)
+        case "approve-separation":
+            import ssm
+
+            reg.approve_separation(ssm.settings(), by=by, note=args.note)
         case "trace":
             for e in reg.trace:
                 print(json.dumps(e))
