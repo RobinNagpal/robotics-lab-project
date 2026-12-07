@@ -1,0 +1,32 @@
+signature: ok
+model under test: same
+settings: same
+procedure unchanged
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+WARNING: ARB_clip_control unavailable while mjDEPTH_ZEROFAR requested, depth accuracy will be limited
+
+ok  seed 24 pairs    reaches 7 touched-while-moving 0 held 21.975 s slow 8.249 s longest stop 0.086 s log ok True replay ok True   170 s
+ok  seed 22 triangle reaches 14 touched-while-moving 0 held 37.2 s slow 22.817 s longest stop 0.102 s log ok True replay ok True   320 s
+ok  seed 20 pairs    reaches 18 touched-while-moving 0 held 64.201 s slow 25.827 s longest stop 0.332 s log ok True replay ok True   462 s
+ok  seed 26 triangle reaches 15 touched-while-moving 0 held 35.025 s slow 36.656 s longest stop 0.089 s log ok True replay ok True   342 s
+ok  seed 25 odd_one  reaches 30 touched-while-moving 0 held 91.875 s slow 59.361 s longest stop 0.099 s log ok True replay ok True   681 s
+ok  seed 21 odd_one  reaches 27 touched-while-moving 0 held 81.8 s slow 52.25 s longest stop 0.089 s log ok True replay ok True   714 s
+ok  seed 28 pairs    reaches 16 touched-while-moving 0 held 40.05 s slow 32.753 s longest stop 0.332 s log ok True replay ok True   401 s
+ok  seed 23 mismatch reaches 39 touched-while-moving 0 held 95.325 s slow 84.751 s longest stop 0.092 s log ok True replay ok True   884 s
+ok  seed 30 triangle reaches 12 touched-while-moving 0 held 40.95 s slow 25.634 s longest stop 0.091 s log ok True replay ok True   247 s
+BAD seed 29 odd_one  reaches 25 touched-while-moving 0 held 66.8 s slow 54.855 s longest stop 0.102 s log ok True replay ok True   561 s
+ok  seed 27 mismatch reaches 43 touched-while-moving 0 held 78.7 s slow 109.212 s longest stop 0.101 s log ok True replay ok True   882 s
+ok  seed 31 mismatch reaches 39 touched-while-moving 0 held 114.675 s slow 74.424 s longest stop 0.098 s log ok True replay ok True   844 s
+loaded and balanced: 11 of 12
+real 1559.68
+user 5681.82
+sys 350.74

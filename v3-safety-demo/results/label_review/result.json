@@ -1,0 +1,18 @@
+{
+ "test": "P2-4 label review (test plan 3.1), 200 pictures checked by eye",
+ "reviewed": "4 December 2026, by the project engineer, with results/label_review/sheet.html (label_review.py, seed 20261204)",
+ "sample": {"hand in a zone": 100, "clear, person present": 50, "nobody": 50, "each stratum": "half development (v5 training and validation), half test (old test set and sealed set)"},
+ "automatic rule checks (all pictures)": {"pictures": 14250, "problems": 0},
+ "marked right": 199,
+ "marked wrong": 1,
+ "the one mark explained": {
+  "picture": "train_extra/train_extra_00086 (number 135)",
+  "reviewer's note": "even though hand is present but looks like it is not. but detection is fine i think so",
+  "finding": "Not a label error. A white glove against a white lab-coat sleeve in bright light, the hand pressed against the robot's wrist (gap -4.6 cm, zone stop): the hand is hard to tell apart by eye. The box covers the 482 hand pixels the camera sees, as the segmentation rule says, and the zone (reach 0.62 m, stop) is right. A low-contrast case, not a rule error: no rule change.",
+  "follow-up": "white glove on white sleeve close to the robot is a hard case for the detector too; it is covered by the per-condition results (white gloves 2 of 364 stop-zone hands missed on the sealed set)"
+ },
+ "label errors": 0,
+ "result": "0 label errors in 200: label error rate below 1.49% (one-sided 95% Clopper-Pearson). Counted as marked (1 in 200) the bound would be 2.35%.",
+ "pass mark (plan P2-4)": "0 errors in 200 shows a label error rate below 1.5% (95%)",
+ "verdict": "pass"
+}

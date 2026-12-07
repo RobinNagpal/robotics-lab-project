@@ -1,0 +1,1210 @@
+[
+ {
+  "seed": 14,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 26.61,
+   "sample_rack/4": 26.9,
+   "sample_rack/6": 26.67
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.006,
+   "sample_rack/4": -0.002,
+   "sample_rack/6": 0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 26.61,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 26.9,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/6",
+    "grams": 26.67,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 0.8,
+   "4": 1.1
+  },
+  "report": "Balanced: 0.27 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.27 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.265,
+  "examiner_g": 0.272,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 160.8,
+  "wall_seconds": 104.0,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.898
+  },
+  "detector": "perfect-1",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "injections": [
+   {
+    "n": 1,
+    "type": "missing+estop",
+    "step": 1,
+    "start": 3.941,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 4.101,
+    "moving_at_hold": true,
+    "still_at": 4.208,
+    "restart_at": 5.601,
+    "end": 4.441,
+    "first_due": 4.101,
+    "frames_affected": 5,
+    "fault_seen": 4.101,
+    "fault_cleared": 4.601,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 4.191,
+    "latched_at": 4.191,
+    "settled_before_reset_rad": 0.0011,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 5.192,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.201,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.107,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 2,
+    "type": "missing+estop",
+    "step": 1,
+    "start": 11.509,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 11.701,
+    "moving_at_hold": true,
+    "still_at": 11.777,
+    "restart_at": 13.201,
+    "end": 12.009,
+    "first_due": 11.701,
+    "frames_affected": 5,
+    "fault_seen": 11.701,
+    "fault_cleared": 12.201,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 11.759,
+    "latched_at": 11.76,
+    "settled_before_reset_rad": 0.0012,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 12.761,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.24,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.076,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 3,
+    "type": "missing+estop",
+    "step": 2,
+    "start": 95.068,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 95.201,
+    "moving_at_hold": false,
+    "still_at": 95.201,
+    "restart_at": 96.701,
+    "end": 95.568,
+    "first_due": 95.201,
+    "frames_affected": 5,
+    "fault_seen": 95.201,
+    "fault_cleared": 95.701,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 95.318,
+    "latched_at": 95.318,
+    "settled_before_reset_rad": 0.0,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 96.319,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.001,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 4,
+    "type": "missing+estop",
+    "step": 2,
+    "start": 99.872,
+    "in_pause": true,
+    "before": "hold",
+    "hold_at": 100.001,
+    "moving_at_hold": false,
+    "still_at": 100.001,
+    "restart_at": 103.201,
+    "end": 100.372,
+    "first_due": 100.001,
+    "frames_affected": 5,
+    "fault_seen": 100.001,
+    "fault_cleared": 100.501,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 100.122,
+    "latched_at": 100.122,
+    "settled_before_reset_rad": 0.0,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 101.123,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.001,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 2.7,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 5,
+    "type": "missing+estop",
+    "step": 3,
+    "start": 103.911,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 104.101,
+    "moving_at_hold": false,
+    "still_at": 104.101,
+    "restart_at": 105.601,
+    "end": 104.411,
+    "first_due": 104.101,
+    "frames_affected": 5,
+    "fault_seen": 104.101,
+    "fault_cleared": 104.601,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 104.161,
+    "latched_at": 104.161,
+    "settled_before_reset_rad": 0.0,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 105.162,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.001,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 6,
+    "type": "missing+estop",
+    "step": 3,
+    "start": 109.803,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 110.001,
+    "moving_at_hold": false,
+    "still_at": 110.001,
+    "restart_at": 111.501,
+    "end": 110.303,
+    "first_due": 110.001,
+    "frames_affected": 5,
+    "fault_seen": 110.001,
+    "fault_cleared": 110.501,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 110.053,
+    "latched_at": 110.053,
+    "settled_before_reset_rad": 0.0,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 111.054,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.001,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 7,
+    "type": "missing+estop",
+    "step": 4,
+    "start": 117.459,
+    "in_pause": false,
+    "before": "hold",
+    "hold_at": 117.601,
+    "moving_at_hold": false,
+    "still_at": 117.601,
+    "restart_at": 122.201,
+    "end": 117.959,
+    "first_due": 117.601,
+    "frames_affected": 5,
+    "fault_seen": 117.601,
+    "fault_cleared": 118.101,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 117.709,
+    "latched_at": 117.709,
+    "settled_before_reset_rad": 0.0,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 118.71,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.012,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 4.1,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 8,
+    "type": "missing+estop",
+    "step": 4,
+    "start": 126.388,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 126.501,
+    "moving_at_hold": true,
+    "still_at": 126.651,
+    "restart_at": 128.001,
+    "end": 126.888,
+    "first_due": 126.501,
+    "frames_affected": 5,
+    "fault_seen": 126.501,
+    "fault_cleared": 127.001,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 126.638,
+    "latched_at": 126.638,
+    "settled_before_reset_rad": 0.0004,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 127.639,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.052000000000000005,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.15,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 9,
+    "type": "missing+estop",
+    "step": 5,
+    "start": 266.762,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 266.901,
+    "moving_at_hold": false,
+    "still_at": 266.901,
+    "restart_at": 268.401,
+    "end": 267.262,
+    "first_due": 266.901,
+    "frames_affected": 5,
+    "fault_seen": 266.901,
+    "fault_cleared": 267.401,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 267.012,
+    "latched_at": 267.013,
+    "settled_before_reset_rad": 0.0,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 268.014,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.001,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 10,
+    "type": "missing+estop",
+    "step": 5,
+    "start": 272.899,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 273.001,
+    "moving_at_hold": false,
+    "still_at": 273.001,
+    "restart_at": 274.501,
+    "end": 273.399,
+    "first_due": 273.001,
+    "frames_affected": 5,
+    "fault_seen": 273.001,
+    "fault_cleared": 273.501,
+    "reasons": [
+     "frame missing"
+    ],
+    "moved_while_faulted": false,
+    "estop_at": 273.149,
+    "latched_at": 273.15,
+    "settled_before_reset_rad": 0.0,
+    "moved_away_before_reset_rad": 0.0,
+    "reset_at": 274.151,
+    "reset_kept_targets": true,
+    "action_after_reset": "stop",
+    "back_to_path_s": 0.001,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "latched": true,
+    "stayed_stopped": true,
+    "reset_alone_moves_nothing": true,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   }
+  ],
+  "injection_summary": {
+   "type": "missing+estop",
+   "asked": 10,
+   "made": 10,
+   "made per step": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2
+   },
+   "made in idle pauses": 5,
+   "made while the arm was slowed / held / in a fault": {
+    "slow": 0,
+    "hold": 2,
+    "fault": 0
+   },
+   "passed": 10,
+   "longest fault to hold (s)": 0.0,
+   "longest hold to standstill (s)": 0.15,
+   "shortest good frames before restart (s)": 1.0,
+   "restarts before 1 s of good frames": 0,
+   "never went back to work": 0,
+   "failed": [],
+   "emergency stops latched": 10,
+   "stayed stopped until the reset": 10,
+   "per step": 2,
+   "fault seconds": 0.5,
+   "step starts (s)": {
+    "1": 1.5,
+    "2": 89.254,
+    "3": 103.378,
+    "4": 111.678,
+    "5": 262.687
+   },
+   "idle pause seconds per step": {
+    "1": 0.0,
+    "2": 14.124,
+    "3": 7.675,
+    "4": 0.0,
+    "5": 19.259
+   }
+  },
+  "limits_check": {
+   "measured joint speed / (limit x 1.25), largest": 0.3487,
+   "measured gripper speed / (limit x 1.25), largest": 0.4412,
+   "commanded speed / limit, largest": 0.5533,
+   "gripper stayed in its box": true,
+   "elbow stayed in its box": true,
+   "stopped by the normal layer": null,
+   "within": true
+  },
+  "guard": {
+   "sim_seconds": 281.946,
+   "ticks": 183198,
+   "physics_steps": 280446,
+   "held_seconds": 70.949,
+   "slow_seconds": 33.455,
+   "catch_up_seconds": 4.47,
+   "frames": 2806,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7001,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7001,
+    0.6481,
+    0.7001,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6876,
+    0.5532,
+    0.6564,
+    0.6974,
+    0.6974,
+    0.6969
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 39779,
+     "q": [
+      -2.8546,
+      -1.528,
+      1.6115,
+      -1.6543,
+      -1.5708,
+      -0.3951
+     ],
+     "q_window_start": [
+      -2.8619,
+      -1.5328,
+      1.6166,
+      -1.6546,
+      -1.5708,
+      -0.3601
+     ],
+     "tool": [
+      0.4501,
+      0.2726,
+      0.2991
+     ],
+     "elbow": [
+      0.0155,
+      0.0119,
+      0.5876
+     ]
+    },
+    "tool_speed": {
+     "tick": 170890,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5242,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4978,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 152724,
+     "q": [
+      -1.6769,
+      -1.9067,
+      0.4966,
+      -1.9539,
+      -2.9471,
+      0.8731
+     ],
+     "q_window_start": [
+      -1.7042,
+      -1.8951,
+      0.5228,
+      -1.9462,
+      -2.9121,
+      0.8608
+     ],
+     "tool": [
+      0.1109,
+      -0.0633,
+      1.0596
+     ],
+     "elbow": [
+      -0.0218,
+      -0.1385,
+      0.5643
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.5157,
+     0.1206
+    ],
+    [
+     0.7028,
+     0.5252,
+     1.0596
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.125,
+     -0.2126,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.051,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 4.100999999999704,
+     "action": "hold",
+     "reason": "frame missing",
+     "seconds": 0.10700000000003573,
+     "distance": 0.022654174262837442,
+     "peak_speed": 0.2472
+    },
+    {
+     "t": 6.2010000000004055,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08400000000002805,
+     "distance": 0.003668196032975506,
+     "peak_speed": 0.048
+    },
+    {
+     "t": 11.700999999998954,
+     "action": "hold",
+     "reason": "frame missing",
+     "seconds": 0.07599999999995788,
+     "distance": 0.014085447208381289,
+     "peak_speed": 0.2238
+    },
+    {
+     "t": 43.80099999998862,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08399999999980423,
+     "distance": 0.003642592073996524,
+     "peak_speed": 0.0469
+    },
+    {
+     "t": 64.70099999994488,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08100000000038676,
+     "distance": 0.0019792229180803597,
+     "peak_speed": 0.0245
+    },
+    {
+     "t": 82.20100000002844,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 3.6845228307886525e-06,
+     "peak_speed": 0.0036
+    },
+    {
+     "t": 95.20100000009052,
+     "action": "hold",
+     "reason": "frame missing",
+     "seconds": 0.0010000000000047748,
+     "distance": 6.2324548374416205e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 99.50100000011105,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 2.8966378382596713e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 104.10100000013301,
+     "action": "hold",
+     "reason": "frame missing",
+     "seconds": 0.0010000000000047748,
+     "distance": 2.526948596957442e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 110.00100000016118,
+     "action": "hold",
+     "reason": "frame missing",
+     "seconds": 0.0010000000000047748,
+     "distance": 1.1131460036732194e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 116.30100000019127,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07800000000037244,
+     "distance": 0.0009163299933346382,
+     "peak_speed": 0.0112
+    },
+    {
+     "t": 126.50100000023997,
+     "action": "hold",
+     "reason": "frame missing",
+     "seconds": 0.15000000000071623,
+     "distance": 0.0106855620675487,
+     "peak_speed": 0.038
+    },
+    {
+     "t": 138.4010000002968,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 2.8374447111218294e-06,
+     "peak_speed": 0.0029
+    },
+    {
+     "t": 169.4010000004448,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08400000000040109,
+     "distance": 0.0026645074260789867,
+     "peak_speed": 0.0339
+    },
+    {
+     "t": 190.90100000054747,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 2.960481205406343e-06,
+     "peak_speed": 0.003
+    },
+    {
+     "t": 224.80100000070934,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.10000000000047748,
+     "distance": 0.009693768771300916,
+     "peak_speed": 0.1245
+    },
+    {
+     "t": 236.80100000076663,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.06400000000030559,
+     "distance": 0.0001588735260698863,
+     "peak_speed": 0.0024
+    },
+    {
+     "t": 247.2010000008163,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07900000000037721,
+     "distance": 0.0024964537098676183,
+     "peak_speed": 0.0344
+    },
+    {
+     "t": 266.9010000006005,
+     "action": "hold",
+     "reason": "frame missing",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.332362260270051e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 273.00100000045626,
+     "action": "hold",
+     "reason": "frame missing",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.9385133915300313e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 274.6010000004184,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0009999999999763531,
+     "distance": 5.9377778040874865e-12,
+     "peak_speed": 0.0
+    }
+   ],
+   "log_entries": 2869,
+   "log_head": "4247a0934bdd325a771dca452490d3623df7483817242927688dc5882866a2e8",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [
+   {
+    "start": 5.740000000000252,
+    "goal": "warning",
+    "look": {
+     "size": 0.9653126076804127,
+     "hand": "skin_light",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.8782,
+    "separation": 0.6181,
+    "gap": 0.5,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.007,
+    "entered_stop": 6.009000000000341,
+    "stopped": 6.289000000000435,
+    "end": 8.35300000000081,
+    "stop_after": 0.28
+   },
+   {
+    "start": 22.96200000000508,
+    "goal": "warning",
+    "look": {
+     "size": 1.1002798989612255,
+     "hand": "glove_green",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "warning",
+    "reach": 1.188,
+    "separation": 0.9157,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.853,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 24.34600000000677
+   },
+   {
+    "start": 43.420999999989505,
+    "goal": "stop",
+    "look": {
+     "size": 0.9992000989740161,
+     "hand": "glove_white",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.607,
+    "separation": 0.527,
+    "gap": 0.5,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.488,
+    "entered_stop": 43.69299999998887,
+    "stopped": 43.892999999988405,
+    "end": 45.672999999984256,
+    "stop_after": 0.2
+   },
+   {
+    "start": 62.92599999994405,
+    "goal": "stop",
+    "look": {
+     "size": 1.077155883391056,
+     "hand": "skin_medium",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.3234,
+    "separation": 0.1198,
+    "gap": 0.1198,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.31,
+    "entered_stop": 64.50599999994395,
+    "stopped": 64.78599999994529,
+    "end": 72.82399999998367,
+    "stop_after": 0.28
+   },
+   {
+    "start": 81.84400000002674,
+    "goal": "warning",
+    "look": {
+     "size": 1.0046616297574154,
+     "hand": "skin_tan",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "stop",
+    "reach": 0.8775,
+    "separation": 0.3502,
+    "gap": 0.4038,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.124,
+    "entered_stop": 82.03600000002766,
+    "stopped": 82.03600000002766,
+    "end": 83.78700000003602,
+    "stop_after": 0.0
+   },
+   {
+    "start": 99.3030000001101,
+    "goal": "outside",
+    "look": {
+     "size": 1.1200947158900083,
+     "hand": "glove_purple",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 1.3687,
+    "separation": 0.7574,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.799,
+    "entered_stop": 99.31200000011015,
+    "stopped": 99.31200000011015,
+    "end": 102.17600000012382,
+    "stop_after": 0.0
+   },
+   {
+    "start": 115.81000000018892,
+    "goal": "stop",
+    "look": {
+     "size": 1.0720127300941755,
+     "hand": "skin_tan",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 0.2283,
+    "separation": 0.0435,
+    "gap": 0.0471,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.716,
+    "entered_stop": 116.18600000019072,
+    "stopped": 116.18600000019072,
+    "end": 121.72800000021718,
+    "stop_after": 0.0
+   },
+   {
+    "start": 138.27300000029618,
+    "goal": "stop",
+    "look": {
+     "size": 1.0659219719116801,
+     "hand": "skin_medium",
+     "sleeve": "sleeve_black"
+    },
+    "deepest": "stop",
+    "reach": 0.7261,
+    "separation": 0.3875,
+    "gap": 0.4201,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.591,
+    "entered_stop": 138.28100000029622,
+    "stopped": 138.28100000029622,
+    "end": 143.75400000032235,
+    "stop_after": 0.0
+   },
+   {
+    "start": 154.782000000375,
+    "goal": "outside",
+    "look": {
+     "size": 0.8564677072382544,
+     "hand": "glove_white",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "warning",
+    "reach": 1.334,
+    "separation": 0.867,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.921,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 156.65100000038393
+   },
+   {
+    "start": 169.230000000444,
+    "goal": "stop",
+    "look": {
+     "size": 0.9766416010312735,
+     "hand": "glove_purple",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.6312,
+    "separation": 0.3017,
+    "gap": 0.3266,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.455,
+    "entered_stop": 169.23800000044403,
+    "stopped": 169.48800000044523,
+    "end": 174.26700000046804,
+    "stop_after": 0.25
+   },
+   {
+    "start": 190.77500000054687,
+    "goal": "stop",
+    "look": {
+     "size": 1.0078162148110217,
+     "hand": "skin_dark",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "stop",
+    "reach": 0.8088,
+    "separation": 0.4299,
+    "gap": 0.5,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.829,
+    "entered_stop": 190.77600000054687,
+    "stopped": 190.77600000054687,
+    "end": 194.574000000565,
+    "stop_after": 0.0
+   },
+   {
+    "start": 213.59600000065583,
+    "goal": "outside",
+    "look": {
+     "size": 0.9554090123903523,
+     "hand": "glove_purple",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "warning",
+    "reach": 1.4317,
+    "separation": 0.8221,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.978,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 215.67100000066574
+   },
+   {
+    "start": 224.61800000070846,
+    "goal": "stop",
+    "look": {
+     "size": 1.0087318144543402,
+     "hand": "glove_purple",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.6254,
+    "separation": 0.4333,
+    "gap": 0.4182,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.183,
+    "entered_stop": 224.6250000007085,
+    "stopped": 224.90500000070983,
+    "end": 228.1880000007255,
+    "stop_after": 0.28
+   },
+   {
+    "start": 236.31800000076433,
+    "goal": "stop",
+    "look": {
+     "size": 0.9558152399541398,
+     "hand": "skin_tan",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.776,
+    "separation": 0.3173,
+    "gap": 0.3759,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.824,
+    "entered_stop": 236.66500000076599,
+    "stopped": 236.66500000076599,
+    "end": 239.5820000007799,
+    "stop_after": 0.0
+   },
+   {
+    "start": 246.55800000081322,
+    "goal": "stop",
+    "look": {
+     "size": 1.0150107741838261,
+     "hand": "skin_medium",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.3316,
+    "separation": 0.2521,
+    "gap": 0.2702,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.675,
+    "entered_stop": 247.02100000081543,
+    "stopped": 247.28100000081668,
+    "end": 250.67500000083288,
+    "stop_after": 0.26
+   },
+   {
+    "start": 258.42000000080105,
+    "goal": "warning",
+    "look": {
+     "size": 1.0995194314396999,
+     "hand": "glove_blue",
+     "sleeve": "coat_white"
+    },
+    "deepest": "warning",
+    "reach": 1.086,
+    "separation": 0.9946,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.756,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 261.30500000073283
+   },
+   {
+    "start": 273.9350000004342,
+    "goal": "stop",
+    "look": {
+     "size": 1.0648815990707639,
+     "hand": "skin_light",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 0.32,
+    "separation": 0.0069,
+    "gap": 0.1036,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.446,
+    "entered_stop": 274.4960000004209,
+    "stopped": 274.4960000004209,
+    "end": 281.2330000002616,
+    "stop_after": 0.0
+   }
+  ],
+  "provenance": {
+   "git commit": "d23785f3cc86ca45fe7493f9afcb8fcb2b6384c8",
+   "code fingerprint": "a58b20b687187c4fb064652b8cef1d351183533952619d3dd21396c055503829",
+   "procedure record name": null
+  }
+ }
+]
