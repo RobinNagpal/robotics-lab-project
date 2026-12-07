@@ -1,0 +1,63 @@
+{
+ "git commit": "24534f4014bda6995971bc6fb01971a5589cdbf7",
+ "listed files with uncommitted changes": [],
+ "code fingerprint (sha256 over the file list below)": "24d694451110491781ddc0b33d4c2eb664038248801142339200351a1944e134",
+ "separation settings (ssm.py)": {
+  "v_hand": 2.0,
+  "t_react": 0.2,
+  "stop_ramp": 0.3,
+  "t_settle": 0.05,
+  "t_stop_full": 0.35,
+  "t_stop_reduced": 0.125,
+  "hand_allowance": 0.03,
+  "z_depth": 0.02,
+  "z_robot": 0.01,
+  "v_full": 1.375,
+  "v_slow": 0.3438,
+  "slow_ramp": 0.4,
+  "robot_radius": 0.08,
+  "payload_radius": 0.13,
+  "stop_full": 1.9163,
+  "stop_slow": 0.8217,
+  "warning": 2.1162
+ },
+ "separation settings sha256": "f9954146cd11bcfcfd7cae385ebbf5ffcf400bc5b5f4c64043572cefcf9bb4db",
+ "files": {
+  "procedure scripts": {
+   "record_jobs.py": "6b24a320da03150ca40f9ae02fe0da840de41119abd98670423729c5574d232f",
+   "render.py": "341f31041c79c80a4e1020eec71cbd7148a24ac66ff611c0f484f77c3190970c",
+   "cameras.py": "d5c6a9aa51ac49104f50a0dd6dd26f26182e905856c0f7e8b8219ae2ac81d309",
+   "scene_plus.py": "aeba5c71e9f5aa46d758a4b57fb660ab607862c37e06380bcca4e3ae58768d9e",
+   "hand.py": "611c07162ce264c8e8a173f765b5af7604713545dc251dc92e3f60e25b410e5c",
+   "dataset.py": "25f70e3c97ce9a5ffd679860b2f7a4c093af3bd826967db9b05754a45508fffd",
+   "data_manifest.py": "db9d8366197526e03156d90d14ab7825efe617479c29363c29b6d1041a55ea37",
+   "train_yolo.py": "d4d2e0f6f25190c677852b5405aeccd6510f1d752a68b0e3d0c467f89c8ad9a0",
+   "evaluate.py": "b9c18031978006215cb781084b1cdaf910a10f7ec7477abf5938514d8fafdc99",
+   "nobody_scan.py": "a66bc8692587d4713935e268c4af33e6a702daad4cbccc41f59e669db45f5b44",
+   "release_check.py": "cb96efd86124ba0e0d734ea6026ef462460c7bd054efc4ac85f0baab78ca63e3",
+   "run_guarded.py": "e13ba901c67dbe530e017dd8e26e852d9b0692fc822ad5ce746b4324411df65c",
+   "compare_runs.py": "99951016bb380e4c16fbc87b390199f73204784f85b7b438a45cab58c6c491a6",
+   "provenance.py": "1c02ab9cd6fc1ca2a647eb17f3124183e6d173c80cfed8f070aa6ebedaa7f620",
+   "inject.py": "742ebf1ef00a17dd66fdc918b09ff415056d839bdcb1df75e6b8d84f9928c3d7",
+   "random_detector.py": "3416673c24aa8f1eef8b69e169a5c2a017bf53942f607a8fc706932fd3d8c6e2"
+  },
+  "safety code under test": {
+   "detector.py": "4d5b1fc7c9dab9c7e9f6a514030af15a403d325ba3683970691bd6ca2721fbcd",
+   "box_zone.py": "a67dc604b410d0903fcc991cd66fa4d907f1c4b3801c4bbcb7ef43322dc295ad",
+   "zones.py": "7f126d83df969bad769633776c8d7f667f7bc5388b5265a916ff4ed285caa261",
+   "ssm.py": "6a2837977f82a6e50a318c33e1d39f4c67e1079d798ed7ab82e6d18a95a25977",
+   "guard.py": "9500e3841a4fb5ec6d7bc56d75ac0cb915627721ad7aab2435fd259915b5cbea",
+   "sensing.py": "f59e8816ccb5386e8577c6119e85ee89325e6b81f18306f7bbebbf65626466d3",
+   "safety_log.py": "61a51d30e7d3d143d75c81921b2bbc1fc27c18e32c0d63ae58f03eff0cb2e854",
+   "registry.py": "ae6d22f866f53f355ca369328af298e69deb7c87258fb27ccc90f8b88ccab300",
+   "keys.py": "bce7fcf74b466ad52e3f13f0e995763557a0b0d51b59cf4950ad6e86d2951fc4"
+  },
+  "test plan": {
+   "docs/3-testing/3.1-test-plan.md": "52c27466b2365956b3001259be52827c0edc7ab89c4210ea943dfd92a13469b6"
+  },
+  "data records": {
+   "manifests/index.json": "8a7ee05df4311200806981e2fb997fddb2d222a0d0ecbefea609f32123378fa9",
+   "manifests/sealed/sealed.json": "fcd32982eea663043f97d83e3af40d8564bb9528e8e7dbc9bd2ed1ba8916968a"
+  }
+ }
+}
