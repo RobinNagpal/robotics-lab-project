@@ -7,11 +7,13 @@ simulation, and v3 itself is not changed.
 
 ![A person reaching in while the robot works](docs/2-solution/images/scene-person.jpg)
 
-## Status (2 Dec 2026)
+## Status (7 Dec 2026)
 
-**Built and working in simulation.** A person reached in 96 times during real v3 jobs, and the robot never
-touched them while it was moving. With nobody there, 18 of 20 jobs finish exactly as v3 does without the
-safety feature and 19 of 20 are loaded and balanced (the 20th fails in v3 too). **The tests for notified bodies are planned, not run yet.** Details:
+**Built, and tested the way a notified body would ask.** On a sealed test set the detector misses at most 0.75%
+of hands close to the robot and gave no false alarm in 7,272 empty-bench pictures; with a person reaching in
+during real jobs, 3 of 295 counted reaches got a late stop (no touch), so that test fails and is declared as a
+limit. 450 of 450 injected faults were handled safely. The technical file was reviewed as an inspector would, and
+a sample test report written. Only the short video is left. Details:
 [docs/0-where-we-are.md](docs/0-where-we-are.md).
 
 ## Where to read (in this order)
@@ -27,8 +29,12 @@ safety feature and 19 of 20 are loaded and balanced (the 20th fails in v3 too). 
 | 2.4 | [Safety layer](docs/2-solution/2.4-safety-layer.md) | slowing and stopping the arm without changing v3; watchdog, limits, log, registry |
 | 2.5 | [Stop distance and floor scanner](docs/2-solution/2.5-separation-and-floor-scanner.md) | how close a hand may come, the gentle stop, the floor scanner |
 | 2.6 | [Whole system runs](docs/2-solution/2.6-whole-system-runs.md) | everything together in real jobs, and what that found |
-| 3.0 | [Testing overview](docs/3-testing/3.0-testing-overview.md) | the tests for a notified body in plain words: the law, the three packages, what is left |
+| 3.0 | [Testing overview](docs/3-testing/3.0-testing-overview.md) | the tests for a notified body in plain words: the law, the three packages, where they stand |
 | 3.1 | [Test plan](docs/3-testing/3.1-test-plan.md) | the full plan: every test, clause, number and source |
+| 3.2 | [Phase 1 results](docs/3-testing/3.2-phase-1-results.md) | the ML tests on the sealed test set |
+| 3.3 | [Package 3 results](docs/3-testing/3.3-package-3-results.md) | the "break it on purpose" tests: faults and emergency stops in real jobs |
+| 3.4 | [Package 1 review](docs/3-testing/3.4-package-1-review.md) | the technical file read as an inspector would: scope and gaps |
+| 3.5 | [Sample test report](docs/3-testing/3.5-sample-test-report.md) | the report a testing lab would write, with our results |
 
 The full working notes behind each page are in [docs/details/](docs/details/README.md).
 
@@ -75,7 +81,7 @@ Joined (phase 3):
 | `sensing.py` | the person during a job (with the walk-up), the floor scanner, the RGB-D camera with sensor noise, the YOLO and perfect detectors (either rule), contact measuring |
 | `run_guarded.py` | v3's whole job with the guard on, and a person reaching in if asked |
 | `models/registry.json` | the signed registry: v1, v2, v4 and v5, v5 active (the model files themselves are not committed) |
-| `tests/` | 93 tests: v3's scene, physics and cameras unchanged; zones, hand, reaches; guard, watchdog, normal layer; log, registry, signing; the joined parts; separation distances, the robot's outline, the controlled stop, the floor scanner |
+| `tests/` | 132 tests: v3's scene, physics and cameras unchanged; zones, hand, reaches; guard, watchdog, normal layer; log, registry, signing; the joined parts; separation distances, the robot's outline, the controlled stop, the floor scanner |
 
 ## How to run
 
