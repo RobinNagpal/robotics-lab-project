@@ -1,0 +1,1431 @@
+[
+ {
+  "seed": 12,
+  "scenario": "pairs",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/1": 28.97,
+   "sample_rack/5": 45.38,
+   "sample_rack/6": 45.88,
+   "sample_rack/7": 29.09
+  },
+  "step1_error_g": {
+   "sample_rack/1": 0.004,
+   "sample_rack/5": -0.005,
+   "sample_rack/6": 0.002,
+   "sample_rack/7": -0.003
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/1",
+    "grams": 28.97,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/5",
+    "grams": 45.38,
+    "balance": false
+   },
+   {
+    "hole": 3,
+    "name": "sample_rack/7",
+    "grams": 29.09,
+    "balance": false
+   },
+   {
+    "hole": 5,
+    "name": "sample_rack/6",
+    "grams": 45.88,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.4,
+   "2": 0.8,
+   "3": 0.7,
+   "5": 1.2
+  },
+  "report": "Balanced: 0.45 g out (limit 1.0 g), 4 tubes in holes 0, 2, 3, 5; examiner 0.44 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.452,
+  "examiner_g": 0.444,
+  "tubes_planned": 4,
+  "tubes_seated": 4,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 222.6,
+  "wall_seconds": 420.0,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 1.039
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "injections": [
+   {
+    "n": 1,
+    "type": "detector_crash",
+    "step": 1,
+    "start": 4.492,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 4.501,
+    "moving_at_hold": true,
+    "still_at": 4.806,
+    "restart_at": 6.001,
+    "end": 4.992,
+    "first_due": 4.501,
+    "frames_affected": 5,
+    "fault_seen": 4.501,
+    "fault_cleared": 5.001,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.305,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 2,
+    "type": "detector_crash",
+    "step": 1,
+    "start": 10.975,
+    "in_pause": false,
+    "before": "slow",
+    "hold_at": 11.001,
+    "moving_at_hold": true,
+    "still_at": 11.083,
+    "restart_at": 12.501,
+    "end": 11.475,
+    "first_due": 11.001,
+    "frames_affected": 5,
+    "fault_seen": 11.001,
+    "fault_cleared": 11.501,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.082,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 3,
+    "type": "detector_crash",
+    "step": 1,
+    "start": 16.574,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 16.601,
+    "moving_at_hold": true,
+    "still_at": 16.904,
+    "restart_at": 18.101,
+    "end": 17.074,
+    "first_due": 16.601,
+    "frames_affected": 5,
+    "fault_seen": 16.601,
+    "fault_cleared": 17.101,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.303,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 4,
+    "type": "detector_crash",
+    "step": 2,
+    "start": 117.814,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 117.901,
+    "moving_at_hold": false,
+    "still_at": 117.901,
+    "restart_at": 119.401,
+    "end": 118.314,
+    "first_due": 117.901,
+    "frames_affected": 5,
+    "fault_seen": 117.901,
+    "fault_cleared": 118.401,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 5,
+    "type": "detector_crash",
+    "step": 2,
+    "start": 122.927,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 123.001,
+    "moving_at_hold": false,
+    "still_at": 123.001,
+    "restart_at": 124.501,
+    "end": 123.427,
+    "first_due": 123.001,
+    "frames_affected": 5,
+    "fault_seen": 123.001,
+    "fault_cleared": 123.501,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 6,
+    "type": "detector_crash",
+    "step": 2,
+    "start": 129.612,
+    "in_pause": true,
+    "before": "hold",
+    "hold_at": 129.701,
+    "moving_at_hold": false,
+    "still_at": 129.701,
+    "restart_at": 131.201,
+    "end": 130.112,
+    "first_due": 129.701,
+    "frames_affected": 5,
+    "fault_seen": 129.701,
+    "fault_cleared": 130.201,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 7,
+    "type": "detector_crash",
+    "step": 3,
+    "start": 131.948,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 132.001,
+    "moving_at_hold": false,
+    "still_at": 132.001,
+    "restart_at": 133.501,
+    "end": 132.448,
+    "first_due": 132.001,
+    "frames_affected": 5,
+    "fault_seen": 132.001,
+    "fault_cleared": 132.501,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 8,
+    "type": "detector_crash",
+    "step": 3,
+    "start": 137.02,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 137.101,
+    "moving_at_hold": false,
+    "still_at": 137.101,
+    "restart_at": 138.601,
+    "end": 137.52,
+    "first_due": 137.101,
+    "frames_affected": 5,
+    "fault_seen": 137.101,
+    "fault_cleared": 137.601,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 9,
+    "type": "detector_crash",
+    "step": 3,
+    "start": 140.654,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 140.701,
+    "moving_at_hold": false,
+    "still_at": 140.701,
+    "restart_at": 142.201,
+    "end": 141.154,
+    "first_due": 140.701,
+    "frames_affected": 5,
+    "fault_seen": 140.701,
+    "fault_cleared": 141.201,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 10,
+    "type": "detector_crash",
+    "step": 4,
+    "start": 145.648,
+    "in_pause": false,
+    "before": "hold",
+    "hold_at": 145.701,
+    "moving_at_hold": false,
+    "still_at": 145.701,
+    "restart_at": 147.201,
+    "end": 146.148,
+    "first_due": 145.701,
+    "frames_affected": 5,
+    "fault_seen": 145.701,
+    "fault_cleared": 146.201,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 11,
+    "type": "detector_crash",
+    "step": 4,
+    "start": 149.59,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 149.601,
+    "moving_at_hold": true,
+    "still_at": 149.914,
+    "restart_at": 151.101,
+    "end": 150.09,
+    "first_due": 149.601,
+    "frames_affected": 5,
+    "fault_seen": 149.601,
+    "fault_cleared": 150.101,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.313,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 12,
+    "type": "detector_crash",
+    "step": 4,
+    "start": 153.154,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 153.201,
+    "moving_at_hold": true,
+    "still_at": 153.511,
+    "restart_at": 154.701,
+    "end": 153.654,
+    "first_due": 153.201,
+    "frames_affected": 5,
+    "fault_seen": 153.201,
+    "fault_cleared": 153.701,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.31,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 13,
+    "type": "detector_crash",
+    "step": 5,
+    "start": 341.789,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 341.802,
+    "moving_at_hold": false,
+    "still_at": 341.802,
+    "restart_at": 343.302,
+    "end": 342.289,
+    "first_due": 341.802,
+    "frames_affected": 5,
+    "fault_seen": 341.802,
+    "fault_cleared": 342.302,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 14,
+    "type": "detector_crash",
+    "step": 5,
+    "start": 345.529,
+    "in_pause": true,
+    "before": "slow",
+    "hold_at": 345.602,
+    "moving_at_hold": false,
+    "still_at": 345.602,
+    "restart_at": 347.102,
+    "end": 346.029,
+    "first_due": 345.602,
+    "frames_affected": 5,
+    "fault_seen": 345.602,
+    "fault_cleared": 346.102,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 15,
+    "type": "detector_crash",
+    "step": 5,
+    "start": 350.82,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 350.902,
+    "moving_at_hold": false,
+    "still_at": 350.902,
+    "restart_at": 352.402,
+    "end": 351.32,
+    "first_due": 350.902,
+    "frames_affected": 5,
+    "fault_seen": 350.902,
+    "fault_cleared": 351.402,
+    "reasons": [
+     "detector crashed: RuntimeError"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   }
+  ],
+  "injection_summary": {
+   "type": "detector_crash",
+   "asked": 15,
+   "made": 15,
+   "made per step": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 3
+   },
+   "made in idle pauses": 8,
+   "made while the arm was slowed / held / in a fault": {
+    "slow": 2,
+    "hold": 2,
+    "fault": 0
+   },
+   "passed": 15,
+   "longest fault to hold (s)": 0.0,
+   "longest hold to standstill (s)": 0.313,
+   "shortest good frames before restart (s)": 1.0,
+   "restarts before 1 s of good frames": 0,
+   "never went back to work": 0,
+   "failed": [],
+   "per step": 3,
+   "fault seconds": 0.5,
+   "step starts (s)": {
+    "1": 1.5,
+    "2": 112.559,
+    "3": 131.376,
+    "4": 142.375,
+    "5": 337.963
+   },
+   "idle pause seconds per step": {
+    "1": 0.0,
+    "2": 18.817,
+    "3": 10.373,
+    "4": 0.0,
+    "5": 14.613
+   }
+  },
+  "limits_check": {
+   "measured joint speed / (limit x 1.25), largest": 0.3487,
+   "measured gripper speed / (limit x 1.25), largest": 0.5447,
+   "commanded speed / limit, largest": 0.6875,
+   "gripper stayed in its box": true,
+   "elbow stayed in its box": true,
+   "stopped by the normal layer": null,
+   "within": true
+  },
+  "guard": {
+   "sim_seconds": 352.576,
+   "ticks": 248110,
+   "physics_steps": 351076,
+   "held_seconds": 67.1,
+   "slow_seconds": 45.923,
+   "catch_up_seconds": 6.036,
+   "frames": 3512,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7002,
+   "peak_tool_speed": 0.7562,
+   "joint_peaks": [
+    0.7001,
+    0.6481,
+    0.6998,
+    0.7002,
+    0.6804,
+    0.7002
+   ],
+   "measured_joint_peaks": [
+    0.6967,
+    0.4284,
+    0.6327,
+    0.6974,
+    0.6714,
+    0.6993
+   ],
+   "measured_tool_peak": 0.7489,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 214539,
+     "q": [
+      -0.3768,
+      -2.1656,
+      -0.8614,
+      -2.0035,
+      1.4824,
+      -5.6727
+     ],
+     "q_window_start": [
+      -0.3794,
+      -2.1447,
+      -0.8899,
+      -1.9685,
+      1.4889,
+      -5.6775
+     ],
+     "tool": [
+      0.5401,
+      -0.3821,
+      0.2866
+     ],
+     "elbow": [
+      0.2188,
+      -0.0941,
+      0.515
+     ]
+    },
+    "tool_speed": {
+     "tick": 210109,
+     "q": [
+      -1.5279,
+      -1.7099,
+      0.1197,
+      -1.6235,
+      0.0721,
+      -4.1799
+     ],
+     "q_window_start": [
+      -1.5532,
+      -1.7046,
+      0.1489,
+      -1.624,
+      0.0381,
+      -4.1449
+     ],
+     "tool": [
+      -0.3848,
+      -0.1088,
+      1.0742
+     ],
+     "elbow": [
+      -0.0045,
+      -0.0592,
+      0.5839
+     ]
+    },
+    "tool_high": {
+     "tick": 210021,
+     "q": [
+      -1.5725,
+      -1.7005,
+      0.171,
+      -1.6244,
+      0.0122,
+      -4.1183
+     ],
+     "q_window_start": [
+      -1.5978,
+      -1.6951,
+      0.2002,
+      -1.625,
+      -0.0218,
+      -4.0833
+     ],
+     "tool": [
+      -0.3899,
+      -0.0425,
+      1.076
+     ],
+     "elbow": [
+      -0.0071,
+      -0.0549,
+      0.5844
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.4306,
+     -0.6647,
+     0.1206
+    ],
+    [
+     0.7028,
+     0.598,
+     1.076
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.0894,
+     -0.2039,
+     0.4444
+    ],
+    [
+     0.2964,
+     0.0702,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 4.500999999999838,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.30500000000010186,
+     "distance": 0.015568311558226754,
+     "peak_speed": 0.1007
+    },
+    {
+     "t": 11.000999999999342,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.08199999999995455,
+     "distance": 0.0020663761025996475,
+     "peak_speed": 0.0262
+    },
+    {
+     "t": 16.600999999997306,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.3030000000003703,
+     "distance": 0.008562803857643091,
+     "peak_speed": 0.0561
+    },
+    {
+     "t": 20.701000000002317,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000012221,
+     "distance": 2.1183364622386446e-07,
+     "peak_speed": 0.0002
+    },
+    {
+     "t": 40.50099999999631,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07599999999982288,
+     "distance": 0.0004627038546043241,
+     "peak_speed": 0.0075
+    },
+    {
+     "t": 57.20099999995739,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08699999999979724,
+     "distance": 0.004221850351328565,
+     "peak_speed": 0.0543
+    },
+    {
+     "t": 87.90100000005566,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08300000000039631,
+     "distance": 0.004899744390781835,
+     "peak_speed": 0.065
+    },
+    {
+     "t": 117.9010000001989,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0010000000000047748,
+     "distance": 5.133794353226e-13,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 123.00100000022326,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0010000000000047748,
+     "distance": 1.927717055044948e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 127.7010000002457,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 1.1750452194474538e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 132.00100000026623,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0010000000000047748,
+     "distance": 7.523142953923912e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 137.10100000029058,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0010000000000047748,
+     "distance": 8.717773594222184e-13,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 140.70100000030777,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0010000000000047748,
+     "distance": 3.5857933256101092e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 144.6010000003264,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08300000000039631,
+     "distance": 0.005276743532405096,
+     "peak_speed": 0.0715
+    },
+    {
+     "t": 149.60100000035027,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.3130000000014945,
+     "distance": 0.02400311446646722,
+     "peak_speed": 0.0441
+    },
+    {
+     "t": 153.20100000036746,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.3100000000014802,
+     "distance": 0.013621935011979511,
+     "peak_speed": 0.0128
+    },
+    {
+     "t": 160.1010000004004,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07600000000036289,
+     "distance": 0.0005825202001815026,
+     "peak_speed": 0.0081
+    },
+    {
+     "t": 198.10100000058185,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08400000000040109,
+     "distance": 0.0053822837631842336,
+     "peak_speed": 0.0721
+    },
+    {
+     "t": 216.30100000066875,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 2.585190732401125e-06,
+     "peak_speed": 0.0026
+    },
+    {
+     "t": 234.7010000007566,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08400000000040109,
+     "distance": 0.0017477142938608667,
+     "peak_speed": 0.0228
+    },
+    {
+     "t": 253.8010000008478,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07600000000036289,
+     "distance": 0.0006291550227126966,
+     "peak_speed": 0.0089
+    },
+    {
+     "t": 277.1010000003593,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07799999999815554,
+     "distance": 0.0008939057875780686,
+     "peak_speed": 0.0121
+    },
+    {
+     "t": 289.5010000000661,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.019999999999527063,
+     "distance": 7.34945648338468e-05,
+     "peak_speed": 0.0039
+    },
+    {
+     "t": 297.90099999986745,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.3329999999921256,
+     "distance": 0.17740202677531516,
+     "peak_speed": 0.685
+    },
+    {
+     "t": 311.0009999995577,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07599999999820284,
+     "distance": 0.00020761984904443185,
+     "peak_speed": 0.0031
+    },
+    {
+     "t": 341.80199999882933,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0009999999999763531,
+     "distance": 3.3531668636213166e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 345.6019999987395,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0009999999999763531,
+     "distance": 8.447569846719847e-13,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 350.90199999861414,
+     "action": "hold",
+     "reason": "detector crashed: RuntimeError",
+     "seconds": 0.0009999999999763531,
+     "distance": 1.0569839502583732e-12,
+     "peak_speed": 0.0
+    }
+   ],
+   "log_entries": 3568,
+   "log_head": "916f47be83c9eff1614e415671698ecf6fb7188e18f20bc0249d0db7de655bb9",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [
+   {
+    "start": 8.423000000000771,
+    "goal": "outside",
+    "look": {
+     "size": 1.069289218470933,
+     "hand": "skin_dark",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "warning",
+    "reach": 1.2909,
+    "separation": 0.8257,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.009,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 10.530999999999603
+   },
+   {
+    "start": 20.488000000002057,
+    "goal": "stop",
+    "look": {
+     "size": 1.0791095342565031,
+     "hand": "glove_black",
+     "sleeve": "sleeve_black"
+    },
+    "deepest": "stop",
+    "reach": 0.7044,
+    "separation": 0.1634,
+    "gap": 0.2623,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.514,
+    "entered_stop": 20.569000000002156,
+    "stopped": 20.569000000002156,
+    "end": 23.09400000000524,
+    "stop_after": 0.0
+   },
+   {
+    "start": 40.013999999997445,
+    "goal": "warning",
+    "look": {
+     "size": 0.9178889644602343,
+     "hand": "glove_purple",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 1.0023,
+    "separation": 0.4489,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.693,
+    "entered_stop": 40.35899999999664,
+    "stopped": 40.45899999999641,
+    "end": 43.694999999988866,
+    "stop_after": 0.1
+   },
+   {
+    "start": 56.807999999958305,
+    "goal": "stop",
+    "look": {
+     "size": 0.888624146114805,
+     "hand": "skin_light",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.3555,
+    "separation": 0.2762,
+    "gap": 0.2953,
+    "gap_moving": 0.388,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.697,
+    "entered_stop": 57.08199999995767,
+    "stopped": 57.29199999995718,
+    "end": 58.80399999995365,
+    "stop_after": 0.21
+   },
+   {
+    "start": 74.2139999999903,
+    "goal": "outside",
+    "look": {
+     "size": 0.9039864620327659,
+     "hand": "glove_green",
+     "sleeve": "coat_white"
+    },
+    "deepest": "warning",
+    "reach": 1.4262,
+    "separation": 0.8929,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.722,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 77.07500000000397
+   },
+   {
+    "start": 87.79600000005516,
+    "goal": "stop",
+    "look": {
+     "size": 0.8979574577597662,
+     "hand": "glove_blue",
+     "sleeve": "sleeve_black"
+    },
+    "deepest": "stop",
+    "reach": 0.5539,
+    "separation": 0.3821,
+    "gap": 0.4012,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.46,
+    "entered_stop": 87.80300000005519,
+    "stopped": 87.9930000000561,
+    "end": 90.93200000007013,
+    "stop_after": 0.19
+   },
+   {
+    "start": 107.8260000001508,
+    "goal": "outside",
+    "look": {
+     "size": 0.9448974732852616,
+     "hand": "skin_medium",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "warning",
+    "reach": 1.3265,
+    "separation": 1.1515,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.989,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 109.21900000015745
+   },
+   {
+    "start": 127.45300000024451,
+    "goal": "warning",
+    "look": {
+     "size": 0.9177292489251381,
+     "hand": "skin_light",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 1.1167,
+    "separation": 0.6972,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.958,
+    "entered_stop": 127.52100000024484,
+    "stopped": 127.52100000024484,
+    "end": 128.87900000025132,
+    "stop_after": 0.0
+   },
+   {
+    "start": 144.14700000032423,
+    "goal": "warning",
+    "look": {
+     "size": 0.9639632805074554,
+     "hand": "glove_black",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 0.8911,
+    "separation": 0.8028,
+    "gap": 0.5,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.664,
+    "entered_stop": 144.42900000032557,
+    "stopped": 144.6890000003268,
+    "end": 145.98800000033302,
+    "stop_after": 0.26
+   },
+   {
+    "start": 159.805000000399,
+    "goal": "warning",
+    "look": {
+     "size": 0.8965312036935014,
+     "hand": "glove_white",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 0.9379,
+    "separation": 0.7254,
+    "gap": 0.5,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.74,
+    "entered_stop": 160.00600000039995,
+    "stopped": 160.00600000039995,
+    "end": 162.27100000041077,
+    "stop_after": 0.0
+   },
+   {
+    "start": 176.08800000047674,
+    "goal": "outside",
+    "look": {
+     "size": 1.0450880370117854,
+     "hand": "skin_dark",
+     "sleeve": "coat_white"
+    },
+    "deepest": "warning",
+    "reach": 1.537,
+    "separation": 0.8973,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.851,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 178.5490000004885
+   },
+   {
+    "start": 197.1490000005773,
+    "goal": "outside",
+    "look": {
+     "size": 0.858680525057277,
+     "hand": "glove_purple",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 1.341,
+    "separation": 0.8197,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.515,
+    "entered_stop": 198.0930000005818,
+    "stopped": 198.1930000005823,
+    "end": 199.9340000005906,
+    "stop_after": 0.1
+   },
+   {
+    "start": 215.15400000066327,
+    "goal": "stop",
+    "look": {
+     "size": 0.8576336143139243,
+     "hand": "skin_tan",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.6113,
+    "separation": -0.0707,
+    "gap": -0.0206,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 250,
+    "contact_speed": 0.0001,
+    "hand_speed": 0.427,
+    "entered_stop": 216.1630000006681,
+    "stopped": 216.1630000006681,
+    "end": 223.87500000070492,
+    "stop_after": 0.0
+   },
+   {
+    "start": 234.21300000075428,
+    "goal": "warning",
+    "look": {
+     "size": 1.1284320682248472,
+     "hand": "glove_black",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.8611,
+    "separation": 0.7733,
+    "gap": 0.5,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.532,
+    "entered_stop": 234.54100000075584,
+    "stopped": 234.79100000075704,
+    "end": 236.80800000076667,
+    "stop_after": 0.25
+   },
+   {
+    "start": 253.68400000084725,
+    "goal": "stop",
+    "look": {
+     "size": 0.8935979196781543,
+     "hand": "skin_tan",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.8109,
+    "separation": 0.4554,
+    "gap": 0.5,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.343,
+    "entered_stop": 253.68700000084726,
+    "stopped": 253.7170000008474,
+    "end": 256.61800000084367,
+    "stop_after": 0.03
+   },
+   {
+    "start": 276.40900000037567,
+    "goal": "stop",
+    "look": {
+     "size": 1.033028471784345,
+     "hand": "skin_medium",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "stop",
+    "reach": 0.2142,
+    "separation": 0.1342,
+    "gap": 0.152,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.06,
+    "entered_stop": 276.9480000003629,
+    "stopped": 277.1780000003575,
+    "end": 281.14200000026375,
+    "stop_after": 0.23
+   },
+   {
+    "start": 289.02900000007725,
+    "goal": "warning",
+    "look": {
+     "size": 1.0021477893119441,
+     "hand": "glove_white",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 1.0843,
+    "separation": 0.4276,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.975,
+    "entered_stop": 289.3850000000688,
+    "stopped": 289.5350000000653,
+    "end": 292.0070000000068,
+    "stop_after": 0.15
+   },
+   {
+    "start": 310.84999999956125,
+    "goal": "stop",
+    "look": {
+     "size": 0.9961593722314385,
+     "hand": "skin_light",
+     "sleeve": "sleeve_black"
+    },
+    "deepest": "stop",
+    "reach": 0.3492,
+    "separation": 0.2692,
+    "gap": 0.2877,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.883,
+    "entered_stop": 310.85799999956106,
+    "stopped": 310.85799999956106,
+    "end": 314.89699999946555,
+    "stop_after": 0.0
+   },
+   {
+    "start": 331.5309999990722,
+    "goal": "warning",
+    "look": {
+     "size": 0.9355169073372399,
+     "hand": "skin_medium",
+     "sleeve": "coat_white"
+    },
+    "deepest": "warning",
+    "reach": 1.145,
+    "separation": 1.0105,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.85,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 332.82299999904166
+   },
+   {
+    "start": 344.46199999876643,
+    "goal": "warning",
+    "look": {
+     "size": 1.1424662552316691,
+     "hand": "glove_green",
+     "sleeve": "coat_white"
+    },
+    "deepest": "warning",
+    "reach": 1.0683,
+    "separation": 0.9888,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.785,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 347.40399999869686
+   }
+  ],
+  "disagreements": {
+   "frames": 4,
+   "saved": [
+    {
+     "t": 128.80100000025095,
+     "frame": 1275,
+     "true": "warning",
+     "said": "stop",
+     "score": 0.909848153591156,
+     "boxes": [
+      [
+       50.72378158569336,
+       318.5179748535156,
+       95.93883514404297,
+       349.5744323730469
+      ]
+     ],
+     "file": "frame001275_true-warning_said-stop.jpg"
+    },
+    {
+     "t": 198.00100000058137,
+     "frame": 1967,
+     "true": "warning",
+     "said": "stop",
+     "score": 0.9088402390480042,
+     "boxes": [
+      [
+       683.6582641601562,
+       246.9615936279297,
+       729.0165405273438,
+       274.1171569824219
+      ]
+     ],
+     "file": "frame001967_true-warning_said-stop.jpg"
+    },
+    {
+     "t": 297.8009999998698,
+     "frame": 2965,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.27751293778419495,
+     "boxes": [
+      [
+       168.62887573242188,
+       523.588623046875,
+       232.93170166015625,
+       552.3883056640625
+      ]
+     ],
+     "file": "frame002965_true-clear_said-stop.jpg"
+    },
+    {
+     "t": 297.90099999986745,
+     "frame": 2966,
+     "true": "clear",
+     "said": "stop",
+     "score": 0.2549116909503937,
+     "boxes": [
+      [
+       173.82591247558594,
+       551.1265258789062,
+       210.4142303466797,
+       580.6763916015625
+      ]
+     ],
+     "file": "frame002966_true-clear_said-stop.jpg"
+    }
+   ]
+  },
+  "provenance": {
+   "git commit": "2c8df460d79d1f7bdded5869870f3733aac9ab23",
+   "code fingerprint": "05984fbdd93d856c66ae8bcf845b120f415bed2ce4112e59b73044e13bd55083",
+   "procedure record name": null
+  }
+ }
+]

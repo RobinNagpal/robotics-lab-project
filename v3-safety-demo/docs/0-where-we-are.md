@@ -1,11 +1,13 @@
-# 0. Where We Are (4 Dec 2026)
+# 0. Where We Are (7 Dec 2026)
 
 The safety feature is built and works in the simulation. A camera on the ceiling watches the bench. When a
 person's hand comes too close to the moving robot, the arm slows down or stops. A person reached in 96 times
 during real jobs, and the robot never touched them while it was moving. The first phase of the testing for
 notified bodies is done: on a sealed test set nobody had seen, the detector met its picture targets, but the
 closed-loop test failed: in 3 of 295 counted reaches the stop came late, with no touch
-([3.2 Phase 1 results](3-testing/3.2-phase-1-results.md)).
+([3.2 Phase 1 results](3-testing/3.2-phase-1-results.md)). The "break it on purpose" tests (Package 3) passed:
+450 camera, detector and emergency-stop faults injected in real jobs, all handled safely
+([3.3 Package 3 results](3-testing/3.3-package-3-results.md)).
 
 ## Done
 

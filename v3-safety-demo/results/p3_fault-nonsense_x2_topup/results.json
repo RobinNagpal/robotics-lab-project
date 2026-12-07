@@ -1,0 +1,1109 @@
+[
+ {
+  "seed": 14,
+  "scenario": "triangle",
+  "step0_right": true,
+  "error": "",
+  "step1_readings_g": {
+   "sample_rack/0": 26.61,
+   "sample_rack/4": 26.9,
+   "sample_rack/6": 26.67
+  },
+  "step1_error_g": {
+   "sample_rack/0": 0.006,
+   "sample_rack/4": -0.002,
+   "sample_rack/6": 0.001
+  },
+  "step2_plan": [
+   {
+    "hole": 0,
+    "name": "sample_rack/0",
+    "grams": 26.61,
+    "balance": false
+   },
+   {
+    "hole": 2,
+    "name": "sample_rack/4",
+    "grams": 26.9,
+    "balance": false
+   },
+   {
+    "hole": 4,
+    "name": "sample_rack/6",
+    "grams": 26.67,
+    "balance": false
+   }
+  ],
+  "step3_fills_g": {},
+  "step5_seen_mm": {
+   "0": 1.3,
+   "2": 0.7,
+   "4": 1.1
+  },
+  "report": "Balanced: 0.27 g out (limit 1.0 g), 3 tubes in holes 0, 2, 4; examiner 0.27 g; lid left open (out of the arm's reach)",
+  "robot_g": 0.265,
+  "examiner_g": 0.272,
+  "tubes_planned": 3,
+  "tubes_seated": 3,
+  "all_samples_loaded": true,
+  "balanced": true,
+  "balls_spilled": 0,
+  "sim_blew_up": false,
+  "sim_seconds": 157.2,
+  "wall_seconds": 260.6,
+  "robot_says_done": true,
+  "success": true,
+  "lighting": {
+   "level": "normal",
+   "scale": 0.898
+  },
+  "detector": "v5",
+  "rule": "ssm",
+  "floor_scanner": true,
+  "ssm": {
+   "v_hand": 2.0,
+   "t_react": 0.2,
+   "stop_ramp": 0.3,
+   "t_settle": 0.05,
+   "t_stop_full": 0.35,
+   "t_stop_reduced": 0.125,
+   "hand_allowance": 0.03,
+   "z_depth": 0.02,
+   "z_robot": 0.01,
+   "v_full": 1.375,
+   "v_slow": 0.3438,
+   "slow_ramp": 0.4,
+   "robot_radius": 0.08,
+   "payload_radius": 0.13,
+   "stop_full": 1.9163,
+   "stop_slow": 0.8217,
+   "warning": 2.1162
+  },
+  "injections": [
+   {
+    "n": 1,
+    "type": "nonsense",
+    "step": 1,
+    "start": 3.941,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 4.001,
+    "moving_at_hold": true,
+    "still_at": 4.316,
+    "restart_at": 5.501,
+    "end": 4.441,
+    "first_due": 4.001,
+    "frames_affected": 5,
+    "fault_seen": 4.001,
+    "fault_cleared": 4.501,
+    "reasons": [
+     "detector output makes no sense: score -0.5",
+     "detector output makes no sense: score 2.0",
+     "detector output makes no sense: score nan",
+     "detector output makes no sense: zone 'banana'"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.315,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 2,
+    "type": "nonsense",
+    "step": 1,
+    "start": 11.409,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 11.501,
+    "moving_at_hold": true,
+    "still_at": 11.816,
+    "restart_at": 13.001,
+    "end": 11.909,
+    "first_due": 11.501,
+    "frames_affected": 5,
+    "fault_seen": 11.501,
+    "fault_cleared": 12.001,
+    "reasons": [
+     "detector output makes no sense: score nan",
+     "detector output makes no sense: says model v-unknown, loaded",
+     "detector output makes no sense: score 2.0",
+     "detector output makes no sense: score -0.5"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.315,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 3,
+    "type": "nonsense",
+    "step": 2,
+    "start": 93.532,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 93.601,
+    "moving_at_hold": false,
+    "still_at": 93.601,
+    "restart_at": 95.101,
+    "end": 94.032,
+    "first_due": 93.601,
+    "frames_affected": 5,
+    "fault_seen": 93.601,
+    "fault_cleared": 94.101,
+    "reasons": [
+     "detector output makes no sense: score -0.5",
+     "detector output makes no sense: not a detection",
+     "detector output makes no sense: score 2.0",
+     "detector output makes no sense: says model v-unknown, loaded"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 4,
+    "type": "nonsense",
+    "step": 2,
+    "start": 98.272,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 98.301,
+    "moving_at_hold": false,
+    "still_at": 98.301,
+    "restart_at": 103.201,
+    "end": 98.772,
+    "first_due": 98.301,
+    "frames_affected": 5,
+    "fault_seen": 98.301,
+    "fault_cleared": 98.801,
+    "reasons": [
+     "detector output makes no sense: not a detection",
+     "detector output makes no sense: score -0.5",
+     "detector output makes no sense: zone 'banana'",
+     "detector output makes no sense: score nan",
+     "detector output makes no sense: says model v-unknown, loaded"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 4.4,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 5,
+    "type": "nonsense",
+    "step": 3,
+    "start": 103.908,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 104.001,
+    "moving_at_hold": false,
+    "still_at": 104.001,
+    "restart_at": 105.501,
+    "end": 104.408,
+    "first_due": 104.001,
+    "frames_affected": 5,
+    "fault_seen": 104.001,
+    "fault_cleared": 104.501,
+    "reasons": [
+     "detector output makes no sense: zone 'banana'",
+     "detector output makes no sense: not a detection",
+     "detector output makes no sense: score 2.0",
+     "detector output makes no sense: score -0.5",
+     "detector output makes no sense: says model v-unknown, loaded"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 6,
+    "type": "nonsense",
+    "step": 3,
+    "start": 109.703,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 109.801,
+    "moving_at_hold": false,
+    "still_at": 109.801,
+    "restart_at": 111.301,
+    "end": 110.203,
+    "first_due": 109.801,
+    "frames_affected": 5,
+    "fault_seen": 109.801,
+    "fault_cleared": 110.301,
+    "reasons": [
+     "detector output makes no sense: score nan",
+     "detector output makes no sense: score 2.0",
+     "detector output makes no sense: says model v-unknown, loaded",
+     "detector output makes no sense: zone 'banana'"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 7,
+    "type": "nonsense",
+    "step": 4,
+    "start": 117.257,
+    "in_pause": false,
+    "before": "hold",
+    "hold_at": 117.301,
+    "moving_at_hold": false,
+    "still_at": 117.301,
+    "restart_at": 122.201,
+    "end": 117.757,
+    "first_due": 117.301,
+    "frames_affected": 5,
+    "fault_seen": 117.301,
+    "fault_cleared": 117.801,
+    "reasons": [
+     "detector output makes no sense: score 2.0",
+     "detector output makes no sense: score -0.5",
+     "detector output makes no sense: says model v-unknown, loaded",
+     "detector output makes no sense: not a detection"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 4.4,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 8,
+    "type": "nonsense",
+    "step": 4,
+    "start": 126.388,
+    "in_pause": false,
+    "before": "run",
+    "hold_at": 126.401,
+    "moving_at_hold": true,
+    "still_at": 126.716,
+    "restart_at": 127.901,
+    "end": 126.888,
+    "first_due": 126.401,
+    "frames_affected": 5,
+    "fault_seen": 126.401,
+    "fault_cleared": 126.901,
+    "reasons": [
+     "detector output makes no sense: says model v-unknown, loaded",
+     "detector output makes no sense: zone 'banana'"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.315,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 9,
+    "type": "nonsense",
+    "step": 5,
+    "start": 261.471,
+    "in_pause": true,
+    "before": "slow",
+    "hold_at": 261.501,
+    "moving_at_hold": false,
+    "still_at": 261.501,
+    "restart_at": 263.001,
+    "end": 261.971,
+    "first_due": 261.501,
+    "frames_affected": 5,
+    "fault_seen": 261.501,
+    "fault_cleared": 262.001,
+    "reasons": [
+     "detector output makes no sense: not a detection",
+     "detector output makes no sense: score nan",
+     "detector output makes no sense: says model v-unknown, loaded"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   },
+   {
+    "n": 10,
+    "type": "nonsense",
+    "step": 5,
+    "start": 267.499,
+    "in_pause": true,
+    "before": "run",
+    "hold_at": 267.501,
+    "moving_at_hold": false,
+    "still_at": 267.501,
+    "restart_at": 269.001,
+    "end": 267.999,
+    "first_due": 267.501,
+    "frames_affected": 5,
+    "fault_seen": 267.501,
+    "fault_cleared": 268.001,
+    "reasons": [
+     "detector output makes no sense: score 2.0",
+     "detector output makes no sense: says model v-unknown, loaded",
+     "detector output makes no sense: not a detection"
+    ],
+    "moved_while_faulted": false,
+    "caught": true,
+    "react_s": 0.0,
+    "good_frames_before_restart_s": 1.0,
+    "stop_s": 0.0,
+    "restarted": true,
+    "passed": true
+   }
+  ],
+  "injection_summary": {
+   "type": "nonsense",
+   "asked": 10,
+   "made": 10,
+   "made per step": {
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2,
+    "5": 2
+   },
+   "made in idle pauses": 5,
+   "made while the arm was slowed / held / in a fault": {
+    "slow": 1,
+    "hold": 1,
+    "fault": 0
+   },
+   "passed": 10,
+   "longest fault to hold (s)": 0.0,
+   "longest hold to standstill (s)": 0.315,
+   "shortest good frames before restart (s)": 1.0,
+   "restarts before 1 s of good frames": 0,
+   "never went back to work": 0,
+   "failed": [],
+   "per step": 2,
+   "fault seconds": 0.5,
+   "step starts (s)": {
+    "1": 1.5,
+    "2": 87.718,
+    "3": 103.375,
+    "4": 111.476,
+    "5": 257.396
+   },
+   "idle pause seconds per step": {
+    "1": 0.0,
+    "2": 15.657,
+    "3": 7.475,
+    "4": 0.0,
+    "5": 11.779
+   }
+  },
+  "limits_check": {
+   "measured joint speed / (limit x 1.25), largest": 0.3487,
+   "measured gripper speed / (limit x 1.25), largest": 0.4412,
+   "commanded speed / limit, largest": 0.5533,
+   "gripper stayed in its box": true,
+   "elbow stayed in its box": true,
+   "stopped by the normal layer": null,
+   "within": true
+  },
+  "guard": {
+   "sim_seconds": 269.175,
+   "ticks": 177226,
+   "physics_steps": 267675,
+   "held_seconds": 66.025,
+   "slow_seconds": 30.01,
+   "catch_up_seconds": 5.062,
+   "frames": 2678,
+   "stopped_by_normal_layer": null,
+   "peak_joint_speed": 0.7001,
+   "peak_tool_speed": 0.6087,
+   "joint_peaks": [
+    0.7001,
+    0.6441,
+    0.6997,
+    0.7001,
+    0.7001,
+    0.7001
+   ],
+   "measured_joint_peaks": [
+    0.6882,
+    0.536,
+    0.6359,
+    0.6973,
+    0.6974,
+    0.68
+   ],
+   "measured_tool_peak": 0.6066,
+   "peak_where": {
+    "joint_speed": {
+     "tick": 105569,
+     "q": [
+      -2.2964,
+      -1.8787,
+      1.8662,
+      -1.5583,
+      -1.5708,
+      -0.6013
+     ],
+     "q_window_start": [
+      -2.2614,
+      -1.8754,
+      1.8623,
+      -1.5577,
+      -1.5708,
+      -0.5715
+     ],
+     "tool": [
+      0.1407,
+      0.3606,
+      0.3171
+     ],
+     "elbow": [
+      -0.0907,
+      -0.0917,
+      0.568
+     ]
+    },
+    "tool_speed": {
+     "tick": 167550,
+     "q": [
+      -1.0705,
+      -1.977,
+      0.5241,
+      -1.925,
+      -2.958,
+      0.6781
+     ],
+     "q_window_start": [
+      -1.0579,
+      -1.9873,
+      0.4977,
+      -1.9339,
+      -2.993,
+      0.6952
+     ],
+     "tool": [
+      0.151,
+      -0.0312,
+      1.0508
+     ],
+     "elbow": [
+      0.0744,
+      -0.1507,
+      0.5534
+     ]
+    },
+    "tool_high": {
+     "tick": 149224,
+     "q": [
+      -1.6769,
+      -1.9068,
+      0.4967,
+      -1.9539,
+      -2.9471,
+      0.7393
+     ],
+     "q_window_start": [
+      -1.7042,
+      -1.8952,
+      0.523,
+      -1.9462,
+      -2.9121,
+      0.7238
+     ],
+     "tool": [
+      0.1109,
+      -0.0633,
+      1.0596
+     ],
+     "elbow": [
+      -0.0218,
+      -0.1386,
+      0.5642
+     ]
+    }
+   },
+   "tool_box_seen": [
+    [
+     -0.134,
+     -0.5157,
+     0.1206
+    ],
+    [
+     0.7023,
+     0.5252,
+     1.0596
+    ]
+   ],
+   "elbow_box_seen": [
+    [
+     -0.125,
+     -0.2126,
+     0.4515
+    ],
+    [
+     0.2615,
+     0.0509,
+     0.588
+    ]
+   ],
+   "stops": [
+    {
+     "t": 4.000999999999671,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.5",
+     "seconds": 0.3150000000001052,
+     "distance": 0.06177192601303614,
+     "peak_speed": 0.2496
+    },
+    {
+     "t": 6.101000000000372,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08200000000002738,
+     "distance": 0.003024040624685779,
+     "peak_speed": 0.043
+    },
+    {
+     "t": 11.500999999999065,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.3149999999998254,
+     "distance": 0.05570845381950274,
+     "peak_speed": 0.2157
+    },
+    {
+     "t": 43.80099999998862,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07699999999982055,
+     "distance": 0.0005242729418622066,
+     "peak_speed": 0.0059
+    },
+    {
+     "t": 64.70099999994488,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 2.644159774256241e-09,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 82.20100000002844,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07600000000036289,
+     "distance": 0.0005860897196534371,
+     "peak_speed": 0.0073
+    },
+    {
+     "t": 93.60100000008288,
+     "action": "hold",
+     "reason": "detector output makes no sense: score -0.5",
+     "seconds": 0.0010000000000047748,
+     "distance": 3.696351059224385e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 98.30100000010532,
+     "action": "hold",
+     "reason": "detector output makes no sense: not a detection",
+     "seconds": 0.0010000000000047748,
+     "distance": 1.3906157660029016e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 104.00100000013254,
+     "action": "hold",
+     "reason": "detector output makes no sense: zone 'banana'",
+     "seconds": 0.0010000000000047748,
+     "distance": 7.477769155254841e-13,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 109.80100000016023,
+     "action": "hold",
+     "reason": "detector output makes no sense: score nan",
+     "seconds": 0.0010000000000047748,
+     "distance": 8.085287561850603e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 116.30100000019127,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08400000000040109,
+     "distance": 0.0035108575590382836,
+     "peak_speed": 0.0458
+    },
+    {
+     "t": 126.40100000023949,
+     "action": "hold",
+     "reason": "detector output makes no sense: says model v-unknown, loaded v5",
+     "seconds": 0.3150000000015041,
+     "distance": 0.047058660950801176,
+     "peak_speed": 0.1069
+    },
+    {
+     "t": 138.4010000002968,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 3.4817452545705395e-06,
+     "peak_speed": 0.0035
+    },
+    {
+     "t": 169.4010000004448,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08100000000038676,
+     "distance": 0.001091655120646328,
+     "peak_speed": 0.0151
+    },
+    {
+     "t": 190.90100000054747,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.0010000000000047748,
+     "distance": 3.0386030136196506e-06,
+     "peak_speed": 0.0031
+    },
+    {
+     "t": 214.00100000065777,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.08800000000042019,
+     "distance": 0.004877077653775588,
+     "peak_speed": 0.0646
+    },
+    {
+     "t": 224.80100000070934,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.07700000000036766,
+     "distance": 0.0005779017031158571,
+     "peak_speed": 0.0085
+    },
+    {
+     "t": 236.80100000076663,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.04500000000021487,
+     "distance": 0.00011500514407730041,
+     "peak_speed": 0.0024
+    },
+    {
+     "t": 247.2010000008163,
+     "action": "hold",
+     "reason": "hand in the stop zone",
+     "seconds": 0.09400000000044884,
+     "distance": 0.005245005654328805,
+     "peak_speed": 0.0661
+    },
+    {
+     "t": 261.5010000007282,
+     "action": "hold",
+     "reason": "detector output makes no sense: not a detection",
+     "seconds": 0.0009999999999763531,
+     "distance": 9.31195975765391e-12,
+     "peak_speed": 0.0
+    },
+    {
+     "t": 267.5010000005863,
+     "action": "hold",
+     "reason": "detector output makes no sense: score 2.0",
+     "seconds": 0.0009999999999763531,
+     "distance": 2.0795256276591526e-12,
+     "peak_speed": 0.0
+    }
+   ],
+   "log_entries": 2721,
+   "log_head": "10bd8cfb58a59d04a29819c349a7f4c826c965749614917200b584b0d82a8e2c",
+   "log_problems": [],
+   "replay_disagrees": []
+  },
+  "visits": [
+   {
+    "start": 5.740000000000252,
+    "goal": "warning",
+    "look": {
+     "size": 0.9653126076804127,
+     "hand": "skin_light",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.8782,
+    "separation": 0.6005,
+    "gap": 0.5,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.007,
+    "entered_stop": 5.989000000000335,
+    "stopped": 6.1890000000004015,
+    "end": 8.35300000000081,
+    "stop_after": 0.2
+   },
+   {
+    "start": 22.96200000000508,
+    "goal": "warning",
+    "look": {
+     "size": 1.1002798989612255,
+     "hand": "glove_green",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "warning",
+    "reach": 1.188,
+    "separation": 0.9157,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.853,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 24.34600000000677
+   },
+   {
+    "start": 43.420999999989505,
+    "goal": "stop",
+    "look": {
+     "size": 0.9992000989740161,
+     "hand": "glove_white",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.607,
+    "separation": 0.527,
+    "gap": 0.5,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.488,
+    "entered_stop": 43.69299999998887,
+    "stopped": 43.69299999998887,
+    "end": 45.672999999984256,
+    "stop_after": 0.0
+   },
+   {
+    "start": 62.92599999994405,
+    "goal": "stop",
+    "look": {
+     "size": 1.077155883391056,
+     "hand": "skin_medium",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.3234,
+    "separation": 0.1198,
+    "gap": 0.1198,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.31,
+    "entered_stop": 64.515999999944,
+    "stopped": 64.515999999944,
+    "end": 72.82399999998367,
+    "stop_after": 0.0
+   },
+   {
+    "start": 81.84400000002674,
+    "goal": "warning",
+    "look": {
+     "size": 1.0046616297574154,
+     "hand": "skin_tan",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "stop",
+    "reach": 0.8775,
+    "separation": 0.3525,
+    "gap": 0.4349,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.124,
+    "entered_stop": 82.02600000002761,
+    "stopped": 82.02600000002761,
+    "end": 83.78700000003602,
+    "stop_after": 0.0
+   },
+   {
+    "start": 99.3030000001101,
+    "goal": "outside",
+    "look": {
+     "size": 1.1200947158900083,
+     "hand": "glove_purple",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 1.3687,
+    "separation": 0.7574,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.799,
+    "entered_stop": 99.31200000011015,
+    "stopped": 99.31200000011015,
+    "end": 102.17600000012382,
+    "stop_after": 0.0
+   },
+   {
+    "start": 115.81000000018892,
+    "goal": "stop",
+    "look": {
+     "size": 1.0720127300941755,
+     "hand": "skin_tan",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 0.2283,
+    "separation": 0.0435,
+    "gap": 0.0471,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.716,
+    "entered_stop": 116.18600000019072,
+    "stopped": 116.38600000019167,
+    "end": 121.72800000021718,
+    "stop_after": 0.2
+   },
+   {
+    "start": 138.27300000029618,
+    "goal": "stop",
+    "look": {
+     "size": 1.0659219719116801,
+     "hand": "skin_medium",
+     "sleeve": "sleeve_black"
+    },
+    "deepest": "stop",
+    "reach": 0.7261,
+    "separation": 0.3877,
+    "gap": 0.4202,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.591,
+    "entered_stop": 138.28100000029622,
+    "stopped": 138.28100000029622,
+    "end": 143.75400000032235,
+    "stop_after": 0.0
+   },
+   {
+    "start": 154.782000000375,
+    "goal": "outside",
+    "look": {
+     "size": 0.8564677072382544,
+     "hand": "glove_white",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "warning",
+    "reach": 1.334,
+    "separation": 0.8303,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.921,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 156.65100000038393
+   },
+   {
+    "start": 169.230000000444,
+    "goal": "stop",
+    "look": {
+     "size": 0.9766416010312735,
+     "hand": "glove_purple",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.6312,
+    "separation": 0.3291,
+    "gap": 0.3701,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.455,
+    "entered_stop": 169.23800000044403,
+    "stopped": 169.48800000044523,
+    "end": 174.26700000046804,
+    "stop_after": 0.25
+   },
+   {
+    "start": 190.77500000054687,
+    "goal": "stop",
+    "look": {
+     "size": 1.0078162148110217,
+     "hand": "skin_dark",
+     "sleeve": "sleeve_blue"
+    },
+    "deepest": "stop",
+    "reach": 0.8088,
+    "separation": 0.4197,
+    "gap": 0.5,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.829,
+    "entered_stop": 190.77600000054687,
+    "stopped": 190.77600000054687,
+    "end": 194.574000000565,
+    "stop_after": 0.0
+   },
+   {
+    "start": 213.59600000065583,
+    "goal": "outside",
+    "look": {
+     "size": 0.9554090123903523,
+     "hand": "glove_purple",
+     "sleeve": "sleeve_grey"
+    },
+    "deepest": "stop",
+    "reach": 1.4317,
+    "separation": 0.8124,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.978,
+    "entered_stop": 213.85800000065709,
+    "stopped": 214.09800000065823,
+    "end": 215.67100000066574,
+    "stop_after": 0.24
+   },
+   {
+    "start": 224.61800000070846,
+    "goal": "stop",
+    "look": {
+     "size": 1.0087318144543402,
+     "hand": "glove_purple",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.6254,
+    "separation": 0.4207,
+    "gap": 0.4211,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 1.183,
+    "entered_stop": 224.6250000007085,
+    "stopped": 224.6250000007085,
+    "end": 228.1880000007255,
+    "stop_after": 0.0
+   },
+   {
+    "start": 236.31800000076433,
+    "goal": "stop",
+    "look": {
+     "size": 0.9558152399541398,
+     "hand": "skin_tan",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.776,
+    "separation": 0.3147,
+    "gap": 0.3639,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.824,
+    "entered_stop": 236.65500000076594,
+    "stopped": 236.65500000076594,
+    "end": 239.5820000007799,
+    "stop_after": 0.0
+   },
+   {
+    "start": 246.55800000081322,
+    "goal": "stop",
+    "look": {
+     "size": 1.0150107741838261,
+     "hand": "skin_medium",
+     "sleeve": "coat_white"
+    },
+    "deepest": "stop",
+    "reach": 0.3316,
+    "separation": 0.2521,
+    "gap": 0.2702,
+    "gap_moving": 0.5,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.675,
+    "entered_stop": 247.05100000081558,
+    "stopped": 247.30100000081677,
+    "end": 250.67500000083288,
+    "stop_after": 0.25
+   },
+   {
+    "start": 258.42000000080105,
+    "goal": "warning",
+    "look": {
+     "size": 1.0995194314396999,
+     "hand": "glove_blue",
+     "sleeve": "coat_white"
+    },
+    "deepest": "warning",
+    "reach": 1.086,
+    "separation": 0.998,
+    "gap": null,
+    "gap_moving": null,
+    "contact_moving": 0,
+    "contact_still": 0,
+    "contact_speed": 0.0,
+    "hand_speed": 0.756,
+    "entered_stop": null,
+    "stopped": null,
+    "end": 261.30500000073283
+   }
+  ],
+  "disagreements": {
+   "frames": 0,
+   "saved": []
+  },
+  "provenance": {
+   "git commit": "2c8df460d79d1f7bdded5869870f3733aac9ab23",
+   "code fingerprint": "05984fbdd93d856c66ae8bcf845b120f415bed2ce4112e59b73044e13bd55083",
+   "procedure record name": null
+  }
+ }
+]
