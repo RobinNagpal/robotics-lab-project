@@ -142,6 +142,25 @@ def test_emergency_stop_during_a_fast_move_carries_on_after_the_return_to_path(m
     assert g.measured_peak["joint"].max() <= 1.6 * G.MEASURED_MARGIN
 
 
+def test_no_press_starts_during_the_return_to_path(model, data):
+    """The next press falls due while the restart's return move is still going (found in the Package 3
+    campaign, 7 Dec: seed 8, press 40, with a hand holding the arm during the return move). It waits until the
+    return move is over, so every press is caught and reset and the job carries on.
+    """
+    inj, g = setup(model, data, estop=True, per_step=2, first=(0.25, 0.25), gap=(0.002, 0.002))
+    g.normal.joint_limit = np.full(6, 1.6)
+    inj.start_step(1)
+    move(model, data, GOAL, 0.35)  # fast: the arm lags its targets, so the return move takes several ticks
+    scene.step(model, data, 500)
+    inj.end()
+    assert len(inj.records) == 2
+    first, second = inj.records
+    assert first["back_to_path_s"] > 0.002, first
+    assert second["start"] >= first["reset_at"] + first["back_to_path_s"] - 1e-6, (first, second)
+    assert all(r["passed"] for r in inj.records), inj.records
+    assert g.normal.latched is None
+
+
 def test_finding_v3s_next_target_straight_after_a_reset_is_stopped_as_too_fast(model, data):
     """The guard as it is (4 Dec): after the reset, v3's next target sent straight away is a jump from where
     the arm stopped, and the normal layer latches a new stop. Safe (nothing moves), but a job cannot carry on
