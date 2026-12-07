@@ -177,6 +177,9 @@ def job(args: tuple) -> dict:
         )
         if detector_kind == "yolo":
             registry = Registry(MODELS / "registry.json", key=key)
+            # The separation settings are approved in the signed registry like the model (P3-9): changed
+            # settings refuse the run, and the check (or the refusal) is in the safety log.
+            registry.check_separation(ssm.settings(), log)
             path = MODELS / registry.models[version]["file"]
             det = D.load(path, registry, log, sensing.yolo_builder(rule=rule))
             det = sensing.DisagreementRecorder(det, OUT / name / f"disagreements_seed{seed:02d}")
