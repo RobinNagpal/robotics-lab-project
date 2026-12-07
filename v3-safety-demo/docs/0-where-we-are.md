@@ -36,8 +36,9 @@ closed-loop test failed: in 3 of 295 counted reaches the stop came late, with no
   shows that is chance. Margins should be decided before the next version.
 - **Not in phase 1:** robustness tests (glare, a moved camera, depth faults), fault injection in jobs, the label
   review, filling the technical file's W boxes and the Package 1 review, the sample report and the short video.
-- **One job stopped by a speed limit (seed 7, 1 Dec).** It did not happen in the 12 sealed jobs, but we have not
-  looked into why it happened.
+- **One job stopped by a speed limit (seed 7, 1 Dec; again on 7 Dec, F-5).** Cause found 7 Dec: v3's own Step 4
+  sends a step in joint 3 when it slides a tube into the rotor (most likely its jam retry, 15 mm in one step). The
+  safety layer is right to stop it; a fix belongs in v3 ([3.3](3-testing/3.3-package-3-results.md), F-5).
 - **Stopping at a bad moment.** A stop in the middle of a pour or while pushing a tube in can spoil the job.
   It is never unsafe, but it costs jobs.
 - **Only in simulation.** The real camera, the real arm's stopping time and a real floor scanner are not
