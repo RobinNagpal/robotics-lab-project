@@ -4,106 +4,109 @@ This is a plan. Nothing is built yet.
 
 ## The problem
 
-- The arm holds a container (the **source**) and tilts it, so the liquid flows into another container (the
-  **receiver**).
-- The shapes can differ: tube into tube, tube into beaker, beaker into beaker.
-- Whatever the shapes, the arm does the same thing: carry the source over the receiver, tilt it, stop at the right
-  amount, tilt it back.
+- The arm holds a container and tilts it, so the liquid goes into another container.
+- In this page:
+  - the **held container** is the one in the arm's hand;
+  - the **target container** is the one the liquid goes into.
+- The shapes can be different: tube into tube, tube into beaker, beaker into beaker.
+- The arm always does the same thing: move the held container above the target container, tilt it, stop at the
+  right amount, and turn it back up.
 
-**Why prevention matters most here:** a failed placing can be undone (pull the tube out and try again). A pour
-**cannot be undone.** Liquid that has spilled, or gone into the receiver, cannot be put back. So the robot must stop
-failures before they happen. Recovery can mostly only stop early and limit the damage.
+**Why we must stop failures before they happen:** if placing a tube fails, the robot can pull it out and try again.
+A pour **cannot be undone.** Liquid on the table, or in the target container, cannot be put back. So most of the
+work must go into stopping failures before they happen.
 
-This page lists only the most important failures, grouped by when they happen. How to prevent each one is still
-to be discussed.
+This page lists only the most important failures, in the order they can happen. How to stop each one will be
+discussed next.
 
-## 1. Before the pour: the receiver
+## 1. Before the pour: the target container
 
-### 1.1 The receiver is not where the robot thinks, or it leans
+### 1.1 The target container is not where the robot thinks, or it leans
 
-- Its position was measured wrongly, or it was moved after the robot looked.
-- If its holder leans, its opening (the **mouth**) is off to one side, and it overflows sooner on the low side.
-- **Result:** the stream misses the mouth, or the receiver overflows early.
+- The robot measured its place wrongly, or someone moved it after the robot looked.
+- If it leans, its opening is not straight up, and liquid spills over the top sooner on the lower side.
+- **Result:** the liquid misses the opening, or spills over the top too early.
 
-### 1.2 The receiver is not empty, or is too small
+### 1.2 The target container is not empty, or is too small
 
-- It already holds some liquid, or a smaller container is there than planned.
-- **Result:** the planned amount does not fit, and it overflows.
+- It already has some liquid in it, or it is smaller than planned.
+- **Result:** the planned amount does not fit, and liquid spills over the top.
 
-## 2. Gripping and carrying the source
+## 2. Holding and moving the held container
 
 ### 2.1 A bad grip
 
-- The source is held too low, too high, or from the wrong side.
-- When the hand tilts, the source swings in the fingers like a door on a hinge, instead of tilting with the hand.
-- **Result:** the source does not tilt as planned, or falls out.
+- The fingers hold the container too low, too high, or on the wrong side.
+- When the hand tilts, the container turns in the fingers (like a door turning on its hinges) instead of tilting
+  with the hand.
+- **Result:** the container does not tilt as planned, or falls out of the fingers.
 
-### 2.2 Liquid sloshes out while carrying
+### 2.2 Liquid spills while the arm moves
 
-- The source is open and full, and the arm moves or stops too quickly.
-- **Result:** liquid jumps over the rim before the pour has even started.
+- The held container is open and full, and the arm moves or stops too suddenly.
+- **Result:** liquid jumps out over the top before the pour has even started.
 
 ## 3. Lining up
 
-### 3.1 The edge of the source (the **lip**) is not over the mouth
+### 3.1 The edge of the held container is not above the opening
 
-- It is a little off to the side, too high, or too close.
+- The edge it pours from is a little to the side, too high, or too close.
 - **Result:**
-  - off to the side: the stream hits the rim and runs down the outside onto the table;
-  - too high: the stream splashes;
-  - too close: the source touches the receiver and can push it over.
-- The smaller the mouth, the harder this is. Pouring from a wide beaker into a thin tube needs the most accuracy.
+  - to the side: the liquid hits the top edge of the target container and runs down its outside onto the table;
+  - too high: the liquid falls far and splashes;
+  - too close: the two containers touch, and the target container can fall over.
+- The smaller the opening, the harder this is. Pouring from a wide beaker into a thin tube is the hardest.
 
 ## 4. While tilting
 
-### 4.1 The source slips or turns in the fingers
+### 4.1 The held container slips or turns in the fingers
 
-- As the liquid moves towards the lip, the weight shifts. The source slides or turns in the grip.
-- **Result:** the lip moves away from the mouth in the middle of the pour. In the worst case the source is
-  dropped: everything spills, the receiver may be knocked over, and glass may break.
+- As the liquid moves towards the edge, the weight moves too. The container slides or turns in the fingers.
+- **Result:** the edge moves away from the opening in the middle of the pour. In the worst case the container
+  falls: all the liquid spills, the target container may fall over, and glass may break.
 
 ### 4.2 Tilting too fast
 
-- Nothing flows for a while, then a lot comes out at once.
-- **Result:** a gush that splashes, or fills the receiver before the robot can react.
+- At first nothing comes out. Then, suddenly, a lot comes out at once.
+- **Result:** the liquid splashes, or fills the target container before the robot has time to stop.
 
 ## 5. Knowing how much has been poured
 
-### 5.1 Too much (overflow), or too little
+### 5.1 Too much or too little
 
-- The robot reads the amount wrongly or too late. For example:
-  - the arm or the source blocks the camera's view of the receiver;
-  - the liquid is clear and hard to see, or foam hides the real level;
-  - a scale under the receiver jumps for a moment while liquid lands on it.
-- **Result:** too much (overflow, or the sample is wrong) or too little (the sample is wrong).
+- The robot measures the amount wrongly, or too late. For example:
+  - the arm or the held container is in front of the camera, so the camera cannot see the target container;
+  - the liquid is clear, so it is hard to see, or bubbles on top hide the real level;
+  - a weighing scale under the target container shows a wrong number for a moment while liquid falls onto it.
+- **Result:** too much (liquid spills over the top, or the sample is wrong) or too little (the sample is wrong).
 
 ## 6. Stopping
 
-### 6.1 Tilting back too slowly
+### 6.1 Turning back too slowly
 
-- The robot decides to stop, but liquid keeps flowing while the source turns back.
-- **Result:** more than planned goes in, or the receiver overflows.
+- The robot decides to stop, but liquid keeps coming out while the container turns back up.
+- **Result:** more liquid goes in than planned, or it spills over the top.
 
-### 6.2 Drips and liquid running down the outside
+### 6.2 Drops, and liquid running down the outside
 
-- With a slow pour, liquid can creep around the lip and run down the outside of the source.
-- After the pour, a last drop hangs on the lip.
-- **Result:** drops fall on the table, on other containers, or into the wrong container while the arm moves away.
+- When pouring slowly, some liquid can go around the edge and run down the outside of the held container.
+- At the end, a last drop can hang on the edge.
+- **Result:** drops fall on the table, on other containers, or into the wrong container as the arm moves away.
 
-## 7. A stop in the middle of the pour
+## 7. The arm stops in the middle of the pour
 
-### 7.1 The arm stops while the source is tilted
+### 7.1 The arm stops while the container is tilted
 
-- A person reaches in and the safety system stops the arm, or power is lost.
-- If the arm's power is cut, the arm can sag while the source is still tilted.
-- **Result:** liquid keeps flowing with nobody controlling it, or the source drops.
+- A person reaches in and the safety system stops the arm, or the power goes off.
+- If the arm's power is cut, the arm can slowly drop down while the container is still tilted.
+- **Result:** liquid keeps coming out and nothing controls it, or the container falls.
 
 ## Most important
 
 | Failure | Why it matters |
 |---|---|
-| 5.1 Too much or too little, 6.1 tilting back too slowly | The main purpose of the pour, and it cannot be undone |
-| 3.1 Lip not over the mouth, 4.1 slips in the fingers | The main cause of spills on the table |
-| 4.1 Dropping the source | Rare, but the worst damage |
-| 6.2 Drips and running down the outside | Small spills that happen often |
-| 7.1 Stop mid-pour | Easy to forget; links the pour to the safety system |
+| 5.1 Too much or too little, 6.1 turning back too slowly | Getting the right amount is the whole point of pouring, and it cannot be undone |
+| 3.1 Edge not above the opening, 4.1 slips in the fingers | The main reasons liquid ends up on the table |
+| 4.1 The held container falls | Does not happen often, but does the most damage |
+| 6.2 Drops and liquid running down the outside | Small spills, but they happen often |
+| 7.1 The arm stops mid-pour | Easy to forget; connects pouring to the safety system |
