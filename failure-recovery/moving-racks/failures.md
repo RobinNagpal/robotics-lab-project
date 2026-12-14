@@ -116,4 +116,9 @@ Silent failures are the hardest: the robot cannot fix a failure it does not know
 
 ## How to deal with them
 
-Still being discussed.
+See the [solutions](solutions/):
+
+- [Who watches, and who decides](solutions/who-watches-and-decides.md): which part notices a problem, and how
+  the insertion model is stopped and started again.
+- [Rules and fixes](solutions/rules-and-fixes.md): when to stop everything, what can be undone, and the fix for
+  each failure.
