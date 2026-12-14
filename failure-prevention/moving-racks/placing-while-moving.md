@@ -169,6 +169,47 @@ points. We only decide the points:
 We never say "go up when the rack moves at the rim". The model finds that out, because that is what earns the
 most points.
 
+### Why trial and error here, and not copying examples
+
+Reach copies examples, but insertion learns by trial and error. This is on purpose.
+
+**Copying examples** (imitation learning, e.g. ACT or Diffusion Policy) needs someone to show the right move at
+every moment. The model copies those moves, so the examples must already hold the answer, for example: "the tip
+is 3 mm into the hole and the rack moves right at 2 cm a second, so move right at 2 cm a second, keep going down
+at 5 mm a second, and be this soft".
+
+- **For reach, such examples are easy.** A simple teacher in the simulation sees the true slot and moves above
+  it. Nothing touches anything, so there is one obvious right move.
+- **For insertion, nobody can give them:**
+  - **A person cannot.** Steering the arm by hand to 1 mm, while feeling the push and reacting within a tenth of
+    a second, is beyond human reflexes. The examples would be slow and full of small mistakes, and the model
+    would copy the mistakes.
+  - **A written teacher cannot either,** unless we write exactly the rules we want to avoid: a speed and a
+    softness for every depth, rack speed and push. And we do not know those numbers.
+- **Copying only covers what was shown.** If the rack jerks at a moment no example covered, for example just as
+  the tip catches the rim, a copying model does not know what to do. Its own small errors also lead it into such
+  moments.
+
+**Trial and error** (reinforcement learning) needs only the points table above. We say *what* a good result is
+(seated, upright, gentle), not *how* to get there.
+
+- The model tries thousands of moves in the simulation, with the rack moving at every depth, and keeps what earns
+  points. It finds the speeds, directions and softness by itself.
+- It meets the awkward moments, including its own mistakes, and learns to get out of them.
+- Touch depends on friction and small forces. The model learns from what really happens when things touch, not
+  from what someone guessed.
+
+**Copying is still used, at the end.** In the teacher → student step below, the student copies the teacher. That
+works because the teacher is now a good example-giver: it was found by trial and error. Trial and error finds the
+right moves; copying moves them onto what a real robot can sense.
+
+**The cost:**
+
+- the simulation's touch and friction must be believable;
+- it needs many tries (cheap here, as each is only 1-2 seconds);
+- the points table must be right. If it is wrong, the model finds a shortcut: for example, it never goes down, so
+  it never loses points for strong pushes. This is why getting deeper earns points.
+
 ### How model 3 learns without huge data: teacher → student
 
 1. **Teacher.**
@@ -241,7 +282,30 @@ though everything else is learned.
 With 3 models, each one is small, needs little data, and can be tested on its own. If placing fails, you can see
 whether vision, reach or insertion was at fault.
 
-## 10. Still to decide
+## 10. When placing still goes wrong: recovery, not covered here
+
+Everything in this plan is about **preventing** failure: stay over the slot, be soft, back off in time. Touching
+the hole wall is not a failure in itself: section 3 expects it, and the insertion model is trained to ride along.
+Short retries (go up a little, try again) are also part of prevention.
+
+Even so, some placings will fail, for example:
+
+- the rack jerks faster than the arm can follow, and the tube jams tilted in the hole;
+- the tube or the fingers knock a neighbouring tube;
+- the tube slips in the fingers, or is dropped;
+- the force limit (section 8) stops the arm with the tube half in.
+
+These belong to **failure recovery**, a separate topic. Recovery has to:
+
+1. **notice** the failure, from force, depth and the camera;
+2. **make it safe**: stop pushing, hold still;
+3. **fix it** (pull the tube out and try again, pick up a dropped tube, straighten a knocked neighbour) or, if it
+   cannot, stop and report it as a loophole.
+
+The force limit is where prevention ends and recovery begins. What prevention adds is that failures stay rare and
+gentle: with low pushes, a failed placing leaves the tubes where they can be picked up again.
+
+## 11. Still to decide
 
 - **The holes:** do they have a sloped "funnel" edge at the top? How deep are they?
 - **How the rack moves:** smoothly, or in sudden jerks? Jerks make phase 3 much harder.
