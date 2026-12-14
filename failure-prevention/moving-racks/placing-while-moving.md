@@ -169,46 +169,58 @@ points. We only decide the points:
 We never say "go up when the rack moves at the rim". The model finds that out, because that is what earns the
 most points.
 
-### Why trial and error here, and not copying examples
+### Why insertion uses trial and error (reinforcement learning), not copying
 
-Reach copies examples, but insertion learns by trial and error. This is on purpose.
+**In short:** for insertion, nobody can show the robot the right moves. But we can easily say whether the result
+was good or bad. Trial and error needs only that.
 
-**Copying examples** (imitation learning, e.g. ACT or Diffusion Policy) needs someone to show the right move at
-every moment. The model copies those moves, so the examples must already hold the answer, for example: "the tip
-is 3 mm into the hole and the rack moves right at 2 cm a second, so move right at 2 cm a second, keep going down
-at 5 mm a second, and be this soft".
+**How copying works** (imitation learning, e.g. ACT or Diffusion Policy):
 
-- **For reach, such examples are easy.** A simple teacher in the simulation sees the true slot and moves above
-  it. Nothing touches anything, so there is one obvious right move.
-- **For insertion, nobody can give them:**
-  - **A person cannot.** Steering the arm by hand to 1 mm, while feeling the push and reacting within a tenth of
-    a second, is beyond human reflexes. The examples would be slow and full of small mistakes, and the model
-    would copy the mistakes.
-  - **A written teacher cannot either,** unless we write exactly the rules we want to avoid: a speed and a
-    softness for every depth, rack speed and push. And we do not know those numbers.
-- **Copying only covers what was shown.** If the rack jerks at a moment no example covered, for example just as
-  the tip catches the rim, a copying model does not know what to do. Its own small errors also lead it into such
-  moments.
+- Someone does the task many times. The model watches and copies the moves.
+- So every example must already show the right move at every moment. For example: "the tube is 3 mm inside the
+  hole and the rack is moving right. Move right at the same speed, keep going down slowly, and be this soft."
+- The model can only be as good as the examples.
 
-**Trial and error** (reinforcement learning) needs only the points table above. We say *what* a good result is
-(seated, upright, gentle), not *how* to get there.
+**Why copying is fine for reach:**
 
-- The model tries thousands of moves in the simulation, with the rack moving at every depth, and keeps what earns
-  points. It finds the speeds, directions and softness by itself.
-- It meets the awkward moments, including its own mistakes, and learns to get out of them.
-- Touch depends on friction and small forces. The model learns from what really happens when things touch, not
-  from what someone guessed.
+- Reach is easy to show: "go to the point above the slot and stay there".
+- In the simulation, a simple program knows where the slot is and can do this perfectly, many times.
+- Nothing touches anything, so there is one clear right move.
 
-**Copying is still used, at the end.** In the teacher → student step below, the student copies the teacher. That
-works because the teacher is now a good example-giver: it was found by trial and error. Trial and error finds the
-right moves; copying moves them onto what a real robot can sense.
+**Why copying does not work for insertion:** someone would have to show the right moves, and nobody can.
 
-**The cost:**
+- **A person cannot.** There is only 1 mm of room, and the robot must react within a tenth of a second. A person
+  steering the arm is too slow and not exact enough. The model would copy their mistakes.
+- **A program cannot.** To show the right moves, the program would need exact rules: how fast to move, in which
+  direction and how soft to be, for every depth, every rack speed and every push. We do not know these numbers.
+  Finding them is the whole problem.
+- **New moments.** A copying model only knows the moments it has seen. If the rack moves at a moment no example
+  showed, it does not know what to do.
 
-- the simulation's touch and friction must be believable;
-- it needs many tries (cheap here, as each is only 1-2 seconds);
-- the points table must be right. If it is wrong, the model finds a shortcut: for example, it never goes down, so
-  it never loses points for strong pushes. This is why getting deeper earns points.
+**How trial and error works:**
+
+- We do not show any moves. We only give points for the result (the table above). Tube in the slot and upright:
+  many points. Strong push, tilted tube or dropped tube: points taken away.
+- The robot tries many times in the simulation. At first its moves are almost random. Little by little, it keeps
+  the moves that earn points and drops the moves that lose points.
+- It finds the right speed, direction and softness by itself, for every depth and every rack movement.
+- Because it tries so many times, it also meets the hard moments, such as the rack moving just as the tube
+  touches the rim, and learns what to do there.
+
+**A simple way to think of it:** learning to ride a bicycle. Nobody can tell you exactly how much to turn the
+handlebar at every moment. You try, you wobble, and slowly you get better. You only need to know what "good"
+looks like: staying up.
+
+**What it needs:**
+
+- **A simulation.** The robot will fail thousands of times; on a real robot that would break tubes. Each try is
+  only 1-2 seconds, so many tries are cheap.
+- **Realistic touch.** The simulation's touch and friction must be close to real life.
+- **Fair points.** If the points are wrong, the robot finds a cheat. For example, if pushing loses points but
+  going deeper earns nothing, it learns never to go down. This is why getting deeper earns points.
+
+**Copying is still used at the end.** In the next step (teacher → student), a second model copies the
+trial-and-error model. Now copying works, because at last there is someone who knows the right moves.
 
 ### How model 3 learns without huge data: teacher → student
 
@@ -282,30 +294,7 @@ though everything else is learned.
 With 3 models, each one is small, needs little data, and can be tested on its own. If placing fails, you can see
 whether vision, reach or insertion was at fault.
 
-## 10. When placing still goes wrong: recovery, not covered here
-
-Everything in this plan is about **preventing** failure: stay over the slot, be soft, back off in time. Touching
-the hole wall is not a failure in itself: section 3 expects it, and the insertion model is trained to ride along.
-Short retries (go up a little, try again) are also part of prevention.
-
-Even so, some placings will fail, for example:
-
-- the rack jerks faster than the arm can follow, and the tube jams tilted in the hole;
-- the tube or the fingers knock a neighbouring tube;
-- the tube slips in the fingers, or is dropped;
-- the force limit (section 8) stops the arm with the tube half in.
-
-These belong to **failure recovery**, a separate topic. Recovery has to:
-
-1. **notice** the failure, from force, depth and the camera;
-2. **make it safe**: stop pushing, hold still;
-3. **fix it** (pull the tube out and try again, pick up a dropped tube, straighten a knocked neighbour) or, if it
-   cannot, stop and report it as a loophole.
-
-The force limit is where prevention ends and recovery begins. What prevention adds is that failures stay rare and
-gentle: with low pushes, a failed placing leaves the tubes where they can be picked up again.
-
-## 11. Still to decide
+## 10. Still to decide
 
 - **The holes:** do they have a sloped "funnel" edge at the top? How deep are they?
 - **How the rack moves:** smoothly, or in sudden jerks? Jerks make phase 3 much harder.
