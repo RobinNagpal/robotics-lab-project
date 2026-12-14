@@ -8,7 +8,12 @@ before they happen. But some failures can still happen, even when the robot does
 They will not happen every time. But there is a real chance they happen, so the robot must be ready for them.
 
 Most of them happen at the same moment: **the last few millimetres of placing a tube, while the rack moves.**
-There, the room is smallest, the camera sees least, and things touch.
+There, the room is smallest, the overhead camera cannot see, and things touch.
+
+**About the wrist camera.** Some failures below depend on whether we fit a
+[wrist camera](../../failure-prevention/moving-racks/placing-while-moving.md#a-wrist-camera-helps-but-not-inside-the-hole)
+on the gripper. Where it matters, it is noted. In short: it sees the tube's tip and the hole until the tip goes in,
+and it sees the tube in the fingers. It cannot see inside the hole.
 
 ## Most likely
 
@@ -19,7 +24,8 @@ There, the room is smallest, the camera sees least, and things touch.
 - **Why prevention cannot stop it:**
   - The hole leaves only about 1 mm of room around the tube.
   - The camera sees a move about 0.1 s late. In that time the rack moves about 2 mm. So the tube *will* touch
-    the wall.
+    the wall. A fast wrist camera cuts this to about 1 mm, but the tube can still touch.
+  - Inside the hole, no camera can see the tip, so the robot relies on force alone.
   - The robot is trained to move with the push, but this will not work every time.
   - The robot learned in a simulation, and friction in the simulation is never exactly like real life.
 
@@ -29,8 +35,10 @@ There, the room is smallest, the camera sees least, and things touch.
   it.
 - **Why prevention cannot stop it:**
   - This is the most risky moment.
-  - The gripper hides part of the hole from the camera.
+  - The arm and gripper block the overhead camera's view of the hole.
   - The rack can move at exactly that moment.
+- **With a wrist camera:** it sees the tip and the hole, so this failure becomes less likely. But it still sees a
+  move a little late, so it can still happen.
 - A light hit does no harm. A harder hit can turn the tube in the fingers (failure 3).
 
 ### 3. The tube slips or turns in the fingers
@@ -41,7 +49,9 @@ There, the room is smallest, the camera sees least, and things touch.
   - The robot works out how deep the tube is from how far it sticks out below the fingers.
   - It measures that only once, when it picks the tube up.
   - After a slip, that number is wrong. The robot may think the tube is down when it is not.
-  - **The robot does not know it has failed.**
+  - **Without a wrist camera, the robot does not know it has failed.**
+- **With a wrist camera:** it sees the tube in the fingers, so it can notice the slip. Then this failure is no
+  longer silent.
 
 ### 4. A neighbouring tube is knocked
 
@@ -89,8 +99,8 @@ There, the room is smallest, the camera sees least, and things touch.
 
 ## Why some failures always remain
 
-- **Physics:** 1 mm of room, a camera that is 0.1 s late, and a gripper that blocks the view. Some touching and
-  sticking will always happen.
+- **Physics:** 1 mm of room, a camera that sees moves a little late, and no camera can see inside the hole. Some
+  touching and sticking will always happen, even with a wrist camera.
 - **Training:** the robot learns in a simulation. Real life is always a bit different, so sometimes the robot
   meets something it never saw.
 - **Vision:** a small error in where the slot is, or a lost rack name, and everything after it goes wrong.
@@ -100,7 +110,7 @@ There, the room is smallest, the camera sees least, and things touch.
 | Kind | Which ones | What it means |
 |---|---|---|
 | **The robot can notice it** | 1, 2, 5, 6, and partly 4 and 7 | Force, depth or the camera show that something is wrong |
-| **Silent** | 3 and 8 | The robot thinks everything went well |
+| **Silent** | 3 (unless a wrist camera watches the tube) and 8 | The robot thinks everything went well |
 
 Silent failures are the hardest: the robot cannot fix a failure it does not know about.
 

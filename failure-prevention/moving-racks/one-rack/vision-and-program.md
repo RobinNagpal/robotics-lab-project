@@ -40,6 +40,8 @@ is mounted, so each pixel on the rack becomes a point in cm. Those points give t
 - **With Approach A:** plan once, after each look. If the rack moved during the move, go up, look and plan again.
 - **With Approach B:** keep moving the target with the slot (*following*), aiming a little ahead because the
   rack keeps moving. Factories use this to pick parts off moving belts.
+- **Lining up over the slot:** the arm blocks the overhead camera here, so a wrist camera (if we fit one) measures
+  the gap between the tube's tip and the hole.
 - **Last few millimetres:** done by feel. The wrist's force sensor feels the tube touch the bottom, and the arm
   gives way sideways if the rack pushes.
 

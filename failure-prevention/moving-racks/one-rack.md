@@ -57,6 +57,9 @@ Two rules make everything else work:
 With either approach, the **last few millimetres** are done by feel: the wrist's force sensor feels the tube
 touch the bottom of the slot, and the arm can give way sideways if the rack pushes.
 
+Near the slot, the arm and gripper block the overhead camera's view. A small **wrist camera** on the gripper can see
+the tube's tip and the hole until the tip goes in (see [placing while the rack moves](placing-while-moving.md#a-wrist-camera-helps-but-not-inside-the-hole)).
+
 ## The cases
 
 | # | What happens | What the robot does |

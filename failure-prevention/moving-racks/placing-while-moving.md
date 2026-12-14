@@ -11,7 +11,8 @@ hole, and **the rack starts to move**.
 This is the hardest moment of the whole job:
 
 - the hole leaves only about 1 mm of room around the tube;
-- the camera's view is partly blocked by the gripper;
+- the overhead camera cannot see the hole: the arm and gripper are in the way (a wrist camera helps, see
+  section 3);
 - the tube may already be touching the rack.
 
 ## 2. What a good reaction looks like, by depth
@@ -36,6 +37,34 @@ behaviour itself (section 6), but this is what we want it to end up doing:
 - What matters is how the arm behaves **when** it is touched: it must be **soft sideways**, like a spring, not
   stiff. This is called *compliance*.
 - This is why the force sensor is so important.
+
+### A wrist camera helps, but not inside the hole
+
+The overhead camera looks down on the whole workspace. But when the arm is right above the slot, the arm and the
+gripper are in the way, and it cannot see the hole. A small camera fixed on the side of the gripper, looking down
+past the fingers, can. We grip the tube from the top, so the camera sits beside the fingers, angled down.
+
+![Overhead camera and wrist camera](images/wrist-camera.svg)
+
+**What a wrist camera fixes:**
+
+- **It sees the tube's tip and the hole while lining up and going in.** This is the most risky moment, and the
+  overhead camera is blind there.
+- **It sees fine detail.** From above, 1 mm is only a pixel or two. From a few cm away, 1 mm is many pixels.
+- **It sees the tip and the hole in the same picture,** so the gap between them is measured directly.
+- **It sees the tube in the fingers,** so it can notice if the tube slipped or turned.
+- **It sees the neighbouring tubes up close,** so it can check they were not bumped.
+
+**What it does not fix:**
+
+- **Inside the hole, no camera can see the tip.** The rack hides it. There, the force sensor and the depth
+  (section 5) take over.
+- **It still sees a move a little late.** A fast wrist camera with a small model can react in about 0.03-0.05 s
+  instead of 0.1 s. The rack then moves about 1 mm before the arm reacts, instead of 2 mm. That helps, but the
+  tube can still touch the wall.
+- **It sees only the area near the gripper.** Finding the racks, following them and keeping their names stays
+  with the overhead camera.
+- **The tube hides the far side of the hole.** Two small cameras on opposite sides of the gripper fix this.
 
 ## 4. The force sensor
 
@@ -99,7 +128,8 @@ tube is seated.
 
 ### Model 1: Vision
 
-- **Gets:** camera pictures, about 10 a second.
+- **Gets:** overhead camera pictures, about 10 a second. Near the slot, also the wrist camera's pictures (if we
+  fit one).
 - **Gives:**
   - where the target slot is;
   - where the top of the rack is;
@@ -131,7 +161,7 @@ This is the key model. It makes all the decisions in the last few cm by itself.
 | Rack speed (left/right, forward/back) | 2 | Vision |
 | Hand speed | 3 | The arm |
 | Gripper: open or closed | 1 | The gripper |
-| *Optional:* a small wrist-camera picture | 1 picture | Wrist camera |
+| The gap between the tube's tip and the hole, or a small picture (if we fit a wrist camera) | 2, or 1 picture | Wrist camera |
 
 The force sensor reads very fast, but vision gives a new answer only 10 times a second. Between pictures, the
 model uses vision's latest answer.
@@ -259,7 +289,8 @@ trial-and-error model. Now copying works, because at last there is someone who k
   over.
 - **Hand-back:** if insertion backs out above 3 cm (for example, the rack keeps moving a lot), reach takes over
   again and follows from above until things settle.
-- **When the camera is blocked** by the gripper, insertion leans more on the force sensor and the wrist camera.
+- **When the overhead camera is blocked** by the arm and gripper, the wrist camera sees the tip and the hole
+  until the tip enters. Inside the hole, insertion relies on the force sensor and the depth.
 - **After letting go:** insertion rises clear of the tubes, then hands back to reach for the next job.
 
 ### One placing, step by step
@@ -299,5 +330,6 @@ whether vision, reach or insertion was at fault.
 - **The holes:** do they have a sloped "funnel" edge at the top? How deep are they?
 - **How the rack moves:** smoothly, or in sudden jerks? Jerks make phase 3 much harder.
 - **The force sensor on our arm:** its exact type, and how many readings a second it gives.
+- **The wrist camera:** one or two, where on the gripper, and how many pictures a second.
 - **The simulation's touch and friction** are never exactly real, so the insertion model needs checking on a real
   robot.
