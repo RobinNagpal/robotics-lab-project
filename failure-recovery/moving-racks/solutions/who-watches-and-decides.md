@@ -176,7 +176,7 @@ It looks up **the current step and the message** in its table. Some rows of the 
 
 | Step | Message | What the boss does |
 |---|---|---|
-| Any | A person in the work area | Stop everything |
+| Any | A person in the work area | Stop everything (safety function) |
 | Any | Spill, or broken tube | Stop everything |
 | Any | A watcher went quiet, or gave numbers that cannot be true | Stop everything |
 | Any | The force limit stopped the arm | Hold still, then free the tube (case A below) |
