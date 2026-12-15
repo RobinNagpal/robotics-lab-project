@@ -20,7 +20,7 @@ simulation: make the failures happen on purpose, notice them, and fix them.
 - A way to **make a failure happen** on purpose.
 - **The boss's table** of decisions, and a **job sheet** for each pour.
 - A **"make it safe"** move used after any failure.
-- A **waste container**, to pour extra balls into.
+- A **tray**, a **waste beaker** and a **check rack** (see "Decided" below).
 - Models for the tube in the fingers and for the lip over the opening. The pour still uses the simulator's
   truth for these.
 
@@ -37,14 +37,35 @@ simulation: make the failures happen on purpose, notice them, and fix them.
 
 | # | Failure | How we make it happen | How we notice it (phase 1) | Fix |
 |---|---|---|---|---|
-| 1 | **Too much** | A late or wrong reading: the stop is delayed, or the reading is set too low | Amount watcher | Pour the extra off into the waste container, or mark it |
-| 2 | **Too little** | A source with too little in it, or the pour stopped early | Amount watcher | Top up. Source empty: mark it |
-| 3 | **Small spill** | The lip pushed a few mm off the opening for a moment | Count of balls outside both tubes | Harmless and small: carry on and write it down. Big: stop |
-| 4 | **Source turns or slides in the fingers** | The pad friction lowered for a moment, in the middle of the pour | Tube pose in Arm B's fingers | Make it safe, line up again, top up. Again: put the source back and pick it again |
+| 1 | **Too much** | A late or wrong reading: the stop is delayed, or the reading is set too low | Amount watcher | Arm A pours the extra into the waste beaker. Over 90%: stop |
+| 2 | **Too little** | A source with too little in it, or the pour stopped early | Amount watcher | Top up. Source empty: receiver to the check rack |
+| 3 | **Small spill** | The lip pushed a few mm off the opening for a moment | Balls landing in the tray | Small: carry on and write it down. Big: stop |
+| 4 | **Source turns or slides in the fingers** | The pad friction lowered for a moment, in the middle of the pour | Tube pose in Arm B's fingers, and the finger opening | Make it safe, line up again, top up. Again: put the source back and pick it again |
 | 5 | **Lip moves away from the opening** | The receiver jumps 5 mm in the middle of the pour | Gap between the lip and the rim | Make it safe, line up again, top up |
 | 6 | **The camera fails** | The pour camera's picture freezes or goes black | "I am alive" check; camera and count disagree | Make it safe, wait, read again. Still failing: mark it |
 | 7 | **Arm B stops in the middle of the pour** | Arm B frozen for 2 to 5 s while tilted (stands in for a safety stop) | The boss knows the arm was stopped | Tip back first, measure, then top up |
 | 8 | **The source falls** | Arm B's fingers opened | Tube no longer in the fingers | Stop everything |
+
+## Decided (15 Dec)
+
+- **Three new objects** on the table, each at a fixed, known place (not found by Step 0, so Step 0 does not
+  change):
+  - a **tray** under the pouring point: catches spilled balls, and counts them (stands in for a leak sensor);
+  - a **waste beaker** on Arm A's side: Arm A pours extra balls into it (failure 1);
+  - a **check rack** on Arm A's side: every tube with a problem goes there, so a person can find it.
+- **Failure 1:** pouring off is allowed. The liquid is harmless. To test the 80% and 90% steps, a few scenes get a
+  higher target (about 75%), on scenes whose source holds enough balls.
+- **Failure 4:** after the second turn in the fingers, Arm B puts the source back in its cell and picks it again.
+- **Failure 7:** only the stop that holds the arm in place. A power cut comes later.
+
+## What is a fixed rule, and what is a model
+
+| Part | Phase 1 | Phase 2 |
+|---|---|---|
+| Making the failures happen | Program | Program |
+| **Noticing** them | Simulator values and fixed limits; the level network for the amount | Trained models (below) |
+| **Deciding** what to do | The boss: a fixed table | The same fixed table, on purpose |
+| **Fixing** | Programmed moves; picking again uses Step 1's grasp network | The same; later, ACT (phase 3) |
 
 ## The phases
 
