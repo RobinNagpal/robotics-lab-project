@@ -1,10 +1,25 @@
 # v1 Failure Recovery: the Plan
 
-This is a plan. Nothing is built yet.
+This is the plan. Phase 1 is being built in `step-4-failure-recovery/`.
 
 The general pouring plan is in
 [failure recovery: pouring](../../../failure-recovery/pouring/failures.md). This page says how we add it to the v1
-simulation: make the failures happen on purpose, notice them, and fix them.
+simulation: make the failures happen on purpose, notice them, and fix them. What v1 already does to stop failures
+before they happen is in [failure prevention](../failure-prevention/failure-prevention.md).
+
+## Prevention or recovery?
+
+If the pour carries on as normal, it is prevention. If the robot must stop the pour, or decide what to do with a
+wrong result, it is recovery. Phase 1 splits like this:
+
+| Prevention ([failure prevention](../failure-prevention/failure-prevention.md), Part 3) | Recovery ([failure recovery](failure-recovery.md)) |
+|---|---|
+| The tray under the pouring point | Making each of the 8 failures happen on purpose |
+| The 80% maximum fill, checked all through every pour | The watchers that notice each failure |
+| Never pour blind: no camera, so finish with the scale alone, slowly | The boss, its rule book and the job sheet |
+| After a re-pick, the way in a few mm higher, clear of Arm A | Make it safe, line up again, grip again, pick again |
+| | Pour extra balls off into the waste beaker |
+| | The check rack for tubes with a problem; stop and call a person |
 
 ## What v1 already has
 
