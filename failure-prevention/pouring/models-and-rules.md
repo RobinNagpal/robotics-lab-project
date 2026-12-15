@@ -7,14 +7,17 @@ a vision model, a learned model, or a sensor.
 ## In short
 
 - **Fixed rules** handle everything where a mistake cannot be allowed: limits (fill at most 80%, never tilt past a
-  set angle) and simple "if this, then do that" instructions (if the container turns in the fingers, turn it back
-  up).
+  set angle) and simple "if this, then do that" instructions (if a slip starts, squeeze a little harder).
 - **Vision models** find the containers and measure where they are, how they stand and how they sit in the fingers.
 - **Learned models** do the things a fixed rule cannot do well: read how full a container is from a picture, feel
   a slip starting, and control the tilt while pouring.
 - **Sensors** give numbers directly, with no model: the weighing scale, the touch sensors, the finger opening.
 - **The models only measure, or move the arm. The rules decide.** As in the moving-racks plan, one fixed program
   (the boss) reads all the measurements and decides what happens next.
+- This page covers only **prevention**: the parts that make the pour go right. The parts that notice a failure,
+  and what the boss does then, are in
+  [failure recovery: who watches and decides](../../failure-recovery/pouring/solutions/who-watches-and-decides.md).
+  Many of the same models and sensors are used in both.
 
 ## The four kinds of part
 
@@ -35,7 +38,7 @@ a vision model, a learned model, or a sensor.
 | **Weighing scale** | Under the target container | How much liquid has gone in, in grams |
 | **Touch sensors** | On the inside of the fingers | A picture of how the container presses on the finger: shows a slip starting |
 | **Finger opening** | Inside the gripper | How far apart the fingers are |
-| **Tray with a leak sensor** | Under the pouring place | A signal as soon as liquid touches the tray |
+| **Tray with a leak sensor** | Under the pouring place | A signal as soon as liquid touches the tray (used by failure recovery) |
 
 **About the arm's own force sensor:** it is too rough to feel a small amount of liquid leaving a tube. We use the
 scale for the amount, not the arm.
@@ -86,18 +89,19 @@ This is the step where a learned model helps most, because every pour is a bit d
 | Control the tilt | **Pouring model** (see below) | Learned model, with a program as the first version |
 | Has liquid started coming out? | The level model sees the level rise, or the scale weight rises | Learned model + sensor |
 | Is the container starting to slip? | **Slip model**: a small network that reads the touch sensors' pictures and says "slip starting", a moment before it really slips | Learned model + sensor |
-| Has it turned in the fingers? | Tube-in-fingers model (from step 2), all the time during the pour | Vision model |
-| Is the edge still over the opening? | Keypoint model (from step 3), all the time during the pour | Vision model |
+| Keep the edge over the opening | Keypoint model (from step 3) measures the gap all the time. The program moves the arm a little to follow | Vision model + program |
 | Decide | **Rules:** see below | Rules |
 
 **The rules during the pour:**
 
 - **Slip starting** → squeeze a little harder, but never past the maximum squeeze for that container.
-- **Turned more than about 5°, or slid more than about 2 mm** → turn the container back up at once.
-- **Edge more than about 3 mm away from the opening** → turn back up, line up again, then go on.
-- **The level model is unsure, or cannot see** (for example the arm is in front of the pour camera) → pause, and
-  use the scale alone. **If the scale also fails** → turn back up.
+- **The edge drifts a little** (less than about 3 mm) → move the arm a little to follow.
+- **The level model is unsure, or cannot see** (for example the arm is in front of the pour camera) → pour more
+  slowly, and use the scale alone.
 - **Fixed limits, always:** never tilt past a maximum angle, never tilt faster than a maximum speed.
+
+Bigger problems (the container turns in the fingers, the edge moves too far, the scale also fails) stop the pour.
+They are in [failure recovery](../../failure-recovery/pouring/solutions/rules-and-fixes.md).
 
 **The pouring model.** Two ways to build it:
 
@@ -118,7 +122,7 @@ reaches the arm, exactly as in the moving-racks plan.
 | How full is the target container? | **Level model**: a small network (CNN) that reads the pour camera picture and gives the level, how fast it rises, and how sure it is. Trained on simulation pictures with changing light, liquid colours and container types | Learned model |
 | How much has gone in? | Weighing scale | Sensor |
 | Wait for a steady reading | **Rule:** the scale jumps while liquid lands on it. Use its number only after it stays steady for about a second | Rule |
-| Do the two agree? | **Rule:** if the camera and the scale disagree by more than a set amount → slow down; if it gets worse → pause | Rule |
+| Do the two agree? | **Rule:** if the camera and the scale disagree by more than a set amount → slow down. If it gets worse, that is failure recovery | Rule |
 | Slow down | **Rule:** when the amount is within about 20% of the target → tell the pouring model to slow down | Rule |
 | Stop | **Rule:** stop at about 95% of the target. Wait. Then top up in small amounts | Rule |
 | Never too much | **Rule:** never past the target, and never past 80% of what the container holds, whatever the readings say | Rule |
@@ -139,14 +143,14 @@ good later addition, but the rule stays as the last check.
 | Is a drop still hanging? | Optional: a small vision model on the wrist camera sorts "drop / no drop" | Vision model |
 | Move away | The program plans a path that does not pass over other containers | Program |
 
-### Step 7: after the pour
+### Step 7: putting the held container back
 
-| Check | Done by | Kind |
+| Job | Done by | Kind |
 |---|---|---|
-| Final amount | Scale and level model, when everything is still. **Rule:** within the allowed range of the target | Sensor + learned model + rule |
-| Any spill? | **Leak sensor** in the tray; and a **picture compare** of the overhead camera, before and after the pour | Sensor + simple program |
-| Put the held container back | The placing check from the moving-racks plan: is it fully down and straight? | Vision model |
-| Write down what happened | The program saves the amount, the time and any warnings | Program |
+| Carry it back gently | The same speed limits as in step 2 | Program + fixed limits |
+
+The checks after the pour (final amount, any spill, is the container put back right) are in
+[failure recovery](../../failure-recovery/pouring/solutions/who-watches-and-decides.md).
 
 ## Everything in one place
 
@@ -162,8 +166,7 @@ All values are examples. The real values must be measured.
 | Tries to pick again | 2 |
 | Maximum carrying speed and speed change | Set per container type |
 | Lining up: maximum gap before tilting | 2 mm |
-| During the pour: turned or slid → turn back up | 5° / 2 mm |
-| During the pour: edge moved away → line up again | 3 mm |
+| During the pour: edge drifts → arm follows | Less than 3 mm |
 | Maximum tilt angle and tilt speed | Set per container type |
 | Maximum squeeze | Set per container type |
 | Scale: steady before reading | 1 second |
@@ -186,12 +189,14 @@ All values are examples. The real values must be measured.
 | **Slip model** | Feels a slip starting from the touch sensors | Learned model | New |
 | **Pouring model** | Controls the tilt | Program first, then a learned model | New |
 | Drop check | Sees a drop hanging on the edge | Vision model | New, optional |
-| Placing check | Checks the container is put back right | Vision model | From moving racks |
+
+Failure recovery uses several of these same models as **watchers** (the level model, the tube-in-fingers model,
+the edge-and-opening model), plus the placing check from moving racks.
 
 ### The sensors
 
-Weighing scale, touch sensors, finger opening, leak sensor in the tray, and the depth in the overhead and wrist
-cameras.
+Weighing scale, touch sensors, finger opening, and the depth in the overhead and wrist cameras. The leak sensor in
+the tray is used by failure recovery.
 
 ## Why this split
 

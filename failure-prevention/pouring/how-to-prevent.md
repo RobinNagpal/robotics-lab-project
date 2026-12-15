@@ -4,10 +4,24 @@ This is a plan. Nothing is built yet. The failures are listed in [what can go wr
 
 The arm stopping in the middle of a pour (failure 7.1) belongs to the safety system, so it is not covered here.
 
+## Prevention or recovery?
+
+| | Prevention (this page) | [Recovery](../../failure-recovery/pouring/failures.md) |
+|---|---|---|
+| **When** | Before and during a normal pour | After something has gone wrong |
+| **Question** | How do we make the pour go right? | How do we notice it went wrong, and what do we do then? |
+| **Examples** | Check the target container before pouring. Pour slowly near the end. Squeeze a little harder when a slip starts. | Too much went in. Liquid spilled. The container turned in the fingers. |
+
+**A simple test:** if the pour carries on as normal, it is prevention. If the robot must stop the pour, or decide
+what to do with a wrong result, it is recovery.
+
+A check **before** a step belongs here: when it fails, nothing has gone wrong yet, so the robot simply does not
+start that step.
+
 ## In short
 
-- Nothing can make failures impossible. The aim is to make them **rare**, and to **catch them early** while they
-  are still small.
+- Nothing can make failures impossible. The aim is to make them **rare**. The ones that still happen are handled
+  by failure recovery.
 - A pour cannot be undone, so the robot **checks before it acts**, and does not start a step when a check fails.
 - The robot **watches the liquid while it pours** and changes the tilt as it goes, instead of following a fixed
   movement.
@@ -39,7 +53,7 @@ several failures.
   - **A weighing scale** under the target container weighs what has gone in.
 - Research shows this works much better than a fixed movement, because every pour is a bit different: how full
   the held container is, how the liquid flows, how the container sits in the fingers.
-- **Using both is best.** Each one checks the other. If they disagree, the robot slows down or stops.
+- **Using both is best.** Each one checks the other. If they disagree, the robot slows down, so it has more time.
 
 ### 3. Pour slowly at the end, and aim a little under
 
@@ -61,10 +75,9 @@ several failures.
 
 - Choose a grip that makes the container **tilt together with the hand**, not turn in the fingers.
 - **Check the grip after picking:** the camera checks that the container is straight and held at the right height.
-- **Keep checking during the pour.** Two ways:
-  - the camera checks that the container has not turned in the fingers;
-  - **touch sensors** on the fingers feel the container starting to slide, a moment before it really slides.
-    Research robots then squeeze a little harder. Without these, a fixed squeeze often fails in pouring tests.
+- **Feel a slip starting during the pour.** **Touch sensors** on the fingers feel the container starting to slide,
+  a moment before it really slides. Research robots then squeeze a little harder, so it does not slide. Without
+  these, a fixed squeeze often fails in pouring tests.
 
 ### 6. Let the equipment help
 
@@ -89,12 +102,6 @@ Many failures are easier to stop with simple equipment than with clever software
 
 - Test the pour first in the simulation, then with water, and only then with real samples.
 - Count every failure by its cause, so we know which ones are still common.
-
-### Stopping a failure, or noticing it early
-
-Some ideas **stop** a failure (a holder keeps the target container straight). Others **notice it early**, while it is
-still small (a touch sensor feels the start of a slip). We need both kinds. When a failure is noticed, the robot
-stops tilting and turns the container back up. What happens after that is failure recovery, which has its own page.
 
 ## Part 2: checks for each step of the pour
 
@@ -141,12 +148,15 @@ If any check fails, the robot does not pour. *Stops: 1.1, 1.2.*
 
 - Tilt **slowly at first**, until the liquid starts to come out. This stops a sudden rush (4.2).
 - Then let the measurement control the tilt (idea 2).
-- **Keep checking the grip** (idea 5). If the container turns or starts to slide, turn it back up at once.
-- **Keep checking the lining up.** If the edge moves away from the opening, turn back up, line up again, then go
-  on.
-- If the camera cannot see the level, for example because the arm is in front of it, **pause** and use the scale
-  alone, or turn back up. Never keep pouring blind.
+- **Feel for a slip starting** (idea 5), and squeeze a little harder when it does.
+- **Keep the edge over the opening.** If it drifts a little, the arm moves a little to follow.
+- **Never pour blind.** If the camera cannot see the level, for example because the arm is in front of it, pour
+  more slowly and use the scale alone.
 - Respect the fixed limits: maximum angle, maximum speed (idea 7).
+
+If something goes wrong anyway (the container turns in the fingers, the edge moves away from the opening, or
+neither the camera nor the scale can measure), the robot stops the pour. That is
+[failure recovery](../../failure-recovery/pouring/failures.md).
 
 *Stops: 4.1, 4.2, and part of 3.1.*
 
@@ -172,21 +182,15 @@ If any check fails, the robot does not pour. *Stops: 1.1, 1.2.*
 
 *Stops: 6.1, 6.2.*
 
-### Step 7: after the pour
+### Step 7: putting the held container back
 
-- **Check the amount** once more, when everything is still.
-- **Look at the tray and the table** with the camera: is everything dry?
-- Put the held container back, and check that it stands straight.
-- Write down what happened (amount, time, any warnings), so later we can see which failures still happen.
+- Carry it back **upright and slowly**, the same as in step 2. It may still have liquid in it.
+
+The checks after the pour (is the amount right? is anything wet?) are in
+[failure recovery](../../failure-recovery/pouring/failures.md), because their job is to find failures that have
+already happened.
 
 ## What can still go wrong
 
-These measures make failures rare. They do not make them impossible. For example:
-
-- a container can still slip suddenly, faster than any sensor can react;
-- the camera and the scale can both be wrong at the same time;
-- liquids differ: some form bubbles, some are thick, some are clear and hard to see;
-- a drop can still fall when the arm moves away.
-
-That is why prevention is not enough on its own. Noticing a failure and reacting to it is failure recovery, and
-it has its own page.
+These measures make failures rare. They do not make them impossible. The failures that can still happen, how the
+robot notices them, and what it does then, are in [failure recovery](../../failure-recovery/pouring/failures.md).
