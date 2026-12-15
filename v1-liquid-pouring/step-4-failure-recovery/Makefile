@@ -1,0 +1,45 @@
+# step-4-failure-recovery — one entry point for everything.
+#
+# Run `make` on its own to see what is available. Needs what Step 3 needs: Step 0's detector, Step 1's grasp
+# network, Step 2's level network and Step 2's saved Step 1b runs (`make starts` there).
+
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+WORKERS ?= 6
+CASES ?=
+START ?= seed150_size200
+CASE ?= 4-turn
+
+py = pixi run python -u -m
+
+.PHONY: help test-all videos one test lint
+
+help: ## Show this help
+	@echo ""
+	@awk 'BEGIN {FS = ":.*##"} \
+		/^##@/ { printf "\n  \033[1m%s\033[0m\n", substr($$0, 5) } \
+		/^[a-zA-Z_.-]+:.*?##/ { printf "    \033[36m%-10s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@echo ""
+	@echo "  Settings: WORKERS=$(WORKERS), CASE=$(CASE), START=$(START)"
+	@echo ""
+
+##@ Runs
+
+test-all: ## Every failure case on the 6 test scenes, recovery on and off, into runs/test/ (about 1.5 hours at 6)
+	$(py) recovery.run --workers $(WORKERS) $(if $(CASES),--cases $(CASES),)
+
+videos: ## One video per failure case (recovery on, scene START) into ../docs/failure-recovery/videos/
+	$(py) recovery.run --workers $(WORKERS) --modes on --starts $(START) --film --out runs/videos $(if $(CASES),--cases $(CASES),)
+
+one: ## One case (CASE) on one scene (START), with its video, into runs/one/
+	$(py) recovery.run --workers 1 --modes on --cases $(CASE) --starts $(START) --film --out runs/one
+
+##@ Project
+
+test: ## Run the fast tests
+	pixi run pytest -q
+
+lint: ## Check code style
+	pixi run ruff check recovery tests
+	pixi run ruff format --check recovery tests
