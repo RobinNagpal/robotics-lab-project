@@ -32,7 +32,7 @@ TEST = (
 )
 # The 72 % target needs a source that holds enough: only these test scenes' sources start full enough.
 HIGH = ("seed150_size200", "seed153_size200")
-VIDEOS = Path(__file__).resolve().parents[2] / "docs" / "failure-recovery" / "videos" / "phase-1"
+VIDEOS = Path(__file__).resolve().parents[2] / "docs" / "failure-recovery" / "phase-1" / "videos"
 
 
 def _job(args) -> dict:

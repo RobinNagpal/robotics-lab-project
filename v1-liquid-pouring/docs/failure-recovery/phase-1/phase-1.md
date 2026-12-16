@@ -2,12 +2,12 @@
 
 v1 is a simulated lab task. Two robot arms pour "liquid" (small balls) from one test tube into another until the
 second tube is 50% full, then put both tubes back in racks. Phase 1 makes the 8 failures of the
-[plan](plan.md) happen on purpose in the middle of a pour, notices each one, and fixes it, all in the
+[plan](../plan.md) happen on purpose in the middle of a pour, notices each one, and fixes it, all in the
 simulation. **No model is trained in Phase 1**: the watchers read the simulator's own numbers, and the decisions
 come from a fixed rule book.
 
 The code is in `v1-liquid-pouring/step-4-failure-recovery/`. What Phase 1 adds to prevention (the tray, the 80%
-maximum, never pouring blind) is in [failure prevention](../failure-prevention/failure-prevention.md), Part 3.
+maximum, never pouring blind) is in [failure prevention](../../failure-prevention/failure-prevention.md), Part 3.
 
 ## Words used on this page
 
@@ -120,18 +120,18 @@ the picture.
 
 | # | Case | What the boss did | End | Video |
 |---|---|---|---|---|
-| 1 | Too much | poured 10 balls off into the waste beaker | 49.5%, fixed | [1-too-much](videos/phase-1/1-too-much.mp4) |
-| 1 | Too much, high target (large) | pour-off stopped: the large tube turns in Arm A's fingers | marked "too much", check rack | [1-too-much-high](videos/phase-1/1-too-much-high.mp4) |
-| 2 | Too little | topped up, source ran empty | marked "too little", check rack | [2-too-little](videos/phase-1/2-too-little.mp4) |
-| 3 | Small spill | wrote it down, carried on | 51%, pass | [3-spill-small](videos/phase-1/3-spill-small.mp4) |
-| 3 | Big spill | stopped, called a person | stopped, check rack | [3-spill-big](videos/phase-1/3-spill-big.mp4) |
-| 4 | Turn in fingers | measured the grip again, lined up, topped up | 50.5%, fixed | [4-turn](videos/phase-1/4-turn.mp4) |
-| 4 | Slide in fingers | put the source back, picked it again | 50.0%, fixed | [4-slide](videos/phase-1/4-slide.mp4) |
-| 5 | Lip moves away | lined up again, topped up; 1 ball spilled, written down | 50.0%, fixed | [5-lip-away](videos/phase-1/5-lip-away.mp4) |
-| 6 | Camera dead | waited 3 s, finished slowly with the scale | 50.0% | [6-camera-dead](videos/phase-1/6-camera-dead.mp4) |
-| 6 | Camera wrong | camera and scale disagreed when still | marked "amount unknown", check rack | [6-camera-wrong](videos/phase-1/6-camera-wrong.mp4) |
-| 7 | Arm B stops | held, then made safe and went on | 49.5% | [7-arm-stop](videos/phase-1/7-arm-stop.mp4) |
-| 8 | Source falls | noticed at once, stopped everything | stopped | [8-drop](videos/phase-1/8-drop.mp4) |
+| 1 | Too much | poured 10 balls off into the waste beaker | 49.5%, fixed | [1-too-much](videos/1-too-much.mp4) |
+| 1 | Too much, high target (large) | pour-off stopped: the large tube turns in Arm A's fingers | marked "too much", check rack | [1-too-much-high](videos/1-too-much-high.mp4) |
+| 2 | Too little | topped up, source ran empty | marked "too little", check rack | [2-too-little](videos/2-too-little.mp4) |
+| 3 | Small spill | wrote it down, carried on | 51%, pass | [3-spill-small](videos/3-spill-small.mp4) |
+| 3 | Big spill | stopped, called a person | stopped, check rack | [3-spill-big](videos/3-spill-big.mp4) |
+| 4 | Turn in fingers | measured the grip again, lined up, topped up | 50.5%, fixed | [4-turn](videos/4-turn.mp4) |
+| 4 | Slide in fingers | put the source back, picked it again | 50.0%, fixed | [4-slide](videos/4-slide.mp4) |
+| 5 | Lip moves away | lined up again, topped up; 1 ball spilled, written down | 50.0%, fixed | [5-lip-away](videos/5-lip-away.mp4) |
+| 6 | Camera dead | waited 3 s, finished slowly with the scale | 50.0% | [6-camera-dead](videos/6-camera-dead.mp4) |
+| 6 | Camera wrong | camera and scale disagreed when still | marked "amount unknown", check rack | [6-camera-wrong](videos/6-camera-wrong.mp4) |
+| 7 | Arm B stops | held, then made safe and went on | 49.5% | [7-arm-stop](videos/7-arm-stop.mp4) |
+| 8 | Source falls | noticed at once, stopped everything | stopped | [8-drop](videos/8-drop.mp4) |
 
 Every case ended with the right kind of decision: fixed when it could be fixed, marked when it could not, and
 stopped when it was not safe to go on.
@@ -154,7 +154,7 @@ stopped when it was not safe to go on.
 ## Next: Phase 2
 
 Replace the simulator's truth with trained watchers, one at a time, each compared with a simple rule (see the
-[plan](plan.md)): a spill output on the level network, a tube-in-fingers model on the wrist camera, a
+[plan](../plan.md)): a spill output on the level network, a tube-in-fingers model on the wrist camera, a
 lip-over-opening model on the pour camera, and a "not normal" detector trained on good pours only.
 
 ## How to run

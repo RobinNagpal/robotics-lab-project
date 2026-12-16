@@ -1,7 +1,7 @@
 # v1 Failure Recovery: the Plan
 
 This is the plan. Phase 1 is done, in `step-4-failure-recovery/`: what it does and its results are in
-[phase-1.md](phase-1.md).
+[phase-1.md](phase-1/phase-1.md).
 
 The general pouring plan is in
 [failure recovery: pouring](../../../failure-recovery/pouring/failures.md). This page says how we add it to the v1
@@ -13,7 +13,7 @@ before they happen is in [failure prevention](../failure-prevention/failure-prev
 If the pour carries on as normal, it is prevention. If the robot must stop the pour, or decide what to do with a
 wrong result, it is recovery. Phase 1 splits like this:
 
-| Prevention ([failure prevention](../failure-prevention/failure-prevention.md), Part 3) | Recovery ([failure recovery: Phase 1](phase-1.md)) |
+| Prevention ([failure prevention](../failure-prevention/failure-prevention.md), Part 3) | Recovery ([failure recovery: Phase 1](phase-1/phase-1.md)) |
 |---|---|
 | The tray under the pouring point | Making each of the 8 failures happen on purpose |
 | The 80% maximum fill, checked all through every pour | The watchers that notice each failure |
@@ -99,7 +99,7 @@ The result is a **recovery test**: each failure on about 10 test scenes, without
 by: was the decision right (carry on, mark, or stop), balls lost, and the final level.
 
 **What was done instead (16 Dec):** each case was run once, on one scene, with a video. The full test over
-all scenes was left out for now; see [phase-1.md](phase-1.md), "Left out for now".
+all scenes was left out for now; see [phase-1.md](phase-1/phase-1.md), "Left out for now".
 
 ### Phase 2: trained watchers instead of the truth, one at a time
 
@@ -107,7 +107,7 @@ Each one with a rule to compare against, on the same test scenes:
 
 | Model | Replaces | Learns from | Rule to compare with |
 |---|---|---|---|
-| **Spill output** on the level network: "balls outside the receiver" | The true count of lost balls | The pours we have, plus phase 1's spill pours. The simulator gives the answers for free | Before and after picture compare |
+| **Spill watcher** on a new **tray camera** (decided 16 Dec, not the pour camera): balls in the tray, live. See [spill-watcher.md](phase-2/spill-watcher/spill-watcher.md) | The true count of lost balls | New pours with and without spills. The simulator gives the answers for free | Compare with the empty-tray picture, count the new spots |
 | **Tube-in-fingers model** on the wrist camera: the tube's tilt and slide | The true tube pose (also helps the normal pour) | Wrist pictures from the pours | Edges found in the depth picture |
 | **Lip-over-opening model** on the pour camera: the gap in mm | The true aim | Pour pictures, with phase 1's shifted pours | A fixed offset from the rim found in the picture |
 | **"Not normal" detector** (autoencoder): level, flow, tilt, joint errors and tube pose over the last half second | Nothing: new. It catches failures nobody planned for | Good pours only. Then checked on all of phase 1's failures | A fixed limit on each signal |

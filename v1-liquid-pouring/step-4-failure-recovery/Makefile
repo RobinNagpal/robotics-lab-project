@@ -29,7 +29,7 @@ help: ## Show this help
 test-all: ## Every failure case on the 6 test scenes, recovery on and off, into runs/test/ (about 1.5 hours at 6)
 	$(py) recovery.run --workers $(WORKERS) $(if $(CASES),--cases $(CASES),)
 
-videos: ## One video per failure case (recovery on, scene START) into ../docs/failure-recovery/videos/phase-1/
+videos: ## One video per failure case (recovery on, scene START) into ../docs/failure-recovery/phase-1/videos/
 	$(py) recovery.run --workers $(WORKERS) --modes on --starts $(START) --film --out runs/videos $(if $(CASES),--cases $(CASES),)
 
 one: ## One case (CASE) on one scene (START), with its video, into runs/one/
