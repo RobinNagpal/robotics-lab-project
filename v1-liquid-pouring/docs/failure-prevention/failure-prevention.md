@@ -191,6 +191,14 @@ Most of it is recovery. These parts are prevention, because the pour simply goes
 | **Never pour blind:** if the pour camera stops sending pictures, the rest of the pour uses the scale alone, at half speed | pouring on with no idea of the level |
 | After the source is picked again, the **way in comes a few mm higher** if Step 2's height would touch Arm A's fingers | Arm B's gripper hitting Arm A's on the way in |
 
+**Phase 2 so far** ([tube in the fingers](../failure-recovery/phase-2/tube-in-fingers/tube-in-fingers.md)):
+
+| What Phase 2 found | What it means for prevention |
+|---|---|
+| Medium tubes pour as well **without** reading the tube's true place in the fingers (6 of 7 in 48 to 52%, none spilled; 7 of 7 with it) | the "source in Arm B's fingers" shortcut below is not needed for medium tubes |
+| The **normal pattern**: the arm angle at which the first ball comes, for each fill (92° at 10% full to 85° at 80%) | a pour knows how far to tip before anything should flow |
+| **Large tubes** held 3 cm below the rim turn 14 to 37° once half full, without the shortcut | to prevent it: grip lower, or pads with grip against turning (as v3). Not done |
+
 What is recovery in Phase 1 (on the [failure recovery](../failure-recovery/phase-1/phase-1.md) page): making each
 of the 8 failures happen on purpose; the watchers that notice them; the boss and its rule book; making it safe;
 lining up again; gripping and picking again; pouring extra balls off into the waste beaker; the check rack for
