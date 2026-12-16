@@ -23,7 +23,7 @@ WEIGHTS = Path(__file__).resolve().parents[1] / "runs" / "spill" / "first" / "be
 class SpillWatch:
     def __init__(self, model: mujoco.MjModel, data: mujoco.MjData, weights: Path = WEIGHTS):
         if not weights.exists():  # trained weights are not kept in git
-            raise FileNotFoundError(f"{weights} is missing: run `make spill-data spill-train` first (about 25 min)")
+            raise FileNotFoundError(f"{weights} is missing: run `make spill-data spill-train` first (25 min)")
         self.camera = TrayCamera(model, data)
         self.net = SpillNet()
         self.net.load_state_dict(torch.load(weights, map_location="cpu"))
