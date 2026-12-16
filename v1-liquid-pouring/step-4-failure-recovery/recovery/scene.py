@@ -69,6 +69,29 @@ WASTE_FLOOR = 0.004  # m
 CHECK_RACK_XY = (0.64, -0.30)
 CHECK_RACK_YAW = math.pi / 2  # radians, about the vertical
 
+# The tray camera (Phase 2's spill watcher): fixed on a pole over the table's front left corner, on Arm B's
+# side, looking at the middle of the tray from 1 m away and 60 degrees down, its narrow lens filled by the
+# tray. Chosen from 360 places round the tray (6 recorded spill runs): it saw 97 % of the tray floor and 92 %
+# of the balls lying in it while the source was tipped, and no arm came within 29 cm of it. Straight above
+# the tray, the arms and tubes hid 60 % of it. See docs/failure-recovery/phase-2/spill-watcher.
+TRAY_CAMERA = "tray"
+TRAY_CAMERA_LOOK = (225.0, 60.0, 1.0)  # degrees round from +x, degrees down, m from the tray's middle
+TRAY_CAMERA_FOVY = 15.9  # degrees: 0.6 mm per pixel at the tray in a 640 x 480 picture
+
+
+def tray_camera_pose() -> tuple[np.ndarray, np.ndarray]:
+    """The tray camera's place and its xyaxes (its picture's right and up, in the world)."""
+    az, el, dist = TRAY_CAMERA_LOOK
+    a, e = math.radians(az), math.radians(el)
+    centre = np.array([*TRAY_CENTRE, 0.0])
+    pos = centre + dist * np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)])
+    ahead = (centre - pos) / np.linalg.norm(centre - pos)
+    right = np.cross(ahead, (0.0, 0.0, 1.0))
+    right /= np.linalg.norm(right)
+    up = np.cross(right, ahead)
+    return pos, np.concatenate([right, up])
+
+
 TRAY_LOOK = Material(friction=0.7, rgba=(0.30, 0.62, 0.38, 1.0))  # green plastic
 WASTE_LOOK = Material(friction=0.5, rgba=(0.95, 0.55, 0.10, 0.55))  # orange, see-through
 CHECK_LOOK = Material(friction=RACK_PLASTIC.friction, rgba=(0.85, 0.15, 0.15, 1.0))  # red: look at me
@@ -77,10 +100,15 @@ STATE = mujoco.mjtState.mjSTATE_INTEGRATION
 
 
 def add_extras(spec: mujoco.MjSpec) -> None:
-    """Add the tray, the waste beaker and the check rack to the scene, as fixed parts of the world body."""
+    """Add the tray, the waste beaker and the check rack to the scene, as fixed parts of the world body, and
+    the tray camera."""
     _add_tray(spec)
     _add_waste(spec)
     _add_check_rack(spec)
+    pos, xyaxes = tray_camera_pose()
+    spec.worldbody.add_camera(
+        name=TRAY_CAMERA, pos=pos.tolist(), xyaxes=xyaxes.tolist(), fovy=TRAY_CAMERA_FOVY
+    )
 
 
 def _box(spec: mujoco.MjSpec, name: str, half, pos, look: Material, **kw) -> None:

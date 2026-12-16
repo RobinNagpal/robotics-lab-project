@@ -13,7 +13,7 @@ CASE ?= 4-turn
 
 py = pixi run python -u -m
 
-.PHONY: help test-all videos one test lint
+.PHONY: help test-all videos one test lint spill-data spill-train spill-test
 
 help: ## Show this help
 	@echo ""
@@ -34,6 +34,17 @@ videos: ## One video per failure case (recovery on, scene START) into ../docs/fa
 
 one: ## One case (CASE) on one scene (START), with its video, into runs/one/
 	$(py) recovery.run --workers 1 --modes on --cases $(CASE) --starts $(START) --film --out runs/one
+
+##@ Phase 2: the spill watcher
+
+spill-data: ## Record the spill watcher's dataset: 60 pours filmed by the tray camera, into data/spill/ (about 11 min at 4)
+	$(py) spill.record --workers 4
+
+spill-train: ## Train the spill network for 15 minutes, into runs/spill/first/ (the kept run)
+	$(py) spill.train --minutes 15 --name first
+
+spill-test: ## Score the spill network on the test pours
+	$(py) spill.evaluate --name first
 
 ##@ Project
 

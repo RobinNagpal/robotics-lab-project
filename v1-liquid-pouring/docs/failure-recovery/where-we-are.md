@@ -5,12 +5,17 @@
 - **Phase 1** (no training): the 8 failures are made on purpose mid-pour, the watchers notice them, and the boss
   fixes, marks or stops by its 24-rule book. Each case ran once on one scene with a video; every case ended
   with the right kind of decision. Details, rules, results and videos: [phase-1.md](phase-1/phase-1.md).
-- **Phase 2, spill watcher, step 1 (camera check):** a new tray camera at the front left corner, 60 degrees
-  down, sees 97% of the tray during the pour. Page: [spill-watcher.md](phase-2/spill-watcher/spill-watcher.md).
+- **Phase 2, spill watcher:** a new tray camera (front left corner, 60 degrees down, sees 97% of the tray); a
+  dataset of 60 pours (5,693 pictures, balls of many colours, some trays already holding balls); a small custom
+  network (0.29 M weights, 15 min training). On 10 test pours: right 98% of the time on an empty tray, 93% with
+  1 to 3 balls; the boss's small-or-big-spill decision right in 10 of 10. Page:
+  [spill-watcher.md](phase-2/spill-watcher/spill-watcher.md).
 
 ## Not done
 
-- **Phase 2, spill watcher:** dataset, simple rule, model (YOLO or a small custom network), then in the loop.
+- **Spill watcher in the loop:** the network instead of the simulator's count in the live pour, Phase 1's spill
+  cases again, a video.
+- Maybe more pours for the spill watcher: it is weaker with 4 or more balls (usually off by one).
 
 ## Left out of Phase 1 for now
 
