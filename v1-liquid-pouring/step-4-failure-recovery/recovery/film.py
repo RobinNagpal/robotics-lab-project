@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 W, H = 640, 360
 STRIP_W = 90
 PANEL = 150
+TRAY_W = 160  # the tray camera's picture, in the panel below the status line (Phase 2)
 FPS = 15
 FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
 
@@ -50,7 +51,15 @@ class Film:
         self.big, self.small = _font(17), _font(14)
         self.frames = 0
 
-    def frame(self, data: mujoco.MjData, strip: np.ndarray | None, status: str, lines: list[str], alert: str):
+    def frame(
+        self,
+        data: mujoco.MjData,
+        strip: np.ndarray | None,
+        status: str,
+        lines: list[str],
+        alert: str,
+        tray: np.ndarray | None = None,
+    ):
         self.renderer._gl_context.make_current()
         self.renderer.update_scene(data, camera=self.camera)
         view = self.renderer.render()
@@ -59,6 +68,9 @@ class Film:
         if strip is not None:
             s = Image.fromarray(strip).resize((STRIP_W, H))
             img.paste(s, (W + 6, 0))
+        if tray is not None:  # Phase 2: what the tray camera sees, bottom right
+            t = Image.fromarray(tray).resize((TRAY_W, TRAY_W * tray.shape[0] // tray.shape[1]))
+            img.paste(t, (self.size[0] - TRAY_W, self.size[1] - t.height))
         d = ImageDraw.Draw(img)
         d.text((8, 6), self.title, font=self.big, fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
         if alert:
@@ -67,7 +79,7 @@ class Film:
         d.text((8, y), status, font=self.big, fill=(230, 230, 120))
         for line in lines[-6:]:
             y += 22
-            d.text((8, y), line[:110], font=self.small, fill=(220, 220, 220))
+            d.text((8, y), line[:84], font=self.small, fill=(220, 220, 220))
         self.ffmpeg.stdin.write(np.asarray(img).tobytes())
         self.frames += 1
 

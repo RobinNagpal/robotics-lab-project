@@ -92,9 +92,19 @@ RULES = [
 BY_ID = {r.id: r for r in RULES}
 
 
-def text(rule_id: str) -> str:
+# Phase 2 (watchers="phase2"): what the robot does differs for these rules (recovery/session.py)
+PHASE2_ACTION = {
+    "R8": "stop the pour: tubes back, receiver to the check rack",
+    "R14": "mark it: receiver to the check rack",
+}
+PHASE2_MESSAGE = {"R14": "the pour cannot go on"}
+
+
+def text(rule_id: str, phase2: bool = False) -> str:
     r = BY_ID[rule_id]
-    return f"{r.id}: {r.message} -> {r.action}"
+    message = PHASE2_MESSAGE.get(rule_id, r.message) if phase2 else r.message
+    action = PHASE2_ACTION.get(rule_id, r.action) if phase2 else r.action
+    return f"{r.id}: {message} -> {action}"
 
 
 class Alarm(Exception):

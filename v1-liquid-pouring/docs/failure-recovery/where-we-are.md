@@ -2,28 +2,33 @@
 
 ## Done
 
-- **Phase 1** (no training): the 8 failures are made on purpose mid-pour, the watchers notice them, and the boss
-  fixes, marks or stops by its 24-rule book. Each case ran once on one scene with a video; every case ended
-  with the right kind of decision. Details, rules, results and videos: [phase-1.md](phase-1/phase-1.md).
-- **Phase 2, spill watcher:** a new tray camera (front left corner, 60 degrees down, sees 97% of the tray); a
-  dataset of 60 pours (5,693 pictures, balls of many colours, some trays already holding balls); a small custom
-  network (0.29 M weights, 15 min training). On 10 test pours: right 98% of the time on an empty tray, 93% with
-  1 to 3 balls; the boss's small-or-big-spill decision right in 10 of 10. Page:
-  [spill-watcher.md](phase-2/spill-watcher/spill-watcher.md).
-- **Phase 2, tube in the fingers (medium tubes):** no camera and no model needed. Medium tubes pour without the
-  cheat (6 of 7 in the window, none spilled). Normal pattern measured (first ball at 92° when 10% full to 85° at
-  80%). A finger-opening rule (0.3 mm wider) caught all 16 turns of 10 to 15° within 0.4 s, with no false alarms.
-  Force and twist at the wrist can't feel a medium tube move. Page:
-  [tube-in-fingers.md](phase-2/tube-in-fingers/tube-in-fingers.md).
+- **Phase 1** (no training): the 8 failures are made on purpose during the pour. The watchers notice them, and
+  the boss fixes, marks or stops, using its book of 24 rules. Each case ran once with a video, and every case
+  ended with the right kind of decision. See [phase-1.md](phase-1/phase-1.md).
+- **Phase 2, spill watcher:**
+  - A new camera looks at the tray, and a small network counts the balls in it.
+  - On 10 test pours, the small-or-big-spill decision was right in all 10.
+  - **Now in the live pour.** In a 12-run test: no false alarms, both big spills stopped, small spills
+    counted right.
+  - See [spill-watcher.md](phase-2/spill-watcher/spill-watcher.md).
+- **Phase 2, tube in the fingers (medium tubes):**
+  - No camera and no model needed. Medium tubes pour without the cheat.
+  - The robot notices a turn by its fingers opening a little (0.3 mm).
+  - **Now in the live pour, with the cheat off for medium tubes.** In the 12-run test: the normal pours were not
+    disturbed, and every turn, slide and fall was noticed, with 1 ball spilled at most.
+  - When the tube moves in the fingers, the pour now **stops** and the receiver goes to the check rack. Picking
+    the tube again, as in Phase 1, lost the receiver without the cheat.
+  - See [tube-in-fingers.md](phase-2/tube-in-fingers/tube-in-fingers.md).
+- The Phase 2 watchers are switched on with `--watchers phase2`. Without it, everything runs as in Phase 1.
 
 ## Not done
 
-- **Spill watcher in the loop:** the network instead of the simulator's count in the live pour, Phase 1's spill
-  cases again, a video.
-- Maybe more pours for the spill watcher: it is weaker with 4 or more balls (usually off by one).
-- **Tube-in-fingers rules in the loop:** the finger-opening alarm as R8, the cheat off for medium tubes, Phase 1's
-  turn, slide and drop cases again, a video. Large tubes still need the cheat.
-- Watchers 3 (lip over the opening) and 4 ("not normal" detector).
+- **Picking the tube again without the cheat:** the second pick holds a medium tube low, and the next pour lost
+  the receiver. Until this is fixed, the pour stops instead.
+- The full test with the Phase 2 watchers (only a 12-run test so far).
+- Maybe more pours for the spill watcher: it counts too few with 4 or more balls. The decisions were still right.
+- Large tubes still need the cheat.
+- Watchers 3 (lip over the opening, still the simulator's truth) and 4 ("not normal" detector).
 
 ## Left out of Phase 1 for now
 
@@ -31,3 +36,4 @@
 - Picking the source again fails on 2 scenes (seed152 too little, seed156 slide); it stops safely.
 - Lip moves away on seed152: the simulation blows up when the source is put back.
 - Pouring off large tubes (v1's finger pads can't hold against turning); the tube is marked instead.
+- Putting the tubes back sometimes fails (old Step 3 code). It happened in 3 of the 12 Phase 2 test runs.

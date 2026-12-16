@@ -64,7 +64,14 @@ class TrayCamera:
         f = (self.height / 2) / math.tan(math.radians(self.model.cam_fovy[self.cam]) / 2)
         return self.width / 2 + f * c[0] / -c[2], self.height / 2 - f * c[1] / -c[2]
 
+    def _current(self) -> None:
+        """Other renderers (the pour camera, the video) share the process: draw with this one's context."""
+        ctx = getattr(self.renderer, "_gl_context", None)
+        if ctx is not None:
+            ctx.make_current()
+
     def full(self, data: mujoco.MjData) -> np.ndarray:
+        self._current()
         self.renderer.update_scene(data, camera=self.cam)
         return self.renderer.render()
 
@@ -80,6 +87,7 @@ class TrayCamera:
 
     def segment(self, data: mujoco.MjData) -> np.ndarray:
         """Which geom each pixel of the full picture shows (-1: none)."""
+        self._current()
         self.renderer.enable_segmentation_rendering()
         self.renderer.update_scene(data, camera=self.cam)
         seg = self.renderer.render()[..., 0].copy()

@@ -41,9 +41,9 @@ def _job(args) -> dict:
     torch.set_num_threads(1)
     from .session import run_case
 
-    case, start, recover, film, out = args
+    case, start, recover, film, out, watchers = args
     try:
-        return run_case(start, case, recover=recover, film=film, out=out)
+        return run_case(start, case, recover=recover, film=film, out=out, watchers=watchers)
     except Exception as e:  # one broken run must not stop the others
         import traceback
 
@@ -65,6 +65,10 @@ def main() -> None:
     parser.add_argument("--film", action="store_true", help="one video per case, recovery on, first scene")
     parser.add_argument("--film-start", default=None, help="the scene filmed (default: the first)")
     parser.add_argument("--out", type=Path, default=Path("runs/test"))
+    parser.add_argument(
+        "--watchers", default="truth", choices=["truth", "phase2"], help="phase2: tray camera, finger opening"
+    )
+    parser.add_argument("--videos", type=Path, default=VIDEOS, help="where the videos go")
     args = parser.parse_args()
     jobs = []
     for case in args.cases:
@@ -72,8 +76,9 @@ def main() -> None:
         filmed = args.film_start if args.film_start in starts else starts[0]
         for start in starts:
             for mode in args.modes:
-                film = VIDEOS / f"{case}.mp4" if (args.film and mode == "on" and start == filmed) else None
-                jobs.append((case, start, mode == "on", film, args.out))
+                filming = args.film and mode == "on" and start == filmed
+                film = args.videos / f"{case}.mp4" if filming else None
+                jobs.append((case, start, mode == "on", film, args.out, args.watchers))
     # The filmed runs first, so their videos are ready soonest.
     jobs.sort(key=lambda j: j[3] is None)
     t0 = time.time()
@@ -84,6 +89,8 @@ def main() -> None:
         for r in pool.imap_unordered(_job, jobs):
             line = {k: r.get(k) for k in ("case", "start", "recover", "outcome", "level_pct", "rules")}
             line["spilled"] = (r.get("balls") or {}).get("spilled")
+            if r.get("watchers") == "phase2":
+                line["tray_camera_new"] = r.get("spill_read")
             print(f"{time.time() - t0:5.0f} s {json.dumps(line)}", flush=True)
 
 

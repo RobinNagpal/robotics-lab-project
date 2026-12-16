@@ -13,7 +13,7 @@ CASE ?= 4-turn
 
 py = pixi run python -u -m
 
-.PHONY: help test-all videos one test lint spill-data spill-train spill-test
+.PHONY: help test-all videos one test lint spill-data spill-train spill-test phase2-test
 
 help: ## Show this help
 	@echo ""
@@ -45,6 +45,14 @@ spill-train: ## Train the spill network for 15 minutes, into runs/spill/first/ (
 
 spill-test: ## Score the spill network on the test pours
 	$(py) spill.evaluate --name first
+
+phase2-test: ## Small live test with the Phase 2 watchers (12 runs, 4 at a time, about 15 min)
+	$(py) recovery.run --watchers phase2 --modes on --workers 4 --out runs/phase2 \
+		--cases normal --starts seed151_size150 seed153_size150 seed154_size150 seed158_size150
+	$(py) recovery.run --watchers phase2 --modes on --workers 4 --out runs/phase2 --starts seed153_size150 \
+		--cases 3-spill-small 3-spill-big 4-turn 4-slide 8-drop 5-lip-away
+	$(py) recovery.run --watchers phase2 --modes on --workers 2 --out runs/phase2 --starts seed154_size150 \
+		--cases 3-spill-big 4-turn
 
 ##@ Project
 

@@ -18,6 +18,21 @@ Phase 1 watchers, and what each stands for:
     camera       is the pour camera sending pictures (an all-dark picture is no picture)
     no flow      tilted all the way, and no balls arrive for 3 s
     safety stop  the failure maker says Arm B is held by a safety stop
+
+Phase 2 watchers (``watchers="phase2"``), what a real robot has instead of the simulator's truth:
+
+    spill        the tray camera and the trained spill network (spill.live): new balls in the tray since
+                 the pour began, read every 0.2 s. Over the small-spill limit, the boss stops at once (R22)
+    grip         the finger opening: the fingers 0.3 mm wider than their narrowest so far in the pour means
+                 the source moved in them (R8); so does the lip moving off a second time in one pour. The
+                 pour then stops, the tubes go back and the receiver goes to the check rack. A tube
+                 that falls opens the fingers wide, or lets them close on nothing (R2). The tube's true
+                 place is not read.
+    the pour     for a medium source, the pour no longer reads the tube's true place in the fingers (no
+                 cheat); large tubes still need it (docs/failure-recovery/phase-2/tube-in-fingers)
+
+Still the simulator's truth in Phase 2: the lip watcher (R10) and lining up again. Picking again (R9) is not
+used in Phase 2 yet.
 """
 
 from __future__ import annotations
@@ -76,6 +91,12 @@ DISAGREE_STILL = 5.0  # points, settled
 NO_FLOW = 3.0  # s tilted all the way with no balls arriving
 CAMERA_WAIT = 3.0  # s the boss waits for the camera to come back
 FRAME = 0.1  # s between pictures (and watcher looks)
+OPENING_LIMIT = 0.0003  # m: Phase 2 grip rule: the fingers this much wider than their narrowest in the pour
+SPILL_EVERY = 2  # Phase 2: the tray camera is read every this many frames (0.2 s)
+MEDIUM_HEIGHT = 0.17  # m: a source shorter than this is a medium tube (150 mm)
+# m: Phase 2: Arm B's pads this much closer than when the pour began hold nothing (with no tube they close
+# 4.75 mm; a normal pour moves them less than 1 mm)
+FINGERS_CLOSED = 0.003
 
 
 class Stop(Exception):
@@ -93,6 +114,7 @@ class Session:
         measure_only: bool = False,
         title: str = "",
         load=None,
+        watchers: str = "truth",
     ):
         from level.reader import NetReader
 
@@ -164,6 +186,17 @@ class Session:
         # The largest value each watcher saw while the source was over the receiver: with
         # ``measure_only`` the watchers never stop the pour, which is how their limits were measured.
         self.measure_only = measure_only
+        # Phase 2: what a real robot has instead of the truth (see the top of this file).
+        self.phase2 = watchers == "phase2"
+        self.medium = self.containers[self.source].height < MEDIUM_HEIGHT
+        self.cheat = not (self.phase2 and self.medium)
+        self.spill_watch = None
+        self.gap_low: float | None = None
+        self.alarms: list[tuple[float, str]] = []
+        if self.phase2:
+            from spill.live import SpillWatch
+
+            self.spill_watch = SpillWatch(m, d)
         self.stats = {
             "turned": 0.0,
             "slid_mm": 0.0,
@@ -198,7 +231,12 @@ class Session:
                 self.reader.history[-1] = self.reader.last
         n = self.count()
         c = self.counts_now()
-        self.spills.append((self.data.time, c["spilled"]))
+        if self.spill_watch is not None:
+            if (self.steps // self.steps_per_frame) % SPILL_EVERY == 0:
+                self.spill_watch.read(self.data)
+            self.spills.append((self.data.time, self.spill_watch.new))
+        else:
+            self.spills.append((self.data.time, c["spilled"]))
         if self.film is not None and (self.steps // self.steps_per_frame) % self.film_every == 0:
             self._film(c)
         if self.watching:
@@ -220,7 +258,7 @@ class Session:
 
     def rule(self, rule_id: str, seen: str = "") -> None:
         self.rules_used.append(rule_id)
-        self.say(f"{boss.text(rule_id)}" + (f"  [{seen}]" if seen else ""))
+        self.say(f"{boss.text(rule_id, getattr(self, 'phase2', False))}" + (f"  [{seen}]" if seen else ""))
 
     # ------------------------------------------------------------------ the watchers
 
@@ -305,6 +343,13 @@ class Session:
             return
         if self._finger_gap() > self.gap0 + FINGERS_OPEN:
             raise Alarm("R2", f"Arm B's fingers opened {(self._finger_gap() - self.gap0) * 1000:.0f} mm")
+        if self.phase2 and self._finger_gap() < self.gap0 - FINGERS_CLOSED:
+            # The tube slid out of the fingers: they close on nothing (the gripper reports this too).
+            raise Alarm(
+                "R2", f"Arm B's fingers closed {(self.gap0 - self._finger_gap()) * 1000:.0f} mm: nothing held"
+            )
+        if self.phase2:
+            return self._look_phase2(n)
         if self.lost() > LOST:
             raise Alarm("R2", f"Arm B's fingers {self.lost() * 1000:.0f} mm from where they held the source")
         held = float(np.linalg.norm(self._held_point() - self.held0))
@@ -326,6 +371,37 @@ class Session:
             if gap > DISAGREE_POURING:
                 raise Alarm("R6", f"camera {self.reader.level:.0f}%, scale {self.pct(n):.0f}%")
 
+    def _look_phase2(self, n: int) -> None:
+        """Phase 2's watchers: what the robot feels and sees, no truth about the tube or the spill."""
+        gap = self._finger_gap()
+        self.gap_low = gap if self.gap_low is None else min(self.gap_low, gap)
+        if gap - self.gap_low > OPENING_LIMIT:
+            raise Alarm("R8", f"fingers {(gap - self.gap_low) * 1000:.2f} mm wider: the source moved in them")
+        if not self.camera_ok and not self.use_scale:
+            raise Alarm("R3", "the pour camera's picture is dark")
+        if self.tilt_cmd >= 80.0 and self.lip_off() > LIP_LIMIT:  # still the truth (watcher 3 not built)
+            raise Alarm("R10", f"lip {self.lip_off() * 1000:.1f} mm off its place")
+        new = self.spill_watch.new
+        if new * self.reader.per_ball > self.job.small_spill_pct:
+            pct = new * self.reader.per_ball
+            raise Alarm("R22", f"tray camera: {new} new balls in the tray ({pct:.1f}%)")
+        recent = [s for t, s in self.spills if t >= self.data.time - SPILL_WINDOW]
+        if recent and recent[-1] - recent[0] >= SPILL_BURST:
+            raise Alarm("R11", f"tray camera: {recent[-1] - recent[0]} balls fell in the last second")
+        if n >= self.max_balls:
+            raise Alarm("R12", f"{self.pct(n):.0f}% full")
+        if self.camera_ok and not self.use_scale and n > 3:
+            gap_pct = abs(self.reader.level - self.pct(n))
+            if gap_pct > DISAGREE_POURING:
+                raise Alarm("R6", f"camera {self.reader.level:.0f}%, scale {self.pct(n):.0f}%")
+
+    def spilled(self) -> int:
+        """Balls spilled in this pour, as the boss knows it: the tray camera (Phase 2) or the truth."""
+        if self.spill_watch is not None:
+            return self.spill_watch.new
+        c = self.counts_now()
+        return c["spilled"] + c["air"]
+
     # ------------------------------------------------------------------ the pour's moves
 
     def _command(self) -> None:
@@ -333,7 +409,8 @@ class Session:
         place = self.place
         if self.faults.active("push_lip"):
             place = place + [0.0, self.faults.fault.size, 0.0]
-        self.tilter.regrip(self.data, self.source, REGRIP_SHARE)
+        if self.cheat:  # the tube's true place in the fingers (not in Phase 2 for a medium tube)
+            self.tilter.regrip(self.data, self.source, REGRIP_SHARE)
         q_new, miss = self.tilter.solve(self.data, self.tilt_cmd, place, self.q, iterations=20)
         if miss > 2e-3:
             raise Blocked(f"Arm B cannot reach tilt {self.tilt_cmd:.1f}")
@@ -444,6 +521,7 @@ class Session:
         self.tilt_cmd = MOVE_IN_TILT
         self.q = self.data.ctrl[self.actuators].copy()
         self.place = self.place0 = place
+        self.gap_low = None
         self.say("in position")
 
     def make_safe(self) -> None:
@@ -566,9 +644,9 @@ class Session:
         if self.recover:
             # Balls still falling when the pour tipped back land after the watchers stopped looking: count
             # the spill now, before any top-up. A big one ends the pour (the check then stops the run).
-            c = self.counts_now()
-            if (c["spilled"] + c["air"]) * self.reader.per_ball > self.job.small_spill_pct:
-                self.say(f"{c['spilled'] + c['air']} balls spilled: no top-up")
+            spill = self.spilled()
+            if spill * self.reader.per_ball > self.job.small_spill_pct:
+                self.say(f"{spill} balls spilled: no top-up")
                 return False
         short = self.target - (n if self.recover else read)
         if short > self.window and not self.source_empty and self.topups < self.job.topups:
@@ -615,6 +693,18 @@ class Session:
                 self.marks.append("amount unknown")
                 return False
             return self._go_on()
+        if a.rule == "R22":  # Phase 2: a big spill, seen live by the tray camera
+            self.marks.append("big spill: a person must clean it")
+            self.stop_after_put_back = True
+            return False
+        if a.rule == "R8" and self.phase2:
+            # The robot cannot measure where the tube sits now, so it cannot line it up again. Picking it
+            # again (R9) does not work yet without the shortcut: the new hold is low on the tube, and the
+            # pour after it lost the receiver in both tries (16 Dec). So: stop the pour, put both tubes
+            # back, the receiver goes to the check rack.
+            self.rule("R14", "the source moved in the fingers: the pour stops")
+            self.marks.append("the source moved in the fingers")
+            return False
         if a.rule == "R8":
             self.tries["grip"] += 1
             slid = self.grip()[1] > BIG_SLIDE
@@ -639,7 +729,13 @@ class Session:
             self.rule("R14", "the grip failed again")
             self.marks.append("grip kept failing")
             return False
-        if a.rule in ("R10", "R11") and self.grip()[1] > NORMAL_SLIDE:
+        if a.rule in ("R10", "R11") and self.phase2 and self.tries["lip"] >= 1:
+            # Phase 2 cannot measure a slide. The lip moving off again after lining up means the source is
+            # moving in the fingers: a grip problem.
+            return self._handle_after_safe(
+                Alarm("R8", "the lip moved off again: the source moves in the fingers")
+            )
+        if a.rule in ("R10", "R11") and not self.phase2 and self.grip()[1] > NORMAL_SLIDE:
             # The lip moved because the tube is sliding in the fingers: that is a grip problem.
             return self._handle_after_safe(Alarm("R8", f"slid {self.grip()[1] * 1000:.1f} mm"))
         if a.rule in ("R10", "R11"):
@@ -720,6 +816,8 @@ class Session:
             self._stop_everything("the source could not be picked again")
         self.tilter = self.sim["tilter"]
         self.grip0 = self._grip_point()
+        self.gap0 = self._finger_gap()  # the new hold
+        self.gap_low = None
         self.move_in()
         self.topping = False
         self.before = self.count()
@@ -754,8 +852,7 @@ class Session:
     def check(self) -> str:
         """The check after the pour (job sheet): where the receiver goes, or stop. Returns the rack."""
         n = self.count()
-        c = self.counts_now()
-        spill = c["spilled"] + c["air"]
+        spill = self.spilled()
         spill_pct = spill * self.reader.per_ball
         if not self.recover:
             return "destination_rack"
@@ -853,13 +950,16 @@ class Session:
         if not self.phase.startswith("put back") and self.phase != "done":
             status += f"  camera {self.reader.level:.1f}%" if self.camera_ok else "  camera: NO PICTURE"
         status += f"  |  target {self.job.target_pct:.0f}%  |  spilled {c['spilled']}"
+        if self.spill_watch is not None:
+            status += f" (tray camera: {self.spill_watch.new} new)"
         alert = ""
         if self.faults.started is not None and self.faults.ended is None:
             alert = f"FAILURE MADE: {self.faults.kind}"
         elif self.faults.kind == "jump_receiver" and self.faults.started is not None:
             alert = "FAILURE MADE: receiver jumped" if self.data.time - self.faults.started < 3 else ""
         lines = [f"{t:5.1f}s  {m}" for t, m in self.log]
-        self.film.frame(self.data, self.strip, status, lines, alert)
+        tray = self.spill_watch.picture if self.spill_watch is not None else None
+        self.film.frame(self.data, self.strip, status, lines, alert, tray=tray)
 
     # ------------------------------------------------------------------ the whole run
 
@@ -940,6 +1040,10 @@ class Session:
             "watcher_max": {k: round(float(v), 2) for k, v in self.stats.items()},
             "touched": sorted({(a, w) for a, t in self.watch.touched.items() for w in t}),
             "log": self.log + [(round(t - self.t0, 2), m) for t, m in self.faults.log],
+            "watchers": "phase2" if self.phase2 else "truth",
+            "cheat": self.cheat,
+            "spill_read": self.spilled(),
+            "spill_true": c["spilled"] + c["air"],
             "sim_seconds": round(self.data.time - self.t0, 1),
             "wall_seconds": round(time.time() - self.wall, 1),
         }
@@ -960,6 +1064,7 @@ def run_case(
     film: Path | None = None,
     out: Path | None = None,
     measure_only: bool = False,
+    watchers: str = "truth",
 ) -> dict:
     fault, target = faults.CASES[case] if case != "normal" else (None, 50.0)
     job = JobSheet(target_pct=target)
@@ -972,6 +1077,7 @@ def run_case(
         film=film,
         title=title,
         measure_only=measure_only,
+        watchers=watchers,
     )
     result = s.run()
     result["case"] = case
