@@ -18,6 +18,7 @@ maximum, never pouring blind) is in [failure prevention](../failure-prevention/f
 | **Lip** | the point on the source's rim where the balls leave |
 | **Level** | how full the receiver is, as a % of its height |
 | **Window** | 48 to 52%: the level counts as right inside it |
+| **Scale** | the simulator's exact count of balls in the receiver, standing in for a perfect weighing scale. v1 has no real scale: Arm A holds the receiver in the air, so nothing could weigh it. A real lab would weigh the receiver instead |
 | **Watcher** | a small check that runs all through the pour and reports one kind of problem |
 | **Boss** | the program that hears the watchers and decides what to do, from its rule book |
 | **Make it safe** | tip the source back to 70 degrees (no balls flow below about 81) and hold still |
@@ -73,7 +74,7 @@ What a person decides before the run. The boss never changes it; changing the sh
 | 5 | **Lip moves away** | Arm A's hold jumps 6 mm sideways and stays | the lip more than 3.5 mm from its planned place | make it safe, line up again, top up |
 | 6 | **Camera dead** | the pour camera sends black pictures for 6 s | the picture is all dark | make it safe, wait 3 s; still dead: finish slowly with the scale alone |
 | 6 | **Camera wrong** | the level network reads 10 points too low from then on | camera and scale more than 8 points apart (5 when still) | read both again when still; still apart: mark "amount unknown" |
-| 7 | **Arm B stops** | Arm B held still for 3 s mid-pour (stands in for a safety stop) | the boss knows the arm was stopped | hold; when released, make it safe, measure, top up |
+| 7 | **Arm B stops** | Arm B (the arm tipping the source) held still for 3 s mid-pour, still tipped, as a safety stop would; Arm A keeps holding the receiver | the boss knows the arm was stopped | hold; when released, make it safe, measure, top up |
 | 8 | **Source falls** | Arm B's fingers open | Arm B's fingers opened over 10 mm, or 30 mm from where they held the tube | stop everything, Arm B up and away, call a person |
 
 The watchers' limits were set clearly above the largest values of 5 normal pours (nothing made to fail): the
@@ -119,18 +120,18 @@ the picture.
 
 | # | Case | What the boss did | End | Video |
 |---|---|---|---|---|
-| 1 | Too much | poured 10 balls off into the waste beaker | 49.5%, fixed | [1-too-much](videos/1-too-much.mp4) |
-| 1 | Too much, high target (large) | pour-off stopped: the large tube turns in Arm A's fingers | marked "too much", check rack | [1-too-much-high](videos/1-too-much-high.mp4) |
-| 2 | Too little | topped up, source ran empty | marked "too little", check rack | [2-too-little](videos/2-too-little.mp4) |
-| 3 | Small spill | wrote it down, carried on | 51%, pass | [3-spill-small](videos/3-spill-small.mp4) |
-| 3 | Big spill | stopped, called a person | stopped, check rack | [3-spill-big](videos/3-spill-big.mp4) |
-| 4 | Turn in fingers | measured the grip again, lined up, topped up | 50.5%, fixed | [4-turn](videos/4-turn.mp4) |
-| 4 | Slide in fingers | put the source back, picked it again | 50.0%, fixed | [4-slide](videos/4-slide.mp4) |
-| 5 | Lip moves away | lined up again, topped up; 1 ball spilled, written down | 50.0%, fixed | [5-lip-away](videos/5-lip-away.mp4) |
-| 6 | Camera dead | waited 3 s, finished slowly with the scale | 50.0% | [6-camera-dead](videos/6-camera-dead.mp4) |
-| 6 | Camera wrong | camera and scale disagreed when still | marked "amount unknown", check rack | [6-camera-wrong](videos/6-camera-wrong.mp4) |
-| 7 | Arm B stops | held, then made safe and went on | 49.5% | [7-arm-stop](videos/7-arm-stop.mp4) |
-| 8 | Source falls | noticed at once, stopped everything | stopped | [8-drop](videos/8-drop.mp4) |
+| 1 | Too much | poured 10 balls off into the waste beaker | 49.5%, fixed | [1-too-much](videos/phase-1/1-too-much.mp4) |
+| 1 | Too much, high target (large) | pour-off stopped: the large tube turns in Arm A's fingers | marked "too much", check rack | [1-too-much-high](videos/phase-1/1-too-much-high.mp4) |
+| 2 | Too little | topped up, source ran empty | marked "too little", check rack | [2-too-little](videos/phase-1/2-too-little.mp4) |
+| 3 | Small spill | wrote it down, carried on | 51%, pass | [3-spill-small](videos/phase-1/3-spill-small.mp4) |
+| 3 | Big spill | stopped, called a person | stopped, check rack | [3-spill-big](videos/phase-1/3-spill-big.mp4) |
+| 4 | Turn in fingers | measured the grip again, lined up, topped up | 50.5%, fixed | [4-turn](videos/phase-1/4-turn.mp4) |
+| 4 | Slide in fingers | put the source back, picked it again | 50.0%, fixed | [4-slide](videos/phase-1/4-slide.mp4) |
+| 5 | Lip moves away | lined up again, topped up; 1 ball spilled, written down | 50.0%, fixed | [5-lip-away](videos/phase-1/5-lip-away.mp4) |
+| 6 | Camera dead | waited 3 s, finished slowly with the scale | 50.0% | [6-camera-dead](videos/phase-1/6-camera-dead.mp4) |
+| 6 | Camera wrong | camera and scale disagreed when still | marked "amount unknown", check rack | [6-camera-wrong](videos/phase-1/6-camera-wrong.mp4) |
+| 7 | Arm B stops | held, then made safe and went on | 49.5% | [7-arm-stop](videos/phase-1/7-arm-stop.mp4) |
+| 8 | Source falls | noticed at once, stopped everything | stopped | [8-drop](videos/phase-1/8-drop.mp4) |
 
 Every case ended with the right kind of decision: fixed when it could be fixed, marked when it could not, and
 stopped when it was not safe to go on.
