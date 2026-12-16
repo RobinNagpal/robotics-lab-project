@@ -7,9 +7,9 @@ Phase 1 of the failure work adds to prevention.
 
 **Prevention or recovery?** If the pour carries on as normal, it is prevention (this page). If the robot must
 stop the pour, or decide what to do with a wrong result, it is recovery
-([failure recovery](../failure-recovery/failure-recovery.md)).
+([failure recovery](../failure-recovery/phase-1.md)).
 
-- What happens when a failure still happens: [failure recovery](../failure-recovery/failure-recovery.md).
+- What happens when a failure still happens: [failure recovery](../failure-recovery/phase-1.md).
 - The plan for adding failure recovery to v1: [plan.md](../failure-recovery/plan.md).
 - The general (not v1) failure lists this page follows:
   [what can go wrong](../../../failure-prevention/pouring/what-can-go-wrong.md) and
@@ -181,7 +181,7 @@ The Step 5 check also counts balls in the simulator, but it only grades the run;
 
 ## Part 3: What Phase 1 adds to prevention
 
-Phase 1 is the failure work now being built (`step-4-failure-recovery/`, the [plan](../failure-recovery/plan.md)).
+Phase 1 is the first part of the failure work (`step-4-failure-recovery/`, the [plan](../failure-recovery/plan.md)).
 Most of it is recovery. These parts are prevention, because the pour simply goes on as normal:
 
 | What Phase 1 adds | What it stops |
@@ -191,7 +191,7 @@ Most of it is recovery. These parts are prevention, because the pour simply goes
 | **Never pour blind:** if the pour camera stops sending pictures, the rest of the pour uses the scale alone, at half speed | pouring on with no idea of the level |
 | After the source is picked again, the **way in comes a few mm higher** if Step 2's height would touch Arm A's fingers | Arm B's gripper hitting Arm A's on the way in |
 
-What is recovery in Phase 1 (on the [failure recovery](../failure-recovery/failure-recovery.md) page): making each
+What is recovery in Phase 1 (on the [failure recovery](../failure-recovery/phase-1.md) page): making each
 of the 8 failures happen on purpose; the watchers that notice them; the boss and its rule book; making it safe;
 lining up again; gripping and picking again; pouring extra balls off into the waste beaker; the check rack for
 tubes with a problem; and what happens after a safety stop.
@@ -216,4 +216,4 @@ tubes with a problem; and what happens after a safety stop.
 | **Small tubes** are not covered | Step 1b falls back to another size | |
 
 Phase 1 closes some of these with prevention (Part 3); the rest are what the failure recovery work covers:
-making each failure happen on purpose, noticing it, and fixing it. See [plan.md](../failure-recovery/plan.md) (the 8 failures and the phases) and [failure recovery](../failure-recovery/failure-recovery.md).
+making each failure happen on purpose, noticing it, and fixing it. See [plan.md](../failure-recovery/plan.md) (the 8 failures and the phases) and [failure recovery](../failure-recovery/phase-1.md).

@@ -1,6 +1,7 @@
 # v1 Failure Recovery: the Plan
 
-This is the plan. Phase 1 is being built in `step-4-failure-recovery/`.
+This is the plan. Phase 1 is done, in `step-4-failure-recovery/`: what it does and its results are in
+[phase-1.md](phase-1.md).
 
 The general pouring plan is in
 [failure recovery: pouring](../../../failure-recovery/pouring/failures.md). This page says how we add it to the v1
@@ -12,7 +13,7 @@ before they happen is in [failure prevention](../failure-prevention/failure-prev
 If the pour carries on as normal, it is prevention. If the robot must stop the pour, or decide what to do with a
 wrong result, it is recovery. Phase 1 splits like this:
 
-| Prevention ([failure prevention](../failure-prevention/failure-prevention.md), Part 3) | Recovery ([failure recovery](failure-recovery.md)) |
+| Prevention ([failure prevention](../failure-prevention/failure-prevention.md), Part 3) | Recovery ([failure recovery: Phase 1](phase-1.md)) |
 |---|---|
 | The tray under the pouring point | Making each of the 8 failures happen on purpose |
 | The 80% maximum fill, checked all through every pour | The watchers that notice each failure |
@@ -96,6 +97,9 @@ wrong result, it is recovery. Phase 1 splits like this:
 
 The result is a **recovery test**: each failure on about 10 test scenes, without recovery and with it. Scored
 by: was the decision right (carry on, mark, or stop), balls lost, and the final level.
+
+**What was done instead (16 Dec):** each case was run once, on one scene, with a video. The full test over
+all scenes was left out for now; see [phase-1.md](phase-1.md), "Left out for now".
 
 ### Phase 2: trained watchers instead of the truth, one at a time
 
