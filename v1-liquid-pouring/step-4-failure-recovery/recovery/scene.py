@@ -92,6 +92,31 @@ def tray_camera_pose() -> tuple[np.ndarray, np.ndarray]:
     return pos, np.concatenate([right, up])
 
 
+# The lip camera (Phase 2's lip watcher): on a post across the table from the pour camera (on the source
+# rack's side), 1.05 m from the place where the lip should be, looking at it 30 degrees down. With the pour
+# camera it sees the lip's place over the receiver's opening in all three directions. Chosen from 514 places
+# (lines of sight in 6 scenes, medium and large tubes, tilts 78 to 95 degrees): it saw the whole opening and
+# the lip at every moment, no ball ever passed in front of the lip, no arm came within 58 cm of it, and it
+# looks from 115 degrees round from the pour camera. Higher on the tray camera's pole was the other choice;
+# there Arm A's wrist sits next to the opening and falling balls cover the lip a third of the time.
+# See docs/failure-recovery/phase-2/lip-watcher.
+LIP_CAMERA = "lip"
+LIP_CAMERA_POS = (0.203, 0.920, 0.800)
+LIP_CAMERA_AIM = (0.457, 0.0, 0.360)  # between the receiver's opening and the lip's planned place
+LIP_CAMERA_FOVY = 8.2  # degrees: 15 cm of view top to bottom at the lip, 0.31 mm per pixel
+
+
+def lip_camera_pose() -> tuple[np.ndarray, np.ndarray]:
+    """The lip camera's place and its xyaxes (its picture's right and up, in the world)."""
+    pos = np.array(LIP_CAMERA_POS)
+    ahead = np.array(LIP_CAMERA_AIM) - pos
+    ahead /= np.linalg.norm(ahead)
+    right = np.cross(ahead, (0.0, 0.0, 1.0))
+    right /= np.linalg.norm(right)
+    up = np.cross(right, ahead)
+    return pos, np.concatenate([right, up])
+
+
 TRAY_LOOK = Material(friction=0.7, rgba=(0.30, 0.62, 0.38, 1.0))  # green plastic
 WASTE_LOOK = Material(friction=0.5, rgba=(0.95, 0.55, 0.10, 0.55))  # orange, see-through
 CHECK_LOOK = Material(friction=RACK_PLASTIC.friction, rgba=(0.85, 0.15, 0.15, 1.0))  # red: look at me
@@ -101,7 +126,7 @@ STATE = mujoco.mjtState.mjSTATE_INTEGRATION
 
 def add_extras(spec: mujoco.MjSpec) -> None:
     """Add the tray, the waste beaker and the check rack to the scene, as fixed parts of the world body, and
-    the tray camera."""
+    the tray camera and the lip camera."""
     _add_tray(spec)
     _add_waste(spec)
     _add_check_rack(spec)
@@ -109,6 +134,8 @@ def add_extras(spec: mujoco.MjSpec) -> None:
     spec.worldbody.add_camera(
         name=TRAY_CAMERA, pos=pos.tolist(), xyaxes=xyaxes.tolist(), fovy=TRAY_CAMERA_FOVY
     )
+    pos, xyaxes = lip_camera_pose()
+    spec.worldbody.add_camera(name=LIP_CAMERA, pos=pos.tolist(), xyaxes=xyaxes.tolist(), fovy=LIP_CAMERA_FOVY)
 
 
 def _box(spec: mujoco.MjSpec, name: str, half, pos, look: Material, **kw) -> None:

@@ -108,8 +108,8 @@ Each one with a rule to compare against, on the same test scenes:
 | Model | Replaces | Learns from | Rule to compare with |
 |---|---|---|---|
 | **Spill watcher** on a new **tray camera** (decided 16 Dec, not the pour camera): balls in the tray, live. See [spill-watcher.md](phase-2/spill-watcher/spill-watcher.md) | The true count of lost balls | New pours with and without spills. The simulator gives the answers for free | Compare with the empty-tray picture, count the new spots |
-| **Tube-in-fingers model** on the wrist camera: the tube's tilt and slide | The true tube pose (also helps the normal pour) | Wrist pictures from the pours | Edges found in the depth picture |
-| **Lip-over-opening model** on the pour camera: the gap in mm | The true aim | Pour pictures, with phase 1's shifted pours | A fixed offset from the rim found in the picture |
+| **Tube in the fingers**: no camera and no model in the end (16 Dec): the fingers opening 0.3 mm. See [tube-in-fingers.md](phase-2/tube-in-fingers/tube-in-fingers.md) | The true tube pose | The robot's own values in normal pours | (it is the rule) |
+| **Lip watcher** on the pour camera and a new **lip camera** across the table (decided 17 Dec): finds the lip and the opening's centre in both pictures, then the lip's place in mm along the pour, sideways and in height. See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md) | The true aim, also in lining up again | Pours with the lip moved off its place on purpose, filmed by both cameras | Template matching: a small picture of each point, searched for |
 | **"Not normal" detector** (autoencoder): level, flow, tilt, joint errors and tube pose over the last half second | Nothing: new. It catches failures nobody planned for | Good pours only. Then checked on all of phase 1's failures | A fixed limit on each signal |
 
 ### Phase 3, later: teach ACT to recover

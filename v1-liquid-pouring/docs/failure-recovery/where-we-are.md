@@ -1,4 +1,4 @@
-# v1 Failure Recovery: Where We Are (16 Dec)
+# v1 Failure Recovery: Where We Are (17 Dec)
 
 ## Done
 
@@ -19,6 +19,13 @@
   - When the tube moves in the fingers, the pour now **stops** and the receiver goes to the check rack. Picking
     the tube again, as in Phase 1, lost the receiver without the cheat.
   - See [tube-in-fingers.md](phase-2/tube-in-fingers/tube-in-fingers.md).
+- **Phase 2, lip watcher** (17 Dec, trained and tested, **not yet in the live pour**):
+  - A new camera across the table, with the pour camera: together they see the lip's place in all three
+    directions (along the pour, sideways, height).
+  - A small network finds the lip and the centre of the opening in each picture. On 10 test pours it was off by
+    about 0.1 mm, and the alarm decision was right in 99% of pictures (the wrong ones within 1 mm of the
+    limit). The simple template rule was right in 65%.
+  - See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md).
 - The Phase 2 watchers are switched on with `--watchers phase2`. Without it, everything runs as in Phase 1.
 
 ## Not done
@@ -28,7 +35,9 @@
 - The full test with the Phase 2 watchers (only a 12-run test so far).
 - Maybe more pours for the spill watcher: it counts too few with 4 or more balls. The decisions were still right.
 - Large tubes still need the cheat.
-- Watchers 3 (lip over the opening, still the simulator's truth) and 4 ("not normal" detector).
+- The lip watcher in the live pour: the boss still uses the simulator's truth for the lip and for lining up
+  again.
+- Watcher 4 ("not normal" detector).
 
 ## Left out of Phase 1 for now
 
