@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Helvetica, Arial, sans-serif" font-size="15">
+  <rect width="900" height="600" fill="#ffffff"/>
+
+  <!-- Overhead camera's view -->
+  <polygon points="450,32 70,420 830,420" fill="#4a90d9" fill-opacity="0.10"/>
+  <!-- Area the overhead camera cannot see: the arm and gripper are in the way -->
+  <polygon points="408,150 492,150 575,420 325,420" fill="#555555" fill-opacity="0.30"/>
+
+  <!-- Wrist camera's view -->
+  <polygon points="503,150 392,424 528,424" fill="#2e9e4f" fill-opacity="0.28"/>
+
+  <!-- Rack with holes -->
+  <rect x="60" y="420" width="780" height="100" rx="4" fill="#b08850"/>
+  <g fill="#3b2a14">
+    <rect x="135" y="420" width="30" height="80"/>
+    <rect x="285" y="420" width="30" height="80"/>
+    <rect x="435" y="420" width="30" height="80"/>
+    <rect x="585" y="420" width="30" height="80"/>
+    <rect x="735" y="420" width="30" height="80"/>
+  </g>
+  <text x="75" y="508" fill="#ffffff" font-weight="bold">Rack</text>
+
+  <!-- Tubes already in the rack -->
+  <g fill="#dfe9f3" stroke="#5a7896" stroke-width="2">
+    <rect x="288" y="335" width="24" height="160" rx="10"/>
+    <rect x="588" y="335" width="24" height="160" rx="10"/>
+    <rect x="738" y="335" width="24" height="160" rx="10"/>
+  </g>
+
+  <!-- Arm -->
+  <polygon points="462,62 476,78 880,22 870,8" fill="#9aa3ad"/>
+  <rect x="430" y="58" width="40" height="52" rx="4" fill="#9aa3ad"/>
+  <!-- Force sensor -->
+  <rect x="424" y="110" width="52" height="12" rx="3" fill="#e07b39"/>
+  <!-- Gripper palm and fingers -->
+  <rect x="408" y="122" width="84" height="28" rx="3" fill="#6b7580"/>
+  <rect x="428" y="150" width="10" height="62" fill="#6b7580"/>
+  <rect x="462" y="150" width="10" height="62" fill="#6b7580"/>
+
+  <!-- Tube being placed -->
+  <rect x="438" y="175" width="24" height="222" rx="10" fill="#dfe9f3" stroke="#5a7896" stroke-width="2"/>
+
+  <!-- Wrist camera on the side of the gripper -->
+  <g transform="rotate(25 506 138)">
+    <rect x="494" y="128" width="26" height="18" rx="3" fill="#2e9e4f"/>
+    <circle cx="507" cy="146" r="4" fill="#123d20"/>
+  </g>
+
+  <!-- Overhead camera -->
+  <rect x="432" y="12" width="36" height="20" rx="3" fill="#4a90d9"/>
+  <circle cx="450" cy="33" r="4" fill="#1f4f80"/>
+
+  <!-- Labels -->
+  <g fill="#222222" stroke="#666666" stroke-width="1">
+    <text x="420" y="27" text-anchor="end" stroke="none">Overhead camera</text>
+    <text x="700" y="70" stroke="none">Arm</text>
+    <line x1="416" y1="116" x2="330" y2="104"/>
+    <text x="322" y="100" text-anchor="end" stroke="none">Force sensor</text>
+    <line x1="404" y1="138" x2="330" y2="146"/>
+    <text x="322" y="150" text-anchor="end" stroke="none">Gripper (top grip)</text>
+    <line x1="526" y1="140" x2="600" y2="150"/>
+    <text x="608" y="155" stroke="none">Wrist camera</text>
+  </g>
+
+  <g fill="#1d6b35" font-weight="bold">
+    <text x="560" y="250">Wrist camera sees the tube's</text>
+    <text x="560" y="270">tip and the hole, up close</text>
+  </g>
+  <line x1="556" y1="262" x2="515" y2="380" stroke="#1d6b35" stroke-width="1"/>
+
+  <g fill="#444444" font-weight="bold">
+    <text x="70" y="235">Overhead camera cannot see here:</text>
+    <text x="70" y="255">the arm and gripper are in the way</text>
+  </g>
+  <line x1="200" y1="262" x2="360" y2="390" stroke="#444444" stroke-width="1"/>
+
+  <g fill="#7a3d10" font-weight="bold" text-anchor="middle">
+    <text x="450" y="552">Inside the hole, no camera can see the tip.</text>
+    <text x="450" y="574">There, the force sensor takes over.</text>
+  </g>
+</svg>
