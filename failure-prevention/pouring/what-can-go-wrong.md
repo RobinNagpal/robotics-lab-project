@@ -16,8 +16,9 @@ This is a plan. Nothing is built yet.
 A pour **cannot be undone.** Liquid on the table, or in the target container, cannot be put back. So most of the
 work must go into stopping failures before they happen.
 
-This page lists only the most important failures, in the order they can happen. How to stop each one will be
-discussed next.
+This page lists only the most important failures, in the order they can happen. How to stop each one is in
+[how to prevent](how-to-prevent.md). The failures that still happen, and what the robot does then, are in
+[failure recovery](../../failure-recovery/pouring/failures.md).
 
 ## 1. Before the pour: the target container
 

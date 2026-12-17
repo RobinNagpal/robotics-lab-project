@@ -78,7 +78,9 @@ class Truth:
     receiver_slots: dict[str, int] = field(default_factory=dict)
 
 
-def build(seed: int) -> tuple[mujoco.MjModel, Truth]:
+def build(seed: int, extras=None) -> tuple[mujoco.MjModel, Truth]:
+    """The scene for ``seed``. ``extras(spec)``, if given, may add fixed parts (no joints) before it is
+    compiled: they leave the simulation's state the same size, so saved runs still load."""
     rng = np.random.default_rng(seed)
     truth = Truth(seed=seed)
 
@@ -158,6 +160,8 @@ def build(seed: int) -> tuple[mujoco.MjModel, Truth]:
 
     for c in SOURCES + RECEIVERS:
         truth.containers[c.name] = c
+    if extras is not None:
+        extras(spec)
     return spec.compile(), truth
 
 
