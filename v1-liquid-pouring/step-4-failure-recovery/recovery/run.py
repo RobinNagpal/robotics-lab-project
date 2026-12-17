@@ -66,7 +66,10 @@ def main() -> None:
     parser.add_argument("--film-start", default=None, help="the scene filmed (default: the first)")
     parser.add_argument("--out", type=Path, default=Path("runs/test"))
     parser.add_argument(
-        "--watchers", default="truth", choices=["truth", "phase2"], help="phase2: tray camera, finger opening"
+        "--watchers",
+        default="truth",
+        choices=["truth", "phase2", "phase2-truelip"],
+        help="phase2: tray camera, finger opening, lip cameras; phase2-truelip: the same, lip from the truth",
     )
     parser.add_argument("--videos", type=Path, default=VIDEOS, help="where the videos go")
     args = parser.parse_args()
@@ -89,7 +92,7 @@ def main() -> None:
         for r in pool.imap_unordered(_job, jobs):
             line = {k: r.get(k) for k in ("case", "start", "recover", "outcome", "level_pct", "rules")}
             line["spilled"] = (r.get("balls") or {}).get("spilled")
-            if r.get("watchers") == "phase2":
+            if str(r.get("watchers")).startswith("phase2"):
                 line["tray_camera_new"] = r.get("spill_read")
             print(f"{time.time() - t0:5.0f} s {json.dumps(line)}", flush=True)
 

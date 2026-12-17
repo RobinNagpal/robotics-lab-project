@@ -179,11 +179,53 @@ at 2 cm a second, so the middle of 3 readings is up to 0.4 seconds old: up to 4 
 network is exact enough without it. In the live pour it reads every 0.1 seconds; whether to smooth at all is
 decided there.
 
+## In the live pour (17 Dec)
+
+The boss now uses the lip watcher in the real pour (switch: `--watchers phase2`). Every 0.1 seconds it reads
+both cameras. It raises the alarm (rule R10) when the middle of the last 3 readings says the lip is more than
+3.5 mm off. To line up again, it moves the lip back by what the cameras measured. The pour camera's strip
+(the level network's picture) now follows the opening the cameras found.
+
+**Noticing works.** In a test of 15 runs on 4 medium scenes:
+
+| Runs | What the watcher saw | What the boss did | As on 16 Dec (truth)? |
+|---|---|---|---|
+| normal pour, 4 scenes | the lip 0.4 to 1.3 mm off | nothing: **no false alarms**; 48.5 to 50% full | yes |
+| small spill (lip pushed 2.5 mm) | 2.7 mm (true 2.8) | nothing (under 3.5 mm): 50% full | yes |
+| big spill, 2 scenes | | stopped (tray camera) | yes |
+| tube turns, 2 scenes | | stopped (finger opening) | yes |
+| tube falls | | stopped everything | yes |
+| **receiver jumps 6 mm**, 4 scenes | 3.7 to 4.6 mm; the alarm came 0.1 s later than with the truth, in all 4 | lined up again | **no**, see below |
+| tube slides | 4.3 mm along the pour | lined up again | **no**, see below |
+
+- **Live, the watcher was 0.2 to 0.3 mm from the truth in normal pours.** Just after a sudden jump it lags for
+  0.2 seconds (the middle of 3 readings), so its largest error was 2.5 to 3 mm, for a moment.
+
+**Lining up again with the cameras does not work well yet.**
+
+| Receiver jumps 6 mm (4 scenes) | Pours that ended inside 48 to 52% |
+|---|---|
+| Lining up with the truth (as on 16 Dec) | **4 of 4** (at most 2 balls spilled) |
+| Lining up with the cameras, measured and moved twice | 0 of 4 |
+| Lining up with the cameras, moved once | 2 of 4 (one spilled 4 balls; in one the receiver was knocked out) |
+
+What we found:
+
+- **The cameras measure the lip right**, also during the line-up (within 0.2 mm of the truth).
+- **The move is the problem.** At the pour, Arm B's hand rests against Arm A's fingers. Moving Arm B across
+  drags Arm A a little, and the tube turns a few degrees in Arm B's fingers (2 to 9 degrees; the same happens
+  when lining up with the truth). So the lip does not land where it was sent: 2 to 3 mm off after one move.
+  Measuring and moving again made it worse.
+- **Lifting the lip first** (up, across, down) was worse: the tube turned 27 degrees.
+- Lining up with the truth also reads **how the tube now sits in the fingers** (its turn), and the arm uses
+  that for the rest of the pour. The cameras see only the lip's place, not the tube's turn. Adding the tube's
+  true turn to the camera line-up did not close the gap in a quick try, so the reason is not proven yet.
+
 ## Not done yet
 
-- **In the live pour:** the boss still uses the simulator's truth for the lip (rule R10) and for lining up
-  again. Next: read both cameras every 0.1 seconds, use the network's numbers instead, and test it like the
-  other two watchers (small test, `--watchers phase2`).
+- **Lining up again with the cameras** (see above). Choices: stop the pour when the lip is off (safe, like the
+  tube in the fingers), or teach the network one more point on the tube so the cameras can also see its turn.
+- With the cameras, the boss still uses the truth for where the opening is when the tube first moves in.
 
 ## How to run
 
@@ -196,5 +238,5 @@ make lip-test    # test them, and the template rule, on the 10 test pours
 ```
 
 The trained networks are not kept in git. The code is in `step-4-failure-recovery/lip/`: `geometry.py` (the
-cameras and the maths), `record.py`, `net.py`, `train.py`, `rule.py` (the template rule), `evaluate.py`. The
-camera itself is in `recovery/scene.py`.
+cameras and the maths), `record.py`, `net.py`, `train.py`, `rule.py` (the template rule), `evaluate.py`, `live.py` (the watcher in
+the live pour). The camera itself is in `recovery/scene.py`.

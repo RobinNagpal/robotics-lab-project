@@ -30,9 +30,14 @@ Phase 2 watchers (``watchers="phase2"``), what a real robot has instead of the s
                  place is not read.
     the pour     for a medium source, the pour no longer reads the tube's true place in the fingers (no
                  cheat); large tubes still need it (docs/failure-recovery/phase-2/tube-in-fingers)
+    lip          the pour camera and the lip camera, marked by the trained lip networks (lip.live), every
+                 0.1 s: the lip's place from its planned place over the opening, in mm along the pour,
+                 sideways and in height. More than 3.5 mm off (along and sideways) is R10. Lining up again
+                 moves the lip by what the cameras measured, then measures again. The pour camera's strip
+                 (the level network's picture) follows the opening the cameras found.
 
-Still the simulator's truth in Phase 2: the lip watcher (R10) and lining up again. Picking again (R9) is not
-used in Phase 2 yet.
+Still the simulator's truth in Phase 2: where the receiver's opening is when the source first moves in
+(Step 2's way in). Picking again (R9) is not used in Phase 2 yet.
 """
 
 from __future__ import annotations
@@ -97,6 +102,9 @@ MEDIUM_HEIGHT = 0.17  # m: a source shorter than this is a medium tube (150 mm)
 # m: Phase 2: Arm B's pads this much closer than when the pour began hold nothing (with no tube they close
 # 4.75 mm; a normal pour moves them less than 1 mm)
 FINGERS_CLOSED = 0.003
+LINED_UP = 0.001  # m: Phase 2 line-up: the cameras see the lip this close to its place: no move
+LINE_UP_MOVES = 1  # Phase 2 line-up: moves, each after measuring again
+LOOKS = 4  # Phase 2 line-up: pictures (0.1 s apart) to wait for before using the lip watcher's reading
 
 
 class Stop(Exception):
@@ -187,16 +195,23 @@ class Session:
         # ``measure_only`` the watchers never stop the pour, which is how their limits were measured.
         self.measure_only = measure_only
         # Phase 2: what a real robot has instead of the truth (see the top of this file).
-        self.phase2 = watchers == "phase2"
+        self.watchers = watchers
+        self.phase2 = watchers.startswith("phase2")
         self.medium = self.containers[self.source].height < MEDIUM_HEIGHT
         self.cheat = not (self.phase2 and self.medium)
         self.spill_watch = None
+        self.lip_watch = None
+        self.lip_reading = False  # the lip watcher reads only while the source is over the receiver
         self.gap_low: float | None = None
         self.alarms: list[tuple[float, str]] = []
         if self.phase2:
             from spill.live import SpillWatch
 
             self.spill_watch = SpillWatch(m, d)
+            if watchers != "phase2-truelip":  # that one: the lip from the truth, to compare with (17 Dec)
+                from lip.live import LipWatch
+
+                self.lip_watch = LipWatch(m, d)
         self.stats = {
             "turned": 0.0,
             "slid_mm": 0.0,
@@ -204,6 +219,8 @@ class Session:
             "disagree": 0.0,
             "spill_burst": 0,
             "fingers_mm": 0.0,
+            "lip_seen_mm": 0.0,  # Phase 2: the largest offset the lip watcher reported (along and sideways)
+            "lip_error_mm": 0.0,  # Phase 2: the lip watcher's largest error against the truth (any direction)
         }
 
     # ------------------------------------------------------------------ the clock
@@ -223,6 +240,8 @@ class Session:
         crop = self.camera.crop(image)
         self.strip = crop
         self.camera_ok = float(crop.mean()) >= DARK
+        if self.lip_watch is not None and self.lip_reading and self.camera_ok:
+            self.lip_watch.read(self.data, image)
         if self.camera_ok:
             self.reader.see(crop)
             if self.faults.kind == "camera_wrong" and self.faults.started is not None:
@@ -245,8 +264,11 @@ class Session:
     def _follow_receiver(self) -> None:
         """Keep the pour camera's strip on the receiver: it is cut from the whole picture where the rim is.
         Step 2 placed it once (the receiver never moved); here a failure can move it."""
-        body = self.data.body(self.receiver)
-        rim = body.xpos + body.xmat.reshape(3, 3)[:, 2] * self.rc.height
+        if self.lip_watch is not None and self.lip_watch.rim is not None:
+            rim = self.lip_watch.rim  # Phase 2: where the cameras last saw the opening
+        else:
+            body = self.data.body(self.receiver)
+            rim = body.xpos + body.xmat.reshape(3, 3)[:, 2] * self.rc.height
         u, v = self.camera.project(self.data, rim)
         x0 = int(np.clip(round(u) - pour.CROP_W // 2, 0, IMAGE_SIZE[0] - pour.CROP_W))
         y0 = int(np.clip(round(v) - pour.CROP_ABOVE, 0, IMAGE_SIZE[1] - pour.CROP_H))
@@ -319,7 +341,19 @@ class Session:
         return float(np.linalg.norm(self._grip_point() - self.grip0))
 
     def lip_off(self) -> float:
-        """How far the lip is, sideways, from its planned place over the receiver's opening now (m)."""
+        """How far the lip is, sideways, from its planned place over the receiver's opening now (m): in
+        Phase 2 as the lip watcher sees it, otherwise the truth."""
+        if self.lip_watch is not None:
+            return self.lip_watch.flat if self.lip_watch.ready else 0.0
+        return self.lip_off_true()
+
+    def _lip_true(self) -> np.ndarray:
+        """The lip's true offset from its planned place (m: along the pour, sideways, height)."""
+        body = self.data.body(self.receiver)
+        rim = body.xpos + body.xmat.reshape(3, 3)[:, 2] * self.rc.height
+        return self.tilter.lip(self.data, self.source) - rim - [LIP_OUT, 0.0, LIP_UP]
+
+    def lip_off_true(self) -> float:
         body = self.data.body(self.receiver)
         rim = body.xpos + body.xmat.reshape(3, 3)[:, 2] * self.rc.height
         planned = rim + [LIP_OUT, 0.0, LIP_UP]
@@ -334,7 +368,11 @@ class Session:
         st["fingers_mm"] = max(st["fingers_mm"], (self._finger_gap() - self.gap0) * 1000)
         st["slid_mm"] = max(st["slid_mm"], slid * 1000)
         if self.tilt_cmd >= 80.0:
-            st["lip_mm"] = max(st["lip_mm"], self.lip_off() * 1000)
+            st["lip_mm"] = max(st["lip_mm"], self.lip_off_true() * 1000)
+            if self.lip_watch is not None and self.lip_watch.ready:
+                st["lip_seen_mm"] = max(st["lip_seen_mm"], self.lip_watch.flat * 1000)
+                err = np.abs(self.lip_watch.offset - self._lip_true()).max()
+                st["lip_error_mm"] = max(st["lip_error_mm"], float(err) * 1000)
         if self.camera_ok and n > 3:
             st["disagree"] = max(st["disagree"], abs(self.reader.level - self.pct(n)))
         recent0 = [s for t, s in self.spills if t >= self.data.time - SPILL_WINDOW]
@@ -379,8 +417,14 @@ class Session:
             raise Alarm("R8", f"fingers {(gap - self.gap_low) * 1000:.2f} mm wider: the source moved in them")
         if not self.camera_ok and not self.use_scale:
             raise Alarm("R3", "the pour camera's picture is dark")
-        if self.tilt_cmd >= 80.0 and self.lip_off() > LIP_LIMIT:  # still the truth (watcher 3 not built)
-            raise Alarm("R10", f"lip {self.lip_off() * 1000:.1f} mm off its place")
+        if self.tilt_cmd >= 80.0 and self.lip_off() > LIP_LIMIT:
+            if self.lip_watch is None:  # phase2-truelip: the truth, as before the lip watcher
+                raise Alarm("R10", f"lip {self.lip_off() * 1000:.1f} mm off its place")
+            along, side, _ = self.lip_watch.offset * 1000
+            raise Alarm(
+                "R10",
+                f"cameras: lip {self.lip_off() * 1000:.1f} mm off (along {along:.1f}, sideways {side:.1f})",
+            )
         new = self.spill_watch.new
         if new * self.reader.per_ball > self.job.small_spill_pct:
             pct = new * self.reader.per_ball
@@ -522,6 +566,7 @@ class Session:
         self.q = self.data.ctrl[self.actuators].copy()
         self.place = self.place0 = place
         self.gap_low = None
+        self.lip_reading = True
         self.say("in position")
 
     def make_safe(self) -> None:
@@ -538,6 +583,8 @@ class Session:
 
     def line_up(self) -> None:
         """Move the lip to its planned place over the opening as it is now, at the rest tilt."""
+        if self.lip_watch is not None:
+            return self._line_up_seen()
         body = self.data.body(self.receiver)
         rim = body.xpos + body.xmat.reshape(3, 3)[:, 2] * self.rc.height
         new = rim + [LIP_OUT, 0.0, LIP_UP]
@@ -560,6 +607,40 @@ class Session:
         self.q = self.data.ctrl[self.actuators].copy()
         self.place = new
         self.say(f"lined up again: lip moved {np.linalg.norm(new - start) * 1000:.1f} mm")
+
+    def _line_up_seen(self) -> None:
+        """Phase 2: move the lip back by the offset the cameras measure, then measure again; at most twice.
+        Within LINED_UP of its place, it is not moved."""
+        moved = 0.0
+        for _ in range(LINE_UP_MOVES):
+            self.lip_watch.reset()
+            self.settle(LOOKS * FRAME)
+            off = self.lip_watch.offset
+            if np.linalg.norm(off) <= LINED_UP:
+                break
+            if np.linalg.norm(off) > MAX_LINE_UP:
+                raise Blocked(
+                    f"the cameras see the lip {np.linalg.norm(off) * 1000:.0f} mm off: too far to line up"
+                )
+            new = self.place - off
+            places = _steps(self.place, new)
+            q = self.data.qpos[self.tilter.joints].copy()
+            path = []
+            for target in places:
+                q, miss = self.tilter.solve(self.data, self.tilt_cmd, target, q)
+                if miss > 2e-3:
+                    raise Blocked("Arm B cannot line up again")
+                path.append(q)
+            self.phase = "line up"
+            for _ in motion.follow(self.model, self.data, ARM, path, speed=0.03):
+                self.step()
+            self.q = self.data.ctrl[self.actuators].copy()
+            self.place = new
+            moved += float(np.linalg.norm(off))
+        self.lip_watch.reset()
+        self.settle(LOOKS * FRAME)
+        left = float(np.linalg.norm(self.lip_watch.offset)) * 1000
+        self.say(f"lined up again (cameras): lip moved {moved * 1000:.1f} mm, now {left:.1f} mm off")
 
     # ------------------------------------------------------------------ the pour, with the boss
 
@@ -959,7 +1040,11 @@ class Session:
             alert = "FAILURE MADE: receiver jumped" if self.data.time - self.faults.started < 3 else ""
         lines = [f"{t:5.1f}s  {m}" for t, m in self.log]
         tray = self.spill_watch.picture if self.spill_watch is not None else None
-        self.film.frame(self.data, self.strip, status, lines, alert, tray=tray)
+        lip = self.lip_watch.picture if self.lip_watch is not None and self.lip_reading else None
+        if lip is not None and self.lip_watch.ready:
+            along, side, height = self.lip_watch.offset * 1000
+            status += f"  |  lip off: {along:+.1f} / {side:+.1f} / {height:+.1f} mm"
+        self.film.frame(self.data, self.strip, status, lines, alert, tray=tray, lip=lip)
 
     # ------------------------------------------------------------------ the whole run
 
@@ -997,6 +1082,7 @@ class Session:
     def put_back(self, rack: str) -> dict:
         from .putaway import put_back
 
+        self.lip_reading = False
         self.sim.update(self._sim())
         self.sim.setdefault("move_in", [])
         return put_back(self, rack)
@@ -1040,13 +1126,19 @@ class Session:
             "watcher_max": {k: round(float(v), 2) for k, v in self.stats.items()},
             "touched": sorted({(a, w) for a, t in self.watch.touched.items() for w in t}),
             "log": self.log + [(round(t - self.t0, 2), m) for t, m in self.faults.log],
-            "watchers": "phase2" if self.phase2 else "truth",
+            "watchers": self.watchers,
             "cheat": self.cheat,
             "spill_read": self.spilled(),
             "spill_true": c["spilled"] + c["air"],
             "sim_seconds": round(self.data.time - self.t0, 1),
             "wall_seconds": round(time.time() - self.wall, 1),
         }
+
+
+def _steps(a: np.ndarray, b: np.ndarray, step: float = 0.001) -> list[np.ndarray]:
+    """Places from a (not included) to b, at most ``step`` apart."""
+    n = max(1, math.ceil(float(np.linalg.norm(b - a)) / step))
+    return [a + (b - a) * i / n for i in range(1, n + 1)]
 
 
 def _load(path: Path):
