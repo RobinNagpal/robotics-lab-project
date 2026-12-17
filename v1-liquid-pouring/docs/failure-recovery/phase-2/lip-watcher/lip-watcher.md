@@ -181,51 +181,77 @@ decided there.
 
 ## In the live pour (17 Dec)
 
-The boss now uses the lip watcher in the real pour (switch: `--watchers phase2`). Every 0.1 seconds it reads
-both cameras. It raises the alarm (rule R10) when the middle of the last 3 readings says the lip is more than
-3.5 mm off. To line up again, it moves the lip back by what the cameras measured. The pour camera's strip
-(the level network's picture) now follows the opening the cameras found.
+The boss uses the lip watcher in the real pour (switch: `--watchers phase2`). Every 0.1 seconds it reads both
+cameras. The pour camera's strip (the level network's picture) follows the opening the cameras found.
 
-**Noticing works.** In a test of 15 runs on 4 medium scenes:
+### What the boss does when the lip is off: three bands
 
-| Runs | What the watcher saw | What the boss did | As on 16 Dec (truth)? |
-|---|---|---|---|
-| normal pour, 4 scenes | the lip 0.4 to 1.3 mm off | nothing: **no false alarms**; 48.5 to 50% full | yes |
-| small spill (lip pushed 2.5 mm) | 2.7 mm (true 2.8) | nothing (under 3.5 mm): 50% full | yes |
-| big spill, 2 scenes | | stopped (tray camera) | yes |
-| tube turns, 2 scenes | | stopped (finger opening) | yes |
-| tube falls | | stopped everything | yes |
-| **receiver jumps 6 mm**, 4 scenes | 3.7 to 4.6 mm; the alarm came 0.1 s later than with the truth, in all 4 | lined up again | **no**, see below |
-| tube slides | 4.3 mm along the pour | lined up again | **no**, see below |
+When the newest reading says the lip is more than 3.5 mm off (along the pour and sideways together), the boss
+raises the alarm (rule R10) and tips back. With the arm still, it measures the lip again (the middle of 4
+readings), then:
 
-- **Live, the watcher was 0.2 to 0.3 mm from the truth in normal pours.** Just after a sudden jump it lags for
-  0.2 seconds (the middle of 3 readings), so its largest error was 2.5 to 3 mm, for a moment.
+| Measured with the arm still | What the boss does | Rule |
+|---|---|---|
+| **under 3.5 mm** | it was a moment, or a wrong picture: go on pouring | R25 |
+| **3.5 to 5.5 mm** | line up again: **one** move, by what the cameras measured, then go on pouring | R10 |
+| **over 5.5 mm** | too far to move safely: stop the pour, tubes back, receiver to the check rack | R26 |
 
-**Lining up again with the cameras does not work well yet.**
+The alarm uses the **newest** reading, not the middle of the last 3: that waited 0.1 seconds longer than the
+truth would, and in one pour 2 more balls fell in that time. A single wrong picture now only costs a short stop:
+the boss always measures again, still, before it decides.
 
-| Receiver jumps 6 mm (4 scenes) | Pours that ended inside 48 to 52% |
+### How the limits were chosen
+
+**Up to 3.5 mm, pouring on is fine.** The lip was held off its place on purpose for a whole pour, with no fixing
+(2 scenes; balls that missed; the small-spill limit is 3 balls):
+
+| Lip off by | Sideways | Back towards Arm B |
+|---|---|---|
+| 2 mm | 0 to 1 | 0 |
+| 3 mm | 0 to 3 | 0 to 1 |
+| 4 mm | 3 (and the level ended outside 48 to 52%) | 0 to 4 |
+| 5 mm | 4 to 8 | 1 to 3 |
+| 6 mm | 10 to 12 | 7 to 8 |
+
+"Forward, over the opening" could not be tested: told to move the lip that way, Arm B's hand is held back by
+Arm A's fingers, which it touches at the pour.
+
+**Over 5.5 mm, lining up is not safe.** At the pour, Arm B's hand rests against Arm A's fingers. Moving it
+across drags Arm A a little, and the tube turns a few degrees in Arm B's fingers, so the lip lands 2 to 3 mm
+from where it was sent. Small moves are fine; big ones can knock the receiver out of Arm A's fingers. With the
+receiver jumping 3 to 6 mm on 4 scenes, every line-up move of 5.4 mm or less worked, and moves of 5.6 and 6.3 mm
+knocked the receiver out (both on seed153). Measuring and moving again made it worse, so it is one move only.
+In the live test below, one 5.4 mm move on seed153 knocked the receiver out too: the limit is close.
+
+### Live test (20 runs, 4 medium scenes)
+
+| Runs | Result |
 |---|---|
-| Lining up with the truth (as on 16 Dec) | **4 of 4** (at most 2 balls spilled) |
-| Lining up with the cameras, measured and moved twice | 0 of 4 |
-| Lining up with the cameras, moved once | 2 of 4 (one spilled 4 balls; in one the receiver was knocked out) |
+| normal pour, 4 scenes | **no false alarms**; 48.5 to 50% full |
+| receiver jumps 3 mm, 4 scenes | 3 fixed (2 needed no line-up at all); 1 marked "amount unknown" (see below) |
+| receiver jumps 4 mm, 4 scenes | **4 fixed** (lined up once, 50 to 51% full) |
+| receiver jumps 5 mm, 4 scenes | 2 fixed; 1 stopped safely (R26); **1 receiver knocked out** (seed153: measured 5.4 mm, just under the limit; 40 balls spilled) |
+| receiver jumps 6 mm, 4 scenes | **4 stopped safely** (R26), at most 2 balls spilled |
 
-What we found:
+- **Fixed** means the pour ended inside 48 to 52% with at most 1 ball spilled, and the receiver went to the
+  destination rack. The put back was not run in this test (it is old Step 3 code and did not change).
+- **The knocked-out receiver:** seed153 is the scene where the two hands sit closest. A limit of 5.0 mm would
+  have stopped that pour too, but also 3 pours that were fixed with moves of 5.1 to 5.4 mm. We kept 5.5 mm;
+  it is one number in `recovery/session.py` (LINE_UP_LIMIT).
+- **"Amount unknown"** (seed151, 3 mm): after the line-up and a top-up, the pour camera's level and the scale
+  disagreed, so the boss marked it, though the level was right (49%). Not looked into yet.
 
-- **The cameras measure the lip right**, also during the line-up (within 0.2 mm of the truth).
-- **The move is the problem.** At the pour, Arm B's hand rests against Arm A's fingers. Moving Arm B across
-  drags Arm A a little, and the tube turns a few degrees in Arm B's fingers (2 to 9 degrees; the same happens
-  when lining up with the truth). So the lip does not land where it was sent: 2 to 3 mm off after one move.
-  Measuring and moving again made it worse.
-- **Lifting the lip first** (up, across, down) was worse: the tube turned 27 degrees.
-- Lining up with the truth also reads **how the tube now sits in the fingers** (its turn), and the arm uses
-  that for the rest of the pour. The cameras see only the lip's place, not the tube's turn. Adding the tube's
-  true turn to the camera line-up did not close the gap in a quick try, so the reason is not proven yet.
+### Why not let the cameras also see the tube's turn
+
+A 3rd point on the tube (the top of its opening) would let the cameras see how much the tube has turned in the
+fingers. We checked it before building it: both cameras see that point at every tilt, but in a test-only run
+where the line-up was given the tube's true turn, it fixed 3 of 4 pours instead of 2 of 4. Too small a gain
+for now, so it was left out.
 
 ## Not done yet
 
-- **Lining up again with the cameras** (see above). Choices: stop the pour when the lip is off (safe, like the
-  tube in the fingers), or teach the network one more point on the tube so the cameras can also see its turn.
-- With the cameras, the boss still uses the truth for where the opening is when the tube first moves in.
+- Lining up after a big jump (over 5.5 mm): the pour stops instead.
+- With the cameras, the boss still uses the simulator for where the opening is when the tube first moves in.
 
 ## How to run
 

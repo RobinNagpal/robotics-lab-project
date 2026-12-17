@@ -4,8 +4,11 @@ read         every call (every 0.1 s while the source is over the receiver): the
              (the one the pour already took) and a new picture from the lip camera; each network marks the
              lip and the centre of the opening; the two cameras give their places (lip.geometry); the
              reading is the lip's offset from its planned place (m: along the pour, sideways, height)
-offset       what the boss uses: the middle of the last 3 readings (0.2 s old at most), so that one bad
-             picture cannot raise an alarm. ``ready`` once there are 3 since the last ``reset``.
+latest       the newest reading's distance from the planned place, along and sideways (m): the alarm (R10)
+             uses it, so it comes as soon as the truth would. A wrong picture can only cost a short stop: the
+             boss then measures again with the arm still (``offset``) before it decides anything.
+offset       the middle of the last 3 readings: the measurement with the arm still, and the video.
+             ``ready`` once there are 3 since the last ``reset``.
 reset        forget the readings: after the lip has been moved on purpose (lining up again)
 rim          where the centre of the opening is, from the last reading (the pour camera's strip follows it)
 picture      the lip camera's watcher picture with the network's marks, for the video
@@ -73,6 +76,10 @@ class LipWatch:
     @property
     def offset(self) -> np.ndarray:
         return np.median(np.array(self.readings[-SMOOTH:]), axis=0)
+
+    @property
+    def latest(self) -> float:
+        return float(np.linalg.norm(self.readings[-1][:2])) if self.readings else 0.0
 
     @property
     def flat(self) -> float:

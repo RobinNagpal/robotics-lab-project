@@ -32,9 +32,12 @@ Phase 2 watchers (``watchers="phase2"``), what a real robot has instead of the s
                  cheat); large tubes still need it (docs/failure-recovery/phase-2/tube-in-fingers)
     lip          the pour camera and the lip camera, marked by the trained lip networks (lip.live), every
                  0.1 s: the lip's place from its planned place over the opening, in mm along the pour,
-                 sideways and in height. More than 3.5 mm off (along and sideways) is R10. Lining up again
-                 moves the lip by what the cameras measured, then measures again. The pour camera's strip
-                 (the level network's picture) follows the opening the cameras found.
+                 sideways and in height. The newest reading more than 3.5 mm off (along and sideways) is
+                 R10. The boss makes it safe and measures again with the arm still: under 3.5 mm, go on
+                 (R25); 3.5 to 5.5 mm, line up again with one move by what the cameras measured, go on;
+                 over 5.5 mm, stop the pour (R26): bigger moves knocked the receiver out of Arm A's
+                 fingers. The pour camera's strip (the level network's picture) follows the opening the
+                 cameras found.
 
 Still the simulator's truth in Phase 2: where the receiver's opening is when the source first moves in
 (Step 2's way in). Picking again (R9) is not used in Phase 2 yet.
@@ -102,9 +105,12 @@ MEDIUM_HEIGHT = 0.17  # m: a source shorter than this is a medium tube (150 mm)
 # m: Phase 2: Arm B's pads this much closer than when the pour began hold nothing (with no tube they close
 # 4.75 mm; a normal pour moves them less than 1 mm)
 FINGERS_CLOSED = 0.003
-LINED_UP = 0.001  # m: Phase 2 line-up: the cameras see the lip this close to its place: no move
-LINE_UP_MOVES = 1  # Phase 2 line-up: moves, each after measuring again
-LOOKS = 4  # Phase 2 line-up: pictures (0.1 s apart) to wait for before using the lip watcher's reading
+# Phase 2, the lip cameras. Measured 17 Dec (docs/failure-recovery/phase-2/lip-watcher): every line-up
+# move of 5.4 mm or less worked; moves of 5.6 and 6.3 mm knocked the receiver out of Arm A's fingers
+# (seed153, where the hands sit closest; in the live test one 5.4 mm move there did too). 5.0 mm would be
+# safer but stops more pours that line up fine.
+LINE_UP_LIMIT = 0.0055  # m: measured still, the lip further off than this is not lined up: the pour stops
+LOOKS = 4  # pictures (0.1 s apart) to wait for before using the lip watcher's reading, the arm still
 
 
 class Stop(Exception):
@@ -417,14 +423,13 @@ class Session:
             raise Alarm("R8", f"fingers {(gap - self.gap_low) * 1000:.2f} mm wider: the source moved in them")
         if not self.camera_ok and not self.use_scale:
             raise Alarm("R3", "the pour camera's picture is dark")
-        if self.tilt_cmd >= 80.0 and self.lip_off() > LIP_LIMIT:
-            if self.lip_watch is None:  # phase2-truelip: the truth, as before the lip watcher
+        if self.lip_watch is None:  # phase2-truelip: the truth, as before the lip watcher
+            if self.tilt_cmd >= 80.0 and self.lip_off() > LIP_LIMIT:
                 raise Alarm("R10", f"lip {self.lip_off() * 1000:.1f} mm off its place")
-            along, side, _ = self.lip_watch.offset * 1000
-            raise Alarm(
-                "R10",
-                f"cameras: lip {self.lip_off() * 1000:.1f} mm off (along {along:.1f}, sideways {side:.1f})",
-            )
+        elif self.tilt_cmd >= 80.0 and self.lip_watch.latest > LIP_LIMIT:  # the newest reading: no delay
+            along, side, _ = self.lip_watch.readings[-1] * 1000
+            seen = f"{self.lip_watch.latest * 1000:.1f} mm off (along {along:.1f}, sideways {side:.1f})"
+            raise Alarm("R10", f"cameras: lip {seen}")
         new = self.spill_watch.new
         if new * self.reader.per_ball > self.job.small_spill_pct:
             pct = new * self.reader.per_ball
@@ -584,7 +589,7 @@ class Session:
     def line_up(self) -> None:
         """Move the lip to its planned place over the opening as it is now, at the rest tilt."""
         if self.lip_watch is not None:
-            return self._line_up_seen()
+            return self._line_up_seen(self._lip_still())
         body = self.data.body(self.receiver)
         rim = body.xpos + body.xmat.reshape(3, 3)[:, 2] * self.rc.height
         new = rim + [LIP_OUT, 0.0, LIP_UP]
@@ -608,39 +613,36 @@ class Session:
         self.place = new
         self.say(f"lined up again: lip moved {np.linalg.norm(new - start) * 1000:.1f} mm")
 
-    def _line_up_seen(self) -> None:
-        """Phase 2: move the lip back by the offset the cameras measure, then measure again; at most twice.
-        Within LINED_UP of its place, it is not moved."""
-        moved = 0.0
-        for _ in range(LINE_UP_MOVES):
-            self.lip_watch.reset()
-            self.settle(LOOKS * FRAME)
-            off = self.lip_watch.offset
-            if np.linalg.norm(off) <= LINED_UP:
-                break
-            if np.linalg.norm(off) > MAX_LINE_UP:
-                raise Blocked(
-                    f"the cameras see the lip {np.linalg.norm(off) * 1000:.0f} mm off: too far to line up"
-                )
-            new = self.place - off
-            places = _steps(self.place, new)
-            q = self.data.qpos[self.tilter.joints].copy()
-            path = []
-            for target in places:
-                q, miss = self.tilter.solve(self.data, self.tilt_cmd, target, q)
-                if miss > 2e-3:
-                    raise Blocked("Arm B cannot line up again")
-                path.append(q)
-            self.phase = "line up"
-            for _ in motion.follow(self.model, self.data, ARM, path, speed=0.03):
-                self.step()
-            self.q = self.data.ctrl[self.actuators].copy()
-            self.place = new
-            moved += float(np.linalg.norm(off))
+    def _lip_still(self) -> np.ndarray:
+        """Phase 2: the lip's offset (m), measured by the cameras with the arm still."""
         self.lip_watch.reset()
         self.settle(LOOKS * FRAME)
-        left = float(np.linalg.norm(self.lip_watch.offset)) * 1000
-        self.say(f"lined up again (cameras): lip moved {moved * 1000:.1f} mm, now {left:.1f} mm off")
+        return self.lip_watch.offset
+
+    def _line_up_seen(self, off: np.ndarray) -> None:
+        """Phase 2: one move, the lip back by the offset the cameras measured (measuring and moving again
+        made it worse: each move turns the tube a little in the fingers)."""
+        if np.linalg.norm(off) > MAX_LINE_UP:
+            raise Blocked(
+                f"the cameras see the lip {np.linalg.norm(off) * 1000:.0f} mm off: too far to line up"
+            )
+        new = self.place - off
+        q = self.data.qpos[self.tilter.joints].copy()
+        path = []
+        for target in _steps(self.place, new):
+            q, miss = self.tilter.solve(self.data, self.tilt_cmd, target, q)
+            if miss > 2e-3:
+                raise Blocked("Arm B cannot line up again")
+            path.append(q)
+        self.phase = "line up"
+        for _ in motion.follow(self.model, self.data, ARM, path, speed=0.03):
+            self.step()
+        self.q = self.data.ctrl[self.actuators].copy()
+        self.place = new
+        left = float(np.linalg.norm(self._lip_still())) * 1000
+        self.say(
+            f"lined up again (cameras): lip moved {np.linalg.norm(off) * 1000:.1f} mm, now {left:.1f} mm off"
+        )
 
     # ------------------------------------------------------------------ the pour, with the boss
 
@@ -816,6 +818,19 @@ class Session:
             return self._handle_after_safe(
                 Alarm("R8", "the lip moved off again: the source moves in the fingers")
             )
+        if a.rule in ("R10", "R11") and self.lip_watch is not None:
+            # Phase 2, the lip cameras: measure with the arm still, then one of three bands.
+            self.tries["lip"] += 1
+            off = self._lip_still()
+            if np.linalg.norm(off[:2]) <= LIP_LIMIT:
+                self.rule("R25", f"cameras, still: {np.linalg.norm(off[:2]) * 1000:.1f} mm")
+                return self._go_on()
+            if np.linalg.norm(off) > LINE_UP_LIMIT:
+                self.rule("R26", f"cameras, still: {np.linalg.norm(off) * 1000:.1f} mm off")
+                self.marks.append("the lip moved too far off to line up")
+                return False
+            self._line_up_seen(off)
+            return self._go_on()
         if a.rule in ("R10", "R11") and not self.phase2 and self.grip()[1] > NORMAL_SLIDE:
             # The lip moved because the tube is sliding in the fingers: that is a grip problem.
             return self._handle_after_safe(Alarm("R8", f"slid {self.grip()[1] * 1000:.1f} mm"))

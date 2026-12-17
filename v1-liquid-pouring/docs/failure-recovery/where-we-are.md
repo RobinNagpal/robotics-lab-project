@@ -20,14 +20,14 @@
     the tube again, as in Phase 1, lost the receiver without the cheat.
   - See [tube-in-fingers.md](phase-2/tube-in-fingers/tube-in-fingers.md).
 - **Phase 2, lip watcher** (17 Dec):
-  - A new camera across the table, with the pour camera: together they see the lip's place in all three
-    directions (along the pour, sideways, height).
-  - A small network finds the lip and the centre of the opening in each picture. On 10 test pours it was off by
-    about 0.1 mm, and the alarm decision was right in 99% of pictures (the wrong ones within 1 mm of the
-    limit). The simple template rule was right in 65%.
-  - **Now in the live pour.** In a 15-run test: no false alarms, every lip moved off was noticed, and the
-    other watchers' decisions were the same as before.
-  - **But lining up again with the cameras works in only 2 of 4 pours** (with the truth: 4 of 4).
+  - A new camera across the table, with the pour camera: together they see where the pouring edge is over the
+    opening, in all three directions. A small network finds the points in each picture: about 0.1 mm off.
+  - **Now in the live pour.** Noticing and fixing use only the cameras, no simulator values. If the edge is
+    more than 3.5 mm off, the robot tips back and measures again: under 3.5 mm it goes on; 3.5 to 5.5 mm it
+    moves the tube back once and goes on; over 5.5 mm it stops the pour and the receiver goes to the check
+    rack.
+  - In a 20-run test: no false alarms; receiver jumps of 3 to 4 mm fixed (7 of 8), 6 mm stopped safely (4 of 4);
+    one 5 mm jump knocked the receiver out on the scene where the hands sit closest.
   - See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md).
 - The Phase 2 watchers are switched on with `--watchers phase2`. Without it, everything runs as in Phase 1.
 
@@ -38,7 +38,10 @@
 - The full test with the Phase 2 watchers (only a 12-run test so far).
 - Maybe more pours for the spill watcher: it counts too few with 4 or more balls. The decisions were still right.
 - Large tubes still need the cheat.
-- **Lining up again with the lip cameras** (2 of 4 pours; with the truth 4 of 4).
+- **Lip watcher:** lining up after a big move (over 5.5 mm) is not safe, so the pour stops instead. Moves just
+  under the limit can still knock the receiver out on one scene. One pour was marked "amount unknown" after a
+  line-up although its level was right; not looked into yet.
+- The tube moving in at the start still uses the simulator's place for the receiver's opening.
 - Watcher 4 ("not normal" detector).
 
 ## Left out of Phase 1 for now

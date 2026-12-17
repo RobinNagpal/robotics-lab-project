@@ -9,6 +9,7 @@ def test_rules_have_unique_ids_and_text():
     assert len(ids) == len(set(ids))
     assert boss.text("R15").startswith("R15:")
     assert "| R24 |" in boss.table_markdown()
+    assert "| R26 |" in boss.table_markdown()
 
 
 def test_every_case_uses_a_known_failure():
