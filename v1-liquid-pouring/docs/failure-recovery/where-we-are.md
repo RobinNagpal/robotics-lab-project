@@ -55,6 +55,16 @@ watcher). What is left is listed below, for later. The plan is in [plan.md](plan
 
 ## Left for later
 
+- **Next step: one retry after the pick check** (decided 18 Dec, not built yet). Today R27 stops the job and
+  calls a person. Instead:
+  - **The fingers closed on nothing** (the tube was missed and never lifted): open, move back, look again with
+    the wrist camera, and pick once more.
+  - **The tube dropped during the lift:** first one overhead picture, read with the put-back check's code. If
+    the tube stands in its own cell, pick once more, with a different hold from the grasp network. If not, stop
+    and call a person, as now. (In the drop tests, 12 of 15 tubes landed back standing in their cell.)
+  - Only one retry. If it fails again, stop and call a person.
+  - Mostly joining parts that exist: the "pick again" code (wrist camera and grasp network) and the put-back
+    check. Plus a new rule in the boss's book and a small test (about 10 to 15 minutes).
 - **Watcher 4, the "not normal" detector:** dropped (18 Dec): every planned failure already has its own
   watcher. Two simple checks replace it: the pick check and the put-back check (both done, above).
 - **The full tests over all scenes:** not run (decided 18 Dec): Phase 1 (144 runs, about 2 to 2.5 hours) and
