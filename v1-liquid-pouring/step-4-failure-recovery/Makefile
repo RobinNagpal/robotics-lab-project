@@ -13,7 +13,7 @@ CASE ?= 4-turn
 
 py = pixi run python -u -m
 
-.PHONY: help test-all videos one test lint spill-data spill-train spill-test phase2-test
+.PHONY: help test-all videos one test lint spill-data spill-train spill-test lip-data lip-train lip-test placed-test phase2-test pick-test
 
 help: ## Show this help
 	@echo ""
@@ -46,6 +46,25 @@ spill-train: ## Train the spill network for 15 minutes, into runs/spill/first/ (
 spill-test: ## Score the spill network on the test pours
 	$(py) spill.evaluate --name first
 
+##@ Phase 2: the lip watcher
+
+lip-data: ## Record the lip watcher's dataset: 60 pours filmed by the pour and lip cameras, into data/lip/ (about 7 min at 4)
+	$(py) lip.record --workers 4
+
+lip-train: ## Train the lip network, one per camera, 7 minutes each, into runs/lip/first/
+	$(py) lip.train --camera pour --minutes 7 --name first
+	$(py) lip.train --camera lip --minutes 7 --name first
+
+lip-test: ## Score the lip network and the template rule on the test pours
+	$(py) lip.evaluate --name first
+
+##@ Phase 2: the put-back check
+
+placed-test: ## Test the put-back check on 260 quickly built job ends, right and wrong on purpose (about 5 min at 4)
+	$(py) placed.evaluate --scenes 20 --workers 4
+
+##@ Phase 2: both watchers in the pour
+
 phase2-test: ## Small live test with the Phase 2 watchers (12 runs, 4 at a time, about 15 min)
 	$(py) recovery.run --watchers phase2 --modes on --workers 4 --out runs/phase2 \
 		--cases normal --starts seed151_size150 seed153_size150 seed154_size150 seed158_size150
@@ -54,11 +73,16 @@ phase2-test: ## Small live test with the Phase 2 watchers (12 runs, 4 at a time,
 	$(py) recovery.run --watchers phase2 --modes on --workers 2 --out runs/phase2 --starts seed154_size150 \
 		--cases 3-spill-big 4-turn
 
+##@ Phase 2: the pick check
+
+pick-test: ## Step 1b picks with the pick check: 8 normal runs, 13 tubes made to drop (4 at a time, about 9 min)
+	$(py) pick.run --workers 4
+
 ##@ Project
 
 test: ## Run the fast tests
 	pixi run pytest -q
 
 lint: ## Check code style
-	pixi run ruff check recovery tests
-	pixi run ruff format --check recovery tests
+	pixi run ruff check recovery lip spill grip placed pick tests
+	pixi run ruff format --check recovery lip spill grip placed pick tests

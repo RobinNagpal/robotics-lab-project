@@ -30,7 +30,7 @@ from collections.abc import Callable
 import mujoco
 import numpy as np
 from carry import episode, look, motion
-from carry.episode import RECEIVER_ARM, SOURCE_ARM, Choice, Coordinator
+from carry.episode import RECEIVER_ARM, SOURCE_ARM, Choice
 from carry.perceive import Tube
 from grasp import side
 from grasp.net import GraspNet
@@ -40,6 +40,8 @@ from pour.tilt import ARM, Tilter
 from putback.place import PutBack, untip
 from putback.upright import lean
 from putback.workflow import options, where
+
+from pick.watch import Checked
 
 # s of simulated time the pick and carry may take: Step 1b's limit for a whole episode, both arms.
 PICK_LIMIT = episode.TIME_LIMIT
@@ -106,7 +108,8 @@ def again(sim: dict, seen: dict, step: Callable[[], None], net: GraspNet | None 
         picked = seen["picked"]
         # The tube stands where it was put: look there, as Step 1b looks at a tube Step 0 found.
         tube = Tube(np.array(plan.bottom[:2]), picked.top, picked.size, liquid=True, rack="source_rack")
-        co = Coordinator(model, data, None, net if net is not None else episode.load_net())
+        # Step 1b's pick with the pick check on (pick.watch): a tube not in the fingers stops the pick (R27).
+        co = Checked(model, data, None, net if net is not None else episode.load_net())
         co.containers = containers
         co.table = seen["table"]
         grasp = None

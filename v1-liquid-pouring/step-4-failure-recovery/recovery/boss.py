@@ -87,6 +87,28 @@ RULES = [
     ),
     Rule("R23", "any", "an arm cannot reach where it must go", "make it safe, mark it"),
     Rule("R24", "any", "anything not in this table", "stop everything, call a person"),
+    # Phase 2, the lip cameras (17 Dec): after R10 or R11 the lip is measured again with the arm still.
+    Rule("R25", "pouring", "measured still, the lip is under 3.5 mm off", "go on"),
+    Rule(
+        "R26",
+        "pouring",
+        "measured still, the lip is more than 5.5 mm off",
+        "too far to line up safely: stop the pour, tubes back, receiver to the check rack",
+    ),
+    # The pick check (18 Dec, pick.check): the finger opening during the pick, the lift and the carry.
+    Rule(
+        "R27",
+        "picking",
+        "the tube is not in the fingers: they closed on nothing, or closed further while lifting or carrying",
+        "stop: both arms hold still where they are, call a person",
+    ),
+    # The put-back check (18 Dec, placed): one overhead picture once both arms are home.
+    Rule(
+        "R28",
+        "after the put back",
+        "a tube is not standing where it should: not in its cell, not fully down, leaning, or somewhere else",
+        "stop: write down what is wrong, call a person",
+    ),
 ]
 
 BY_ID = {r.id: r for r in RULES}
@@ -95,6 +117,8 @@ BY_ID = {r.id: r for r in RULES}
 # Phase 2 (watchers="phase2"): what the robot does differs for these rules (recovery/session.py)
 PHASE2_ACTION = {
     "R8": "stop the pour: tubes back, receiver to the check rack",
+    "R10": "make it safe, measure the lip still; 3.5 to 5.5 mm off: line up again once, go on",
+    "R11": "make it safe, measure the lip still; 3.5 to 5.5 mm off: line up again once, go on",
     "R14": "mark it: receiver to the check rack",
 }
 PHASE2_MESSAGE = {"R14": "the pour cannot go on"}
