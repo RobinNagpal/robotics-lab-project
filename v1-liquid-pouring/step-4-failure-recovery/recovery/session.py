@@ -1059,6 +1059,8 @@ class Session:
         if lip is not None and self.lip_watch.ready:
             along, side, height = self.lip_watch.offset * 1000
             status += f"  |  lip off: {along:+.1f} / {side:+.1f} / {height:+.1f} mm"
+        if getattr(self, "check_picture", None) is not None:  # the put-back check's overhead picture
+            lip = self.check_picture
         self.film.frame(self.data, self.strip, status, lines, alert, tray=tray, lip=lip)
 
     # ------------------------------------------------------------------ the whole run
@@ -1079,8 +1081,10 @@ class Session:
             rack = self.check()
             self.film_every = 3  # the put back is long: a third of the pictures
             put = self.put_back(rack)
+            if self.phase2:  # Phase 2: the overhead camera checks where the tubes stand (placed)
+                stopped = self.check_put_back(put)
             if self.stop_after_put_back:
-                stopped = "big spill"
+                stopped = "big spill" + (f"; {stopped}" if stopped else "")
         except Stop as e:
             stopped = str(e)
             put = {"failure": "stopped"}
@@ -1089,10 +1093,25 @@ class Session:
             put = {"failure": str(e)}
         result = self.result(rack, stopped, put)
         if self.film is not None:
-            for _ in range(15):
+            # 1 s at the end; 3 s when the put-back check's picture is shown (Phase 2)
+            for _ in range(45 if getattr(self, "check_picture", None) is not None else 15):
                 self._film(self.counts_now())
             self.film.close()
         return result
+
+    def check_put_back(self, put: dict) -> str | None:
+        """Phase 2: one overhead picture once both arms are home; R28 if a tube is not where it should be."""
+        from placed.live import PutCheck
+
+        check = PutCheck()
+        put["check"] = result = check.run(self)
+        self.check_picture = check.picture()
+        if result["ok"]:
+            self.say("put-back check: every tube stands where it should")
+            return None
+        self.rule("R28", "; ".join(result["problems"]))
+        self.marks.append("put-back check failed")
+        return "put-back check: " + "; ".join(result["problems"])
 
     def put_back(self, rack: str) -> dict:
         from .putaway import put_back

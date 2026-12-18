@@ -33,14 +33,22 @@ def in_check_rack(data, tube: str) -> dict:
     }
 
 
-def _place(put: PutBack, arm: str, tube: str, options: list, s) -> None:
+def _place(put: PutBack, arm: str, tube: str, options: list, s, rack: str = "") -> None:
     """Step 3's plan and run; if a move is blocked on the way (each move is checked again just before it
-    is made), plan once more from where the tube is then and go on."""
+    is made), plan once more from where the tube is then and go on. The cell each plan chose is noted in
+    ``s.planned`` (the put-back check compares with it)."""
+
+    def plan():
+        p = put.plan(arm, tube, options)
+        key = "source" if tube == s.source else "receiver"
+        s.planned[key] = (rack, int(p.cell), np.asarray(p.bottom, dtype=float).copy())
+        return p
+
     try:
-        put.run(arm, tube, put.plan(arm, tube, options))
+        put.run(arm, tube, plan())
     except Blocked as e:
         s.say(f"{arm}: a move was blocked ({str(e)[:60]}), planning again from here")
-        put.run(arm, tube, put.plan(arm, tube, options))
+        put.run(arm, tube, plan())
 
 
 def put_back(session, rack: str) -> dict:
@@ -61,13 +69,14 @@ def put_back(session, rack: str) -> dict:
     else:
         to_receiver = to_destination
     out = {"ok": False, "rack": rack, "failure": None}
+    s.planned = {}
     try:
         s.phase = "put back: source"
         untip(sim, s.step)
         put.say(SOURCE_ARM, "upright")
-        _place(put, SOURCE_ARM, s.source, to_source, s)
+        _place(put, SOURCE_ARM, s.source, to_source, s, "source_rack")
         s.phase = f"put back: receiver to the {rack.replace('_', ' ')}"
-        _place(put, RECEIVER_ARM, s.receiver, to_receiver, s)
+        _place(put, RECEIVER_ARM, s.receiver, to_receiver, s, rack)
     except Blocked as e:
         out["failure"] = str(e)
     s.phase = "done"

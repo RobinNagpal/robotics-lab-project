@@ -13,7 +13,7 @@ CASE ?= 4-turn
 
 py = pixi run python -u -m
 
-.PHONY: help test-all videos one test lint spill-data spill-train spill-test lip-data lip-train lip-test phase2-test
+.PHONY: help test-all videos one test lint spill-data spill-train spill-test lip-data lip-train lip-test placed-test phase2-test
 
 help: ## Show this help
 	@echo ""
@@ -58,6 +58,11 @@ lip-train: ## Train the lip network, one per camera, 7 minutes each, into runs/l
 lip-test: ## Score the lip network and the template rule on the test pours
 	$(py) lip.evaluate --name first
 
+##@ Phase 2: the put-back check
+
+placed-test: ## Test the put-back check on 260 quickly built job ends, right and wrong on purpose (about 5 min at 4)
+	$(py) placed.evaluate --scenes 20 --workers 4
+
 ##@ Phase 2: both watchers in the pour
 
 phase2-test: ## Small live test with the Phase 2 watchers (12 runs, 4 at a time, about 15 min)
@@ -74,5 +79,5 @@ test: ## Run the fast tests
 	pixi run pytest -q
 
 lint: ## Check code style
-	pixi run ruff check recovery lip tests
-	pixi run ruff format --check recovery lip tests
+	pixi run ruff check recovery lip spill grip placed tests
+	pixi run ruff format --check recovery lip spill grip placed tests

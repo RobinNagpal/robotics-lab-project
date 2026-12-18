@@ -32,12 +32,21 @@ for later. The plan is in [plan.md](plan.md).
   - The one pour marked "amount unknown" was looked into (18 Dec): the old level network reads high on that
     scene, even with no failure. Not caused by the lip watcher.
   - See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md).
+- **Put-back check** (18 Dec): after the put back, one overhead picture (Step 0's camera and detector, no new
+  model) checks every tube stands where it should: the source in its own cell, the receiver in its cell of the
+  destination rack or the check rack, the others where they stood. If not: rule R28, stop, call a person.
+  - Quick test, 260 job ends made on purpose: every tube in a wrong cell, not fully down, lying on the table or
+    a rack, or gone was caught (111 of 116; the 5 missed lean 8 to 9 degrees in their own cell, at the limit);
+    2 false alarms in 144 right ones.
+  - Live test, 10 runs: all 5 put backs that really went wrong caught (the old Step 3 problem: source in the
+    wrong cell); 1 false alarm (a rack knocked and turned).
+  - See [put-back-check.md](phase-2/put-back-check/put-back-check.md).
 - The Phase 2 watchers are switched on with `--watchers phase2`. Without it, everything runs as in Phase 1.
 
 ## Left for later
 
-- **Watcher 4, the "not normal" detector** (learns from good pours only, to catch failures nobody planned for).
-  Not built.
+- **Watcher 4, the "not normal" detector:** dropped (18 Dec). Two simple checks replace it: the pick check
+  (separate branch) and the put-back check (done).
 - **The full tests over all scenes:** Phase 1 (144 runs, about 2 hours) and Phase 2. Only small tests so far
   (12 and 20 runs).
 - **Phase 3:** teach ACT to recover. Only after the plain ACT pour works better.

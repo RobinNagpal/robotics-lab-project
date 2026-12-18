@@ -95,6 +95,13 @@ RULES = [
         "measured still, the lip is more than 5.5 mm off",
         "too far to line up safely: stop the pour, tubes back, receiver to the check rack",
     ),
+    # The put-back check (18 Dec, placed): one overhead picture once both arms are home.
+    Rule(
+        "R28",
+        "after the put back",
+        "a tube is not standing where it should: not in its cell, not fully down, leaning, or somewhere else",
+        "stop: write down what is wrong, call a person",
+    ),
 ]
 
 BY_ID = {r.id: r for r in RULES}
