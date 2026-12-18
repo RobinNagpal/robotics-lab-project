@@ -33,12 +33,11 @@ def run(job: tuple) -> dict:
     import mujoco
     import torch
     from carry import episode as ep
-    from carry import motion
     from lab_scene import scene as lab
 
     from recovery.repick import _held
 
-    from .watch import Checked
+    from .watch import Dropping
 
     torch.set_num_threads(1)
     seed, size, drop = job
@@ -46,34 +45,11 @@ def run(job: tuple) -> dict:
     if "_tools" not in globals():
         _tools = (ep.Perception(), ep.load_net())
 
-    class Test(Checked):
-        """Checked, with the drop made on purpose, and the truth kept for grading."""
-
-        def closed(self, arm):
-            self.lift_from[arm] = motion.pinch(self.data, arm)[2]
-            super().closed(arm)
-
-        def _watched(self, script, arm):
-            for step in super()._watched(script, arm):
-                if drop and arm == drop[0] and arm in self.lift_from and arm not in self.dropped:
-                    rise = motion.pinch(self.data, arm)[2] - self.lift_from[arm]
-                    if rise >= drop[1] / 1000:
-                        pads = [
-                            g
-                            for g in range(self.model.ngeom)
-                            if self.model.geom(g).name.startswith(f"{arm}/")
-                            and self.model.geom(g).name.split("/")[-1] in lab.PAD_GEOMS
-                        ]
-                        self.model.geom_friction[pads, 0] = 0.0
-                        self.dropped[arm] = self.data.time
-                yield step
-
     model, truth = lab.build(seed)
     data = mujoco.MjData(model)
     ep.prepare(model, data)
-    c = Test(model, data, *_tools)
+    c = Dropping(model, data, *_tools, drop=drop)
     c.containers = truth.containers
-    c.lift_from, c.dropped = {}, {}
     start = time.time()
     r = c.run([size] + [s for s in (0.1, 0.15, 0.2) if s != size])
     tubes = {ep.SOURCE_ARM: "source", ep.RECEIVER_ARM: "receiver"}

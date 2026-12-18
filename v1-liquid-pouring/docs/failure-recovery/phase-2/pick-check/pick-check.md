@@ -8,6 +8,7 @@
 - **The finger opening is enough.** No camera and no model are needed.
 - In the test: **no false alarms** in 8 normal runs (16 picks), and **every one of 13 dropped tubes was
   noticed**, during the first straight-up lift, before the arm moves sideways.
+- In the live run of the whole job since 18 Dec ([whole-job.md](../whole-job/whole-job.md)).
 
 This check replaces the 4th Phase 2 watcher (the "not normal" detector), together with a check of the tubes in
 their racks at the end of the job.
@@ -56,8 +57,14 @@ The two never come close, so a simple rule is enough.
 
 | When | What the fingers do | What it means |
 |---|---|---|
-| Right after closing | they closed all the way (less than 3 mm from closed on nothing) | the arm missed the tube |
-| Lifting and carrying | they close **3 mm or more further** than right after closing, for 30 ms in a row | the tube is no longer between them |
+| Right after closing | they closed all the way (within 1 mm of fully closed, 35.5 mm) | the arm missed the tube |
+| Lifting and carrying | they close all the way (within 1 mm of fully closed), for 30 ms in a row | the tube is no longer between them |
+
+A normal hold sits at 40 to 44 mm. **Changed on 18 Dec:** the first version raised the alarm when the fingers
+closed 3 mm further than right after closing. In the whole job (see [whole-job.md](../whole-job/whole-job.md))
+that gave one false alarm: on seed 151, Arm B holds its tube for about 50 s while Arm A picks, and the opening
+crept 3.1 mm narrower by itself (the simulated gripper slowly settling), with the tube firmly held. A dropped
+tube always lets the fingers close all the way, so "all the way" is the rule now.
 
 If either happens, the boss uses a new rule:
 
@@ -77,11 +84,9 @@ carry is checked for false alarms too.
 | 8 normal runs (16 picks: 6 scenes with medium tubes, 2 with large) | **no false alarms**, all 8 reached the pouring point |
 | 13 tubes made to drop: after rising 1, 2 or 5 cm; Arm B and Arm A; medium and large tubes | **13 of 13 noticed** |
 
-In this test every alarm came 0.1 s after the drop began. That is faster than a real slip would be: our way of
-making the drop (no grip at all on the pads) also lets the fingers squeeze in at once. In one drop made with
-some grip left on the pads, the tube rose 3.2 cm and fell back; the fingers closed when the gripper had risen
-3.5 cm. The sure limit is the rim: the fingers close at the latest when they pass the tube's rim, inside the
-10 cm straight-up lift.
+The same with the first and with the changed rule. With the changed rule, the alarm came 0.12 to 0.2 s after
+the drop began (once 0.8 s), always during the 10 cm straight-up lift: the fingers close at the latest when
+they pass the tube's rim.
 
 ## What it can't feel
 
@@ -94,7 +99,9 @@ some grip left on the pads, the tube rose 3.2 cm and fell back; the fingers clos
 - Step 1b's pick and carry, with the check on (`step-4-failure-recovery/pick/`). Step 1b's own code is not
   changed.
 - The "pick again" fix (Phase 1, rule R9) now uses the checked pick too.
-- The recovery runs (`recovery.run`) still start from saved Step 1b runs, after the pick, so they don't run
+- **The whole job** (`recovery.job`): Step 0, the pick with this check, the pour with every watcher, the put
+  back and the put-back check, in one run. See [whole-job.md](../whole-job/whole-job.md).
+- The older recovery runs (`recovery.run`) start from saved Step 1b runs, after the pick, so they don't run
   this check.
 
 ## How to run

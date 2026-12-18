@@ -127,8 +127,8 @@ Each one with a rule to compare against, on the same test scenes:
 small live test. The "not normal" detector was dropped: every planned failure already has its own watcher, and
 it could only be tested on those. Two simple checks of the whole job replace it: the **put-back check**
 ([put-back-check.md](phase-2/put-back-check/put-back-check.md)), in the live run, and the **pick check**
-([pick-check.md](phase-2/pick-check/pick-check.md)), in Step 1b's pick and in picking again (the live run starts
-after the pick, from saved Step 1b runs). The noticing no longer asks the
+([pick-check.md](phase-2/pick-check/pick-check.md)), in Step 1b's pick and in picking again. Since 18 Dec one run
+does the whole job, the pick included ([whole-job.md](phase-2/whole-job/whole-job.md)). The noticing no longer asks the
 simulator, except the scale (the true ball count, as in Phase 1: v1 has nowhere to put a real scale) and the
 receiver's place when the tube first moves in.
 
