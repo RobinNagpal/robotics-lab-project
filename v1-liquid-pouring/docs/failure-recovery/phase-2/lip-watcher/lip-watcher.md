@@ -228,7 +228,7 @@ In the live test below, one 5.4 mm move on seed153 knocked the receiver out too:
 | Runs | Result |
 |---|---|
 | normal pour, 4 scenes | **no false alarms**; 48.5 to 50% full |
-| receiver jumps 3 mm, 4 scenes | 3 fixed (2 needed no line-up at all); 1 marked "amount unknown" (see below) |
+| receiver jumps 3 mm, 4 scenes | 3 fixed (2 needed no line-up at all); 1 marked "amount unknown" (an old level-network problem, see below) |
 | receiver jumps 4 mm, 4 scenes | **4 fixed** (lined up once, 50 to 51% full) |
 | receiver jumps 5 mm, 4 scenes | 2 fixed; 1 stopped safely (R26); **1 receiver knocked out** (seed153: measured 5.4 mm, just under the limit; 40 balls spilled) |
 | receiver jumps 6 mm, 4 scenes | **4 stopped safely** (R26), at most 2 balls spilled |
@@ -238,8 +238,23 @@ In the live test below, one 5.4 mm move on seed153 knocked the receiver out too:
 - **The knocked-out receiver:** seed153 is the scene where the two hands sit closest. A limit of 5.0 mm would
   have stopped that pour too, but also 3 pours that were fixed with moves of 5.1 to 5.4 mm. We kept 5.5 mm;
   it is one number in `recovery/session.py` (LINE_UP_LIMIT).
-- **"Amount unknown"** (seed151, 3 mm): after the line-up and a top-up, the pour camera's level and the scale
-  disagreed, so the boss marked it, though the level was right (49%). Not looked into yet.
+- **"Amount unknown"** (seed151, 3 mm; looked into 18 Dec): after the line-up and a top-up, the pour camera
+  read 54% and the scale 49%. That is more than the 5-point limit, so the boss marked the tube, as its rules say.
+  **The lip watcher is not the cause.** On this scene the level network (Step 2) reads high even in a normal
+  pour with no failure (52.7% for 49%): the balls settle unevenly, higher in the middle. After the top-up the
+  gap was just over the limit. With the strip placed by the simulator instead of the cameras, the same
+  happened, and the cameras' opening was only 0.1 mm off on average. It is an old problem, so it is left as it
+  is.
+
+### Videos
+
+- [videos/line-up-live.mp4](videos/line-up-live.mp4) (scene 154): the receiver jumps 4 mm. The cameras see the
+  lip 3.7 mm off, the boss tips back, lines up once (the lip is then 2.8 mm off), tops up: 50%, nothing spilled.
+- [videos/stop-live.mp4](videos/stop-live.mp4) (scene 154): the receiver jumps 6 mm. Measured still, the lip is
+  6.1 mm off: too far to line up, so the pour stops and the receiver goes to the check rack (1 ball spilled).
+
+The lip camera's picture, with the network's marks, is at the bottom, left of the tray camera's. The pour
+camera's picture is on the right; near the end it goes dark, because the receiver is carried out of its view.
 
 ### Why not let the cameras also see the tube's turn
 
@@ -248,9 +263,11 @@ fingers. We checked it before building it: both cameras see that point at every 
 where the line-up was given the tube's true turn, it fixed 3 of 4 pours instead of 2 of 4. Too small a gain
 for now, so it was left out.
 
-## Not done yet
+## Left for later
 
 - Lining up after a big jump (over 5.5 mm): the pour stops instead.
+- On seed153, where the hands sit closest, a line-up move just under the limit (5.4 mm) knocked the receiver
+  out once. A limit of 5.0 mm would stop it, but also 3 pours that were fixed.
 - With the cameras, the boss still uses the simulator for where the opening is when the tube first moves in.
 
 ## How to run

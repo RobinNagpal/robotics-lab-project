@@ -1,7 +1,11 @@
 # v1 Failure Recovery: the Plan
 
-This is the plan. Phase 1 is done, in `step-4-failure-recovery/`: what it does and its results are in
-[phase-1.md](phase-1/phase-1.md).
+This is the plan as it was decided, with short notes on what was built. The code is in
+`step-4-failure-recovery/`.
+
+**Status (18 Dec, work wrapped up):** Phase 1 is done ([phase-1.md](phase-1/phase-1.md)). Phase 2 is done for
+three of its four watchers, all three in the live pour. Left for later: the 4th watcher ("not normal"), the
+full tests over all scenes, and Phase 3. Where everything stands: [where-we-are.md](where-we-are.md).
 
 The general pouring plan is in
 [failure recovery: pouring](../../../failure-recovery/pouring/failures.md). This page says how we add it to the v1
@@ -31,14 +35,17 @@ wrong result, it is recovery. Phase 1 splits like this:
 | Put back and the final check (level, balls lost, tubes in their cells) | Step 3 | **The check after the pour** |
 | The coordinator that runs both arms | Step 1b, Step 3 | Becomes **the boss** |
 
-## What v1 does not have yet
+## What v1 did not have before this work
+
+All built since, in Phase 1 and Phase 2:
+
 
 - A way to **make a failure happen** on purpose.
 - **The boss's table** of decisions, and a **job sheet** for each pour.
 - A **"make it safe"** move used after any failure.
 - A **tray**, a **waste beaker** and a **check rack** (see "Decided" below).
-- Models for the tube in the fingers and for the lip over the opening. The pour still uses the simulator's
-  truth for these.
+- A way to notice the tube in the fingers and the lip over the opening without the simulator's truth. Phase 2
+  replaced both: the finger opening, and the lip cameras with a small network.
 
 ## How v1 is different from the general plan
 
@@ -111,6 +118,11 @@ Each one with a rule to compare against, on the same test scenes:
 | **Tube in the fingers**: no camera and no model in the end (16 Dec): the fingers opening 0.3 mm. See [tube-in-fingers.md](phase-2/tube-in-fingers/tube-in-fingers.md) | The true tube pose | The robot's own values in normal pours | (it is the rule) |
 | **Lip watcher** on the pour camera and a new **lip camera** across the table (decided 17 Dec): finds the lip and the opening's centre in both pictures, then the lip's place in mm along the pour, sideways and in height. See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md) | The true aim, also in lining up again | Pours with the lip moved off its place on purpose, filmed by both cameras | Template matching: a small picture of each point, searched for |
 | **"Not normal" detector** (autoencoder): level, flow, tilt, joint errors and tube pose over the last half second | Nothing: new. It catches failures nobody planned for | Good pours only. Then checked on all of phase 1's failures | A fixed limit on each signal |
+
+**Status (18 Dec):** the first three are built and in the live pour (`--watchers phase2`), each with a small
+live test. The "not normal" detector was not built: it is left for later. The noticing no longer asks the
+simulator, except the scale (the true ball count, as in Phase 1: v1 has nowhere to put a real scale) and the
+receiver's place when the tube first moves in.
 
 ### Phase 3, later: teach ACT to recover
 

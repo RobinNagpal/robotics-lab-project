@@ -151,11 +151,20 @@ stopped when it was not safe to go on.
   own cell; Step 3 sometimes finds no way to set the source down (seen after the camera-dead run); Arm A's
   grip slowly slips.
 
-## Next: Phase 2
+## After Phase 1: Phase 2
 
-Replace the simulator's truth with trained watchers, one at a time, each compared with a simple rule (see the
-[plan](../plan.md)): a spill output on the level network, a tube-in-fingers model on the wrist camera, a
-lip-over-opening model on the pour camera, and a "not normal" detector trained on good pours only.
+Phase 2 replaced the simulator's truth with watchers a real robot could have, one at a time, each in the live
+pour:
+
+- **Spills:** a new tray camera and a small network that counts the balls in the tray
+  ([spill-watcher.md](../phase-2/spill-watcher/spill-watcher.md)).
+- **The tube in the fingers:** the fingers opening 0.3 mm; no camera or model needed
+  ([tube-in-fingers.md](../phase-2/tube-in-fingers/tube-in-fingers.md)).
+- **The lip over the opening:** a new lip camera with the pour camera, and a small network
+  ([lip-watcher.md](../phase-2/lip-watcher/lip-watcher.md)).
+
+The 4th watcher, a "not normal" detector trained on good pours only, is left for later. See
+[where-we-are.md](../where-we-are.md).
 
 ## How to run
 

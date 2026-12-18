@@ -1098,6 +1098,10 @@ class Session:
         from .putaway import put_back
 
         self.lip_reading = False
+        if self.lip_watch is not None:
+            # The cameras' last place for the opening is stale once the receiver is carried away. Nothing
+            # reads the pour camera after the pour: the strip only follows the receiver for the video.
+            self.lip_watch.rim = None
         self.sim.update(self._sim())
         self.sim.setdefault("move_in", [])
         return put_back(self, rack)
