@@ -42,9 +42,13 @@ watcher). What is left is listed below, for later. The plan is in [plan.md](plan
     wrong cell); 1 false alarm (a rack knocked and turned).
   - See [put-back-check.md](phase-2/put-back-check/put-back-check.md).
 - The Phase 2 watchers are switched on with `--watchers phase2`. Without it, everything runs as in Phase 1.
+- **The whole job in one run** (18 Dec): Step 0, the pick with the pick check, the pour with every watcher,
+  the put back and the put-back check, with nothing saved in between (`recovery.job`). Nothing that worked
+  before was changed. 7-run test: every model and check ran in its turn, every alarm right. See
+  [whole-job.md](phase-2/whole-job/whole-job.md).
 - **Pick check** (18 Dec): is the tube really in the fingers after the pick?
-  - Felt by the finger opening alone: if the tube stays in the rack or drops back, the fingers close 6 to 8 mm
-    further, before the arm moves sideways. No camera, no model.
+  - Felt by the finger opening alone: if the tube stays in the rack or drops back, the fingers close all the
+    way, before the arm moves sideways. No camera, no model.
   - Test: no false alarms in 8 normal runs; 13 of 13 tubes made to drop were noticed (rule R27: stop, call a
     person).
   - See [pick-check.md](phase-2/pick-check/pick-check.md).
@@ -53,8 +57,6 @@ watcher). What is left is listed below, for later. The plan is in [plan.md](plan
 
 - **Watcher 4, the "not normal" detector:** dropped (18 Dec): every planned failure already has its own
   watcher. Two simple checks replace it: the pick check and the put-back check (both done, above).
-- **The pick check is not in the live run yet:** the live run starts after the pick, from saved Step 1b runs.
-  To be discussed: one run of the whole job, from the pick to the put-back check.
 - **The full tests over all scenes:** not run (decided 18 Dec): Phase 1 (144 runs, about 2 to 2.5 hours) and
   Phase 2 (52 runs, about 1 hour). Only small tests so far (12, 20 and 10 runs).
 - **Phase 3:** teach ACT to recover. Only after the plain ACT pour works better.
