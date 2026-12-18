@@ -125,8 +125,8 @@ checked). So a real robot would surely see 15° turns, and 10° turns only just.
 | Tube turns | the fingers open more than 0.3 mm wider |
 | Tube slides | not felt; the spill watcher sees the balls that miss |
 
-A model would help with many kinds of tubes, or to watch all signals together for anything unusual. That is the
-job of the later **"not normal" detector** (watcher 4).
+A model would help with many kinds of tubes, or to watch all signals together for anything unusual. That would
+have been the job of the **"not normal" detector** (watcher 4), which was dropped (18 Dec).
 
 ## For failure prevention
 

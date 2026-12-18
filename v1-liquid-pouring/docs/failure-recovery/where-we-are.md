@@ -1,7 +1,7 @@
 # v1 Failure Recovery: Where We Are (18 Dec, wrapped up)
 
-The work is wrapped up: Phase 1 and three of Phase 2's four watchers are done. What is left is listed below,
-for later. The plan is in [plan.md](plan.md).
+The work is wrapped up: Phase 1 and Phase 2 are done (three watchers, and two checks instead of the 4th
+watcher). What is left is listed below, for later. The plan is in [plan.md](plan.md).
 
 ## Done
 
@@ -45,10 +45,10 @@ for later. The plan is in [plan.md](plan.md).
 
 ## Left for later
 
-- **Watcher 4, the "not normal" detector:** dropped (18 Dec). Two simple checks replace it: the pick check
-  (separate branch) and the put-back check (done).
-- **The full tests over all scenes:** Phase 1 (144 runs, about 2 hours) and Phase 2. Only small tests so far
-  (12 and 20 runs).
+- **Watcher 4, the "not normal" detector:** dropped (18 Dec): every planned failure already has its own
+  watcher. Two simple checks replace it: the pick check (on its own branch) and the put-back check (done).
+- **The full tests over all scenes:** not run (decided 18 Dec): Phase 1 (144 runs, about 2 to 2.5 hours) and
+  Phase 2 (52 runs, about 1 hour). Only small tests so far (12, 20 and 10 runs).
 - **Phase 3:** teach ACT to recover. Only after the plain ACT pour works better.
 - **Picking the tube again without the cheat:** the second pick holds a medium tube low, and the next pour lost
   the receiver. Until this is fixed, the pour stops instead.
