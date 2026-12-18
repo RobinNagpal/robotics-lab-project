@@ -33,11 +33,18 @@ for later. The plan is in [plan.md](plan.md).
     scene, even with no failure. Not caused by the lip watcher.
   - See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md).
 - The Phase 2 watchers are switched on with `--watchers phase2`. Without it, everything runs as in Phase 1.
+- **Pick check** (18 Dec): is the tube really in the fingers after the pick?
+  - Felt by the finger opening alone: if the tube stays in the rack or drops back, the fingers close 6 to 8 mm
+    further, before the arm moves sideways. No camera, no model.
+  - Test: no false alarms in 8 normal runs; 13 of 13 tubes made to drop were noticed (rule R27: stop, call a
+    person).
+  - See [pick-check.md](phase-2/pick-check/pick-check.md).
 
 ## Left for later
 
-- **Watcher 4, the "not normal" detector** (learns from good pours only, to catch failures nobody planned for).
-  Not built.
+- **Watcher 4, the "not normal" detector:** dropped (18 Dec). Every planned failure already has its own
+  watcher. Two simple checks replace it: the pick check (done) and the tubes in their racks at the end of the
+  job (being built separately).
 - **The full tests over all scenes:** Phase 1 (144 runs, about 2 hours) and Phase 2. Only small tests so far
   (12 and 20 runs).
 - **Phase 3:** teach ACT to recover. Only after the plain ACT pour works better.

@@ -4,8 +4,8 @@ This is the plan as it was decided, with short notes on what was built. The code
 `step-4-failure-recovery/`.
 
 **Status (18 Dec, work wrapped up):** Phase 1 is done ([phase-1.md](phase-1/phase-1.md)). Phase 2 is done for
-three of its four watchers, all three in the live pour. Left for later: the 4th watcher ("not normal"), the
-full tests over all scenes, and Phase 3. Where everything stands: [where-we-are.md](where-we-are.md).
+three of its four watchers, all three in the live pour. The 4th watcher ("not normal") was dropped for two
+checks of the whole job (18 Dec, see Phase 2 below). Left for later: the full tests over all scenes, and Phase 3. Where everything stands: [where-we-are.md](where-we-are.md).
 
 The general pouring plan is in
 [failure recovery: pouring](../../../failure-recovery/pouring/failures.md). This page says how we add it to the v1
@@ -120,7 +120,11 @@ Each one with a rule to compare against, on the same test scenes:
 | **"Not normal" detector** (autoencoder): level, flow, tilt, joint errors and tube pose over the last half second | Nothing: new. It catches failures nobody planned for | Good pours only. Then checked on all of phase 1's failures | A fixed limit on each signal |
 
 **Status (18 Dec):** the first three are built and in the live pour (`--watchers phase2`), each with a small
-live test. The "not normal" detector was not built: it is left for later. The noticing no longer asks the
+live test. The "not normal" detector was dropped (18 Dec): every planned failure already has its own
+watcher, and it could only be tested on those. Two simple checks of the whole job replace it: is the tube in
+the fingers after the pick ([pick-check.md](phase-2/pick-check/pick-check.md), the finger opening, done), and
+are the tubes in the right cells at the end, the check rack included (the overhead camera and Step 0's
+detector). The noticing no longer asks the
 simulator, except the scale (the true ball count, as in Phase 1: v1 has nowhere to put a real scale) and the
 receiver's place when the tube first moves in.
 

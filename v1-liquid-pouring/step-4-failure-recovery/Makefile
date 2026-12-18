@@ -13,7 +13,7 @@ CASE ?= 4-turn
 
 py = pixi run python -u -m
 
-.PHONY: help test-all videos one test lint spill-data spill-train spill-test lip-data lip-train lip-test phase2-test
+.PHONY: help test-all videos one test lint spill-data spill-train spill-test lip-data lip-train lip-test phase2-test pick-test
 
 help: ## Show this help
 	@echo ""
@@ -68,11 +68,16 @@ phase2-test: ## Small live test with the Phase 2 watchers (12 runs, 4 at a time,
 	$(py) recovery.run --watchers phase2 --modes on --workers 2 --out runs/phase2 --starts seed154_size150 \
 		--cases 3-spill-big 4-turn
 
+##@ Phase 2: the pick check
+
+pick-test: ## Step 1b picks with the pick check: 8 normal runs, 13 tubes made to drop (4 at a time, about 9 min)
+	$(py) pick.run --workers 4
+
 ##@ Project
 
 test: ## Run the fast tests
 	pixi run pytest -q
 
 lint: ## Check code style
-	pixi run ruff check recovery lip tests
-	pixi run ruff format --check recovery lip tests
+	pixi run ruff check recovery lip pick tests
+	pixi run ruff format --check recovery lip pick tests

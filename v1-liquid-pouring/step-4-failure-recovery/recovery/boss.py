@@ -95,6 +95,13 @@ RULES = [
         "measured still, the lip is more than 5.5 mm off",
         "too far to line up safely: stop the pour, tubes back, receiver to the check rack",
     ),
+    # The pick check (18 Dec, pick.check): the finger opening during the pick, the lift and the carry.
+    Rule(
+        "R27",
+        "picking",
+        "the tube is not in the fingers: they closed on nothing, or closed further while lifting or carrying",
+        "stop: both arms hold still where they are, call a person",
+    ),
 ]
 
 BY_ID = {r.id: r for r in RULES}
