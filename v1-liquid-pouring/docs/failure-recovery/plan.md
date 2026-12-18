@@ -3,9 +3,11 @@
 This is the plan as it was decided, with short notes on what was built. The code is in
 `step-4-failure-recovery/`.
 
-**Status (18 Dec, work wrapped up):** Phase 1 is done ([phase-1.md](phase-1/phase-1.md)). Phase 2 is done for
-three of its four watchers, all three in the live pour. The 4th watcher ("not normal") was dropped for two
-checks of the whole job (18 Dec, see Phase 2 below). Left for later: the full tests over all scenes, and Phase 3. Where everything stands: [where-we-are.md](where-we-are.md).
+**Status (18 Dec, work wrapped up):** Phase 1 is done ([phase-1.md](phase-1/phase-1.md)). Phase 2 is done:
+three watchers in the live pour. The 4th watcher ("not normal") was dropped: every planned failure already has
+its own watcher. Two simple checks replace it: the **pick check** (is the tube really in the fingers after the
+pick) and the **put-back check** (are the tubes in the right cells at the end). Left for later: the full tests
+over all scenes (not run, decided 18 Dec) and Phase 3. Where everything stands: [where-we-are.md](where-we-are.md).
 
 The general pouring plan is in
 [failure recovery: pouring](../../../failure-recovery/pouring/failures.md). This page says how we add it to the v1
@@ -117,14 +119,16 @@ Each one with a rule to compare against, on the same test scenes:
 | **Spill watcher** on a new **tray camera** (decided 16 Dec, not the pour camera): balls in the tray, live. See [spill-watcher.md](phase-2/spill-watcher/spill-watcher.md) | The true count of lost balls | New pours with and without spills. The simulator gives the answers for free | Compare with the empty-tray picture, count the new spots |
 | **Tube in the fingers**: no camera and no model in the end (16 Dec): the fingers opening 0.3 mm. See [tube-in-fingers.md](phase-2/tube-in-fingers/tube-in-fingers.md) | The true tube pose | The robot's own values in normal pours | (it is the rule) |
 | **Lip watcher** on the pour camera and a new **lip camera** across the table (decided 17 Dec): finds the lip and the opening's centre in both pictures, then the lip's place in mm along the pour, sideways and in height. See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md) | The true aim, also in lining up again | Pours with the lip moved off its place on purpose, filmed by both cameras | Template matching: a small picture of each point, searched for |
-| **"Not normal" detector** (autoencoder): level, flow, tilt, joint errors and tube pose over the last half second | Nothing: new. It catches failures nobody planned for | Good pours only. Then checked on all of phase 1's failures | A fixed limit on each signal |
+| ~~**"Not normal" detector** (autoencoder)~~ **dropped (18 Dec)**: level, flow, tilt, joint errors and tube pose over the last half second | Nothing: new. It catches failures nobody planned for | Good pours only. Then checked on all of phase 1's failures | A fixed limit on each signal |
+| **Pick check** (instead, 18 Dec): is the tube really in the fingers after the pick? The finger opening alone | Nothing: new | (no model) | (it is the rule) |
+| **Put-back check** (instead, 18 Dec): are the tubes in the right cells at the end? One overhead picture, Step 0's detector, a rule. See [put-back-check.md](phase-2/put-back-check/put-back-check.md) | The simulator's "is it in its cell" | (no new model: Step 0's) | (it is the rule) |
 
-**Status (18 Dec):** the first three are built and in the live pour (`--watchers phase2`), each with a small
-live test. The "not normal" detector was dropped (18 Dec): every planned failure already has its own
-watcher, and it could only be tested on those. Two simple checks of the whole job replace it: is the tube in
-the fingers after the pick ([pick-check.md](phase-2/pick-check/pick-check.md), the finger opening, done), and
-are the tubes in the right cells at the end, the check rack included (the overhead camera and Step 0's
-detector). The noticing no longer asks the
+**Status (18 Dec):** the three watchers are built and in the live pour (`--watchers phase2`), each with a
+small live test. The "not normal" detector was dropped: every planned failure already has its own watcher, and
+it could only be tested on those. Two simple checks of the whole job replace it: the **put-back check**
+([put-back-check.md](phase-2/put-back-check/put-back-check.md)), in the live run, and the **pick check**
+([pick-check.md](phase-2/pick-check/pick-check.md)), in Step 1b's pick and in picking again (the live run starts
+after the pick, from saved Step 1b runs). The noticing no longer asks the
 simulator, except the scale (the true ball count, as in Phase 1: v1 has nowhere to put a real scale) and the
 receiver's place when the tube first moves in.
 

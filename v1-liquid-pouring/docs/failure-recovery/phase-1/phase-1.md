@@ -163,8 +163,10 @@ pour:
 - **The lip over the opening:** a new lip camera with the pour camera, and a small network
   ([lip-watcher.md](../phase-2/lip-watcher/lip-watcher.md)).
 
-The 4th watcher, a "not normal" detector trained on good pours only, is left for later. See
-[where-we-are.md](../where-we-are.md).
+The 4th watcher, a "not normal" detector trained on good pours only, was dropped (18 Dec): every planned
+failure already has its own watcher. Two simple checks replace it: the pick check (is the tube really in the
+fingers after the pick) and the put-back check (are the tubes in the right cells at the end:
+[put-back-check.md](../phase-2/put-back-check/put-back-check.md)). See [where-we-are.md](../where-we-are.md).
 
 ## How to run
 

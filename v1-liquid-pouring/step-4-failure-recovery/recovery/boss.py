@@ -102,6 +102,13 @@ RULES = [
         "the tube is not in the fingers: they closed on nothing, or closed further while lifting or carrying",
         "stop: both arms hold still where they are, call a person",
     ),
+    # The put-back check (18 Dec, placed): one overhead picture once both arms are home.
+    Rule(
+        "R28",
+        "after the put back",
+        "a tube is not standing where it should: not in its cell, not fully down, leaning, or somewhere else",
+        "stop: write down what is wrong, call a person",
+    ),
 ]
 
 BY_ID = {r.id: r for r in RULES}

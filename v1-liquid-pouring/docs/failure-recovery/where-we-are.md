@@ -1,7 +1,7 @@
 # v1 Failure Recovery: Where We Are (18 Dec, wrapped up)
 
-The work is wrapped up: Phase 1 and three of Phase 2's four watchers are done. What is left is listed below,
-for later. The plan is in [plan.md](plan.md).
+The work is wrapped up: Phase 1 and Phase 2 are done (three watchers, and two checks instead of the 4th
+watcher). What is left is listed below, for later. The plan is in [plan.md](plan.md).
 
 ## Done
 
@@ -32,6 +32,15 @@ for later. The plan is in [plan.md](plan.md).
   - The one pour marked "amount unknown" was looked into (18 Dec): the old level network reads high on that
     scene, even with no failure. Not caused by the lip watcher.
   - See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md).
+- **Put-back check** (18 Dec): after the put back, one overhead picture (Step 0's camera and detector, no new
+  model) checks every tube stands where it should: the source in its own cell, the receiver in its cell of the
+  destination rack or the check rack, the others where they stood. If not: rule R28, stop, call a person.
+  - Quick test, 260 job ends made on purpose: every tube in a wrong cell, not fully down, lying on the table or
+    a rack, or gone was caught (111 of 116; the 5 missed lean 8 to 9 degrees in their own cell, at the limit);
+    2 false alarms in 144 right ones.
+  - Live test, 10 runs: all 5 put backs that really went wrong caught (the old Step 3 problem: source in the
+    wrong cell); 1 false alarm (a rack knocked and turned).
+  - See [put-back-check.md](phase-2/put-back-check/put-back-check.md).
 - The Phase 2 watchers are switched on with `--watchers phase2`. Without it, everything runs as in Phase 1.
 - **Pick check** (18 Dec): is the tube really in the fingers after the pick?
   - Felt by the finger opening alone: if the tube stays in the rack or drops back, the fingers close 6 to 8 mm
@@ -42,11 +51,12 @@ for later. The plan is in [plan.md](plan.md).
 
 ## Left for later
 
-- **Watcher 4, the "not normal" detector:** dropped (18 Dec). Every planned failure already has its own
-  watcher. Two simple checks replace it: the pick check (done) and the tubes in their racks at the end of the
-  job (being built separately).
-- **The full tests over all scenes:** Phase 1 (144 runs, about 2 hours) and Phase 2. Only small tests so far
-  (12 and 20 runs).
+- **Watcher 4, the "not normal" detector:** dropped (18 Dec): every planned failure already has its own
+  watcher. Two simple checks replace it: the pick check and the put-back check (both done, above).
+- **The pick check is not in the live run yet:** the live run starts after the pick, from saved Step 1b runs.
+  To be discussed: one run of the whole job, from the pick to the put-back check.
+- **The full tests over all scenes:** not run (decided 18 Dec): Phase 1 (144 runs, about 2 to 2.5 hours) and
+  Phase 2 (52 runs, about 1 hour). Only small tests so far (12, 20 and 10 runs).
 - **Phase 3:** teach ACT to recover. Only after the plain ACT pour works better.
 - **Picking the tube again without the cheat:** the second pick holds a medium tube low, and the next pour lost
   the receiver. Until this is fixed, the pour stops instead.
