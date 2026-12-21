@@ -2,27 +2,27 @@
 
 import pytest
 
-from pick.check import CLOSED_ON_NOTHING, NARROWER, STEADY, Feel, NotHeld
+from pick.check import CLOSED_ON_NOTHING, EMPTY, STEADY, Feel, NotHeld
 from recovery import boss
 
 
 def test_closing_on_nothing_is_a_miss():
     with pytest.raises(NotHeld, match="closed on nothing"):
-        Feel("arm1").closed(CLOSED_ON_NOTHING + 0.001)
+        Feel("arm1").closed(CLOSED_ON_NOTHING + EMPTY / 2)
     Feel("arm1").closed(0.042)  # stopped on a tube: no alarm
 
 
-def test_normal_drift_is_no_alarm_but_closing_further_is():
+def test_slow_creep_is_no_alarm_but_closing_all_the_way_is():
     f = Feel("arm1")
-    f.closed(0.042)
+    f.closed(0.0435)
     for i in range(1000):
-        f.reading(0.042 - 0.0012, i * 0.002)  # the most a normal lift drifted (1.2 mm)
+        f.reading(0.0435 - 0.0031 * i / 1000, i * 0.002)  # seed 151: the opening crept 3.1 mm while held
     for i in range(STEADY - 1):
-        f.reading(0.042 - NARROWER - 0.001, i)  # a short knock
+        f.reading(CLOSED_ON_NOTHING, i)  # a short knock
     f.reading(0.042, 0)
     with pytest.raises(NotHeld, match="not in them"):
         for i in range(STEADY):
-            f.reading(0.042 - 0.006, 1 + i * 0.002)
+            f.reading(CLOSED_ON_NOTHING + EMPTY / 2, 1 + i * 0.002)
     assert f.alarm_at is not None
 
 

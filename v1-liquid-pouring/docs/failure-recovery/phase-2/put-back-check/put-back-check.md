@@ -159,7 +159,8 @@ make placed-test                       # the quick test: 260 job ends, about 5 m
 pixi run python -m recovery.run --watchers phase2 --modes on --cases normal --starts seed154_size150
 ```
 
-The check runs by itself after every put back with `--watchers phase2`. The code is in
+The check runs by itself after every put back with `--watchers phase2`, and in the whole job
+(`recovery.job`, see [whole-job.md](../whole-job/whole-job.md)). The code is in
 `step-4-failure-recovery/placed/`: `look.py` (the overhead picture and Step 0), `check.py` (where each tube
 should be, and the rule), `live.py` (in the run), `evaluate.py` (the quick test). In the boss: rule R28
 (`recovery/boss.py`); the put back notes the cell it chose for each tube (`recovery/putaway.py`).

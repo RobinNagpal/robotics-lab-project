@@ -6,8 +6,89 @@ This is the plan as it was decided, with short notes on what was built. The code
 **Status (18 Dec, work wrapped up):** Phase 1 is done ([phase-1.md](phase-1/phase-1.md)). Phase 2 is done:
 three watchers in the live pour. The 4th watcher ("not normal") was dropped: every planned failure already has
 its own watcher. Two simple checks replace it: the **pick check** (is the tube really in the fingers after the
-pick) and the **put-back check** (are the tubes in the right cells at the end). Left for later: the full tests
-over all scenes (not run, decided 18 Dec) and Phase 3. Where everything stands: [where-we-are.md](where-we-are.md).
+pick) and the **put-back check** (are the tubes in the right cells at the end). One run now does **the whole
+job** with every model and check in it ([whole-job.md](phase-2/whole-job/whole-job.md)). Left for later: the
+full tests over all scenes (not run, decided 18 Dec) and Phase 3. Where everything stands:
+[where-we-are.md](where-we-are.md).
+
+## The whole job at a glance
+
+What happens in one job, from start to end: each step, what is used in it (a **trained model**, or a
+**program** / **rule** written by hand), and what is checked after it, with what happens next.
+
+```mermaid
+flowchart TD
+    START(["Start: tubes standing in their racks"])
+
+    S0["<b>Step 0 · Find the racks and tubes</b><br/>Overhead camera<br/><i>Trained model:</i> Step 0 detector (YOLO)"]
+    S1["<b>Step 1 · Pick and carry both tubes</b><br/>Wrist camera<br/><i>Trained model:</i> grasp network chooses where to hold<br/><i>Program:</i> the arm moves"]
+
+    C1{{"<b>Pick check</b><br/>Is the tube really in the fingers?<br/><i>Rule:</i> the finger opening"}}
+    STOP1(["Stop · call a person"])
+
+    S2["<b>Step 2 · Pour to 50%</b><br/><i>Program:</i> Arm B tips the tube<br/><i>Trained model:</i> the level network says when to stop"]
+
+    subgraph W ["Watchers: look at the pour 10 times a second"]
+        W1["<b>Amount</b><br/>pour camera<br/><i>trained model</i> (the level network)"]
+        W2["<b>Spill</b><br/>tray camera<br/><i>trained model</i>"]
+        W3["<b>Lip over the opening</b><br/>pour + lip cameras<br/><i>trained model</i>"]
+        W4["<b>Tube moving in the fingers</b><br/>finger opening<br/><i>rule</i>"]
+        W5["<b>Camera alive · arm stopped</b><br/><i>rule</i>"]
+    end
+
+    BOSS{{"<b>The boss</b><br/>reads every watcher and decides<br/><i>Program:</i> a fixed rule book"}}
+
+    FIX["<b>Fix it and go on</b><br/>tip back, line up again,<br/>top up, or pour the extra<br/>into the waste beaker"]
+    MARK["<b>Stop the pour</b><br/>the receiver will go to the<br/>check rack for a person"]
+    STOP2(["Stop · call a person"])
+
+    S3["<b>Step 3 · Put the tubes back</b><br/><i>Program:</i> source to its own cell,<br/>receiver to the destination rack<br/>(or to the check rack)"]
+
+    C3{{"<b>Put-back check</b><br/>Is every tube where it should be?<br/>Overhead camera<br/><i>Trained model:</i> Step 0 detector, then a <i>rule</i>"}}
+    STOP3(["Stop · call a person"])
+    DONE(["Job done"])
+
+    START --> S0 --> S1 --> C1
+    C1 -->|"fingers stopped on the tube"| S2
+    C1 -->|"fingers closed on nothing"| STOP1
+
+    S2 --> W5 & W4 & W3 & W2 & W1
+    W5 & W4 & W3 & W2 & W1 --> BOSS
+    BOSS -->|"small problem"| FIX
+    BOSS -->|"cannot be fixed safely"| MARK
+    BOSS --->|"all fine"| S3
+    BOSS -->|"dangerous: tube fell,<br/>far too full"| STOP2
+    FIX -->|"pour again"| S2
+    MARK --> S3
+
+    S3 --> C3
+    C3 -->|"every tube in its cell"| DONE
+    C3 -->|"a tube in the wrong place,<br/>leaning, or missing"| STOP3
+
+    classDef step fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#0f172a
+    classDef check fill:#fef3c7,stroke:#b45309,stroke-width:2px,color:#0f172a
+    classDef watch fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef good fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#0f172a
+    classDef fix fill:#ffedd5,stroke:#c2410c,color:#0f172a
+    classDef bad fill:#fee2e2,stroke:#b91c1c,stroke-width:2px,color:#0f172a
+    class S0,S1,S2,S3 step
+    class C1,C3,BOSS check
+    class W1,W2,W3,W4,W5 watch
+    class START,DONE good
+    class FIX,MARK fix
+    class STOP1,STOP2,STOP3 bad
+```
+
+| Colour | Meaning |
+|---|---|
+| Blue | a step of the job |
+| Yellow | a check, or the boss deciding |
+| Grey | a watcher: something the robot looks at or feels during the pour |
+| Orange | a fix, or stopping the pour and marking the receiver |
+| Red | the job stops and a person is called |
+
+A **trained model** has learned from examples (pictures); a **rule** or **program** is written by hand. The
+exact limits behind each check are on the pages in `phase-2/`.
 
 The general pouring plan is in
 [failure recovery: pouring](../../../failure-recovery/pouring/failures.md). This page says how we add it to the v1
@@ -48,6 +129,9 @@ All built since, in Phase 1 and Phase 2:
 - A **tray**, a **waste beaker** and a **check rack** (see "Decided" below).
 - A way to notice the tube in the fingers and the lip over the opening without the simulator's truth. Phase 2
   replaced both: the finger opening, and the lip cameras with a small network.
+- Two checks of the whole job: the **pick check** (the finger opening) and the **put-back check** (the overhead
+  camera and Step 0's detector).
+- **One run of the whole job**, from finding the tubes to the put-back check.
 
 ## How v1 is different from the general plan
 
@@ -120,15 +204,15 @@ Each one with a rule to compare against, on the same test scenes:
 | **Tube in the fingers**: no camera and no model in the end (16 Dec): the fingers opening 0.3 mm. See [tube-in-fingers.md](phase-2/tube-in-fingers/tube-in-fingers.md) | The true tube pose | The robot's own values in normal pours | (it is the rule) |
 | **Lip watcher** on the pour camera and a new **lip camera** across the table (decided 17 Dec): finds the lip and the opening's centre in both pictures, then the lip's place in mm along the pour, sideways and in height. See [lip-watcher.md](phase-2/lip-watcher/lip-watcher.md) | The true aim, also in lining up again | Pours with the lip moved off its place on purpose, filmed by both cameras | Template matching: a small picture of each point, searched for |
 | ~~**"Not normal" detector** (autoencoder)~~ **dropped (18 Dec)**: level, flow, tilt, joint errors and tube pose over the last half second | Nothing: new. It catches failures nobody planned for | Good pours only. Then checked on all of phase 1's failures | A fixed limit on each signal |
-| **Pick check** (instead, 18 Dec): is the tube really in the fingers after the pick? The finger opening alone | Nothing: new | (no model) | (it is the rule) |
+| **Pick check** (instead, 18 Dec): is the tube really in the fingers after the pick? The finger opening alone. See [pick-check.md](phase-2/pick-check/pick-check.md) | Nothing: new | (no model) | (it is the rule) |
 | **Put-back check** (instead, 18 Dec): are the tubes in the right cells at the end? One overhead picture, Step 0's detector, a rule. See [put-back-check.md](phase-2/put-back-check/put-back-check.md) | The simulator's "is it in its cell" | (no new model: Step 0's) | (it is the rule) |
 
 **Status (18 Dec):** the three watchers are built and in the live pour (`--watchers phase2`), each with a
 small live test. The "not normal" detector was dropped: every planned failure already has its own watcher, and
 it could only be tested on those. Two simple checks of the whole job replace it: the **put-back check**
 ([put-back-check.md](phase-2/put-back-check/put-back-check.md)), in the live run, and the **pick check**
-([pick-check.md](phase-2/pick-check/pick-check.md)), in Step 1b's pick and in picking again (the live run starts
-after the pick, from saved Step 1b runs). The noticing no longer asks the
+([pick-check.md](phase-2/pick-check/pick-check.md)), in Step 1b's pick and in picking again. Since 18 Dec one run
+does the whole job, the pick included ([whole-job.md](phase-2/whole-job/whole-job.md)). The noticing no longer asks the
 simulator, except the scale (the true ball count, as in Phase 1: v1 has nowhere to put a real scale) and the
 receiver's place when the tube first moves in.
 
