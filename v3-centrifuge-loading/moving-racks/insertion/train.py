@@ -100,11 +100,23 @@ def settings(smoke: bool) -> dict:
     )
 
 
+class OutOfTime(Exception):
+    """The session's time is nearly up: stop after the last save (run again to go on)."""
+
+
 def train_stage(
-    name: str, k: int, stage: dict, steps: int, restore: str | None, smoke: bool, chunk: int
+    name: str,
+    k: int,
+    stage: dict,
+    steps: int,
+    restore: str | None,
+    smoke: bool,
+    chunk: int,
+    deadline: float | None = None,
 ) -> str:
     """Train ``steps`` more steps of stage ``k`` in chunks of ``chunk``, saving after each. Returns the last
-    checkpoint's path."""
+    checkpoint's path. With ``deadline`` (a time.time()), a chunk starts only if it should end before it
+    (judged by the longest chunk so far); otherwise OutOfTime."""
     run = RUNS / name
     env = Insertion(stage["level"])
     network = functools.partial(
@@ -118,9 +130,12 @@ def train_stage(
     progress = json.loads(progress_file.read_text()) if progress_file.exists() else {}
     log = run / "log.jsonl"
     done = progress.get(f"stage{k}", 0)
+    longest = 0.0
     while done < steps:
         n = min(chunk, steps - done)
         t0 = time.time()
+        if deadline is not None and t0 + 1.1 * longest * n / chunk > deadline:
+            raise OutOfTime
 
         def on_progress(step, metrics, n_done=done, t0=t0):
             line = {"stage": k, "step": n_done + int(step), "seconds": round(time.time() - t0)}
@@ -157,10 +172,12 @@ def train_stage(
             **settings(smoke),
         )
         done += n
+        longest = max(longest, (time.time() - t0) * chunk / n)
         restore = latest_checkpoint(ckpt_dir)
         export(params, run / "policy.npz", meta={"stage": k, "level": stage["level"], "steps_in_stage": done})
         progress[f"stage{k}"] = done
-        progress["latest"] = restore
+        # Relative to the run's folder: a new Kaggle session may put the folder somewhere else.
+        progress["latest"] = str(Path(restore).relative_to(run)) if restore else None
         progress_file.write_text(json.dumps(progress, indent=1))
         print(f"stage {k}: {done:,} of {steps:,} steps; saved {restore} and policy.npz", flush=True)
     return restore
@@ -181,7 +198,14 @@ def main() -> None:
     p.add_argument(
         "--scale", type=float, default=1.0, help="multiply every stage's steps (0.1: a short trial)"
     )
+    p.add_argument(
+        "--hours",
+        type=float,
+        default=None,
+        help="stop cleanly (after a save) before this many hours: Kaggle stops a session at 12",
+    )
     a = p.parse_args()
+    deadline = time.time() + a.hours * 3600 if a.hours else None
     run = RUNS / a.name
     run.mkdir(parents=True, exist_ok=True)
     print("devices:", jax.devices(), flush=True)
@@ -191,11 +215,16 @@ def main() -> None:
         a.chunk = 1_000
     progress_file = run / "progress.json"
     progress = json.loads(progress_file.read_text()) if progress_file.exists() else {}
-    restore = progress.get("latest")
+    restore = str(run / progress["latest"]) if progress.get("latest") else None
     for k, stage in enumerate(stages, start=1):
         if progress.get(f"stage{k}", 0) >= stage["steps"]:
             continue
-        restore = train_stage(a.name, k, stage, stage["steps"], restore, a.smoke, a.chunk)
+        try:
+            restore = train_stage(a.name, k, stage, stage["steps"], restore, a.smoke, a.chunk, deadline)
+        except OutOfTime:
+            print(f"out of time for this session, stopped after the last save: {progress_file.read_text()}")
+            print("NOT FINISHED: run again (attach this version's output) to go on", flush=True)
+            return
         progress = json.loads(progress_file.read_text())
     print("finished:", json.dumps(progress), flush=True)
 

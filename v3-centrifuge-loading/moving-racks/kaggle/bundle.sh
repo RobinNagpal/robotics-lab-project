@@ -6,5 +6,5 @@ cd "$(dirname "$0")/../.."
 out="moving-racks/runs/moving-racks.zip"
 mkdir -p moving-racks/runs
 rm -f "$out"
-zip -q -r "$out" moving-racks -x "moving-racks/.pixi/*" "moving-racks/runs/*" "*/__pycache__/*" "*.pyc" "moving-racks/.pytest_cache/*"
+zip -q -r "$out" moving-racks -x "moving-racks/.pixi/*" "moving-racks/runs/*" "*/__pycache__/*" "*.pyc" "moving-racks/.pytest_cache/*" "moving-racks/.ruff_cache/*" "*/MUJOCO_LOG.TXT"
 echo "wrote v3-centrifuge-loading/$out ($(du -h "$out" | cut -f1))"
