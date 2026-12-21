@@ -37,6 +37,7 @@ the strict "no ball spilled" rule. What is done and what is left: **[docs/where-
 | [Steps](docs/solutions/steps.md) | the whole job step by step, as first planned |
 | [Models](docs/libraries/models.md) | the AI models: which one is used, which were tried, which are waiting, and why |
 | [Simulation environment](simulation-environment/README.md) | the scene, how to run it, the four jobs |
+| [Moving racks](docs/moving-racks/plan.md) | plan only: putting a tube into a rack cell while the rack moves (what is done, the insertion model, data and time) |
 
 ## Folders
 
