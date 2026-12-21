@@ -42,7 +42,7 @@ the branch pushed.)
 The settings cell has `TRAIN = False`: the notebook then only checks things and does not train. Click
 **Run All** and watch:
 
-- **Cell 1** (after the settings) prints `code from the dataset: ...` and the folder's files.
+- **Cell 1** (after the settings cell) prints `code from the dataset: ...` and the folder's files.
 - **Cell 2** installs the packages (2 to 3 minutes; red warnings about other packages are fine).
 - **Cell 3** prints two GPU devices (`CudaDevice(id=0), CudaDevice(id=1)`) and `4 passed`.
 - **Cell 4**, the speed test, prints how fast the training scene runs and how long the full training would
