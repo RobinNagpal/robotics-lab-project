@@ -88,9 +88,13 @@ def shift_rack(model: mujoco.MjModel, data: mujoco.MjData, truth, rack: str, shi
     mujoco.mj_forward(model, data)
 
 
-def build(seed: int, changed: bool) -> tuple[mujoco.MjModel, mujoco.MjData, object]:
-    """Test scene A (``changed`` False) or B for ``seed``, settled and ready for the arm."""
-    model, truth = scene.build(seed, awake=True)
+def build(
+    seed: int, changed: bool, moving_racks: tuple[str, ...] = ()
+) -> tuple[mujoco.MjModel, mujoco.MjData, object]:
+    """Test scene A (``changed`` False) or B for ``seed``, settled and ready for the arm.
+
+    ``moving_racks``: racks a script slides during the job (../moving-racks; scene.build)."""
+    model, truth = scene.build(seed, awake=True, moving_racks=moving_racks)
     data = mujoco.MjData(model)
     if changed:
         c = load_changes()[seed]

@@ -55,6 +55,7 @@ Each step folder holds its code and a `docs/` folder with `approach.md` (how it 
 | `step-4-load-rotor/` | each tube into its 35° hole, guided by the wrist force sensor | programmed |
 | `step-5-close-and-report/` | check every tube is seated (rotor camera), report the balance; the lid stays open | programmed |
 | `step-6-whole-run/` | Steps 0 to 5 in a row on 20 scenes | fixed order |
+| `moving-racks/` | putting a tube into a moving rack: the insertion model (training on Kaggle) and its use in Step 1 and the whole job | MJX + Brax PPO; programmed baseline |
 
 ## Quick start
 

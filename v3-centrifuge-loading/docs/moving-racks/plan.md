@@ -1,6 +1,9 @@
 # Moving Racks in v3: the Plan
 
-**Status: plan only, nothing built (21 Dec 2026).**
+**Status (21 Dec 2026): built, not trained yet.** Everything below is built except the camera tracker (a
+stand-in gives the rack's place with the delay and errors a camera would have). The model trains on Kaggle's
+free GPU. What was built, how it was checked, and the first results with the programmed baseline:
+[built.md](built.md). The code: [moving-racks/](../../moving-racks/README.md).
 
 The general plan, written for any lab, is
 [placing a tube while the rack moves](../../../failure-prevention/moving-racks/placing-while-moving.md). This page
@@ -30,10 +33,10 @@ v3's rack makes this hard:
 | **Going into a tight hole, guided by force** | Done for still targets: Step 4 (75 of 75 into the rotor), Step 1 (back into its cell) | The same, but the target moves: this is the insertion model |
 | **Reach**: bring the tube above the slot | Done for still targets: programmed moves to known places | **Stays programmed.** Aim at the slot's newest place every 0.1 s and follow it. A small change, no model |
 | **Vision**: where the rack is | **Not done.** Step 0 is told where the racks stand. It only finds which cells hold tubes, once, at the start | A **rack tracker**: the rack's place, turn and speed, about 10 times a second, even when the arm hides part of it |
-| **Racks that move** | **Not done.** Since 2 Dec the racks are fixed to the bench (the seed 11 "sleeping rack" fix) | A rack on a motor-driven slide, moved by a random script |
-| **Insertion model** | **Not started** | **The main work** (below) |
+| **Racks that move** | **Built (21 Dec).** A rack can be a mocap body a script slides (`scene.build(..., moving_racks=...)`); nothing changes when unused | — |
+| **Insertion model** | **Built, not trained.** Training runs on Kaggle ([built.md](built.md)) | Train it |
 
-**The rack tracker** can reuse what Step 0 has: the overhead depth camera, SAM 3, and the depth fitting in
+**The rack tracker** (not built; a stand-in is used, [built.md](built.md)) can reuse what Step 0 has: the overhead depth camera, SAM 3, and the depth fitting in
 `step-0-find/pose.py`. The rack's shape is known, so the first try is a program: fit the rack's top plate in the
 depth picture. A small trained network is the second option, only if the program is too slow or too far off.
 The insertion training does not wait for it: in training, the model is given the rack's true place, made a
@@ -92,10 +95,17 @@ runs much faster than the full scene.
 6. **Join everything:** tracker, reach, insertion, force limit. Test on scenes never used in training.
 7. **Inside v3's whole job:** Step 1 puts the samples back into a moving sample rack.
 
+**Done so far (21 Dec):** steps 1, 2, 3 and 7, and step 6 with the stand-in tracker; step 4's code is built and
+runs (a tiny run on the Mac), the full training is for Kaggle. Step 5 is not built.
+
 **A first goal (about 2 weeks):** one rack moving in a straight line, one cell, no wrist camera, the model given
 the true rack place. This shows whether trial-and-error insertion works at all before the rest is built.
 
 ## Data and time
+
+**Where to train:** Kaggle's free GPU (about 30 hours a week, 12 hours a session; the steps:
+[kaggle/README.md](../../moving-racks/kaggle/README.md)). On this Mac's processor the full training would take
+about 140 hours (measured, 21 Dec).
 
 | Part | Data | Time to make or train |
 |---|---|---|
