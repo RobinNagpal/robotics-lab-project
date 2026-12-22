@@ -2,7 +2,8 @@
 
 **Status: everything is built and runs in v3's whole job, with the programmed baseline where the model will
 go. The insertion model itself is not trained yet: it trains on Kaggle's free GPU.** The plan:
-[plan.md](plan.md). The code: [moving-racks/](../../moving-racks/README.md).
+[plan.md](plan.md). How the model learns, in plain words (for newcomers to ML):
+[how-the-model-learns.md](how-the-model-learns.md). The code: [moving-racks/](../../moving-racks/README.md).
 
 ## In short
 
