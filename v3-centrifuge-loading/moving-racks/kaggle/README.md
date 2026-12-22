@@ -11,82 +11,81 @@ On this Mac's processor the same training would take about 140 hours, so it is n
 2. Verify your phone number (**Settings → Phone verification**). Kaggle only gives the GPU and the
    internet to verified accounts.
 
-## Get the code to Kaggle: upload the zip as a dataset
+## The code: from GitHub (the notebook gets it itself)
 
-The notebook needs only this folder (`v3-centrifuge-loading/moving-racks`, about 90 KB), not the whole repo.
+The notebook clones the branch `v3-moving-racks-plan` (`SOURCE = "github"` in its settings) and prints the
+commit it got. So the code on Kaggle is always what is pushed, and nothing has to be uploaded. It then checks
+the code's version (`insertion/__init__.py`, `NEED_VERSION` in the settings) and stops at once if it is an
+older one.
 
-1. On the Mac, make the zip: `v3-centrifuge-loading/moving-racks/kaggle/bundle.sh`. It writes
-   `v3-centrifuge-loading/moving-racks/runs/moving-racks.zip`.
-2. On Kaggle: **+ Create → New Dataset**. Drop in `moving-racks.zip`, give it a title (for example
-   `moving-racks-code`), leave it **Private**, and click **Create**. Kaggle may unpack the zip into a folder;
-   the notebook works either way.
-
-When the code changes, make a new zip and add it as a **new version** of the same dataset (the dataset's page:
-**New Version**).
-
-(The other way, without a zip: the notebook gets the folder from GitHub if no dataset is attached. That needs
-the branch pushed.)
+(The other way, `SOURCE = "dataset"`: make the zip on the Mac with `kaggle/bundle.sh`, upload it as a dataset,
+attach it to the notebook. Then a new zip must be uploaded as a new version after every change.)
 
 ## Start the notebook
 
-1. **+ Create → New Notebook**.
-2. **File → Import Notebook**, and choose `v3-centrifuge-loading/moving-racks/kaggle/train.ipynb`
-   (on the Mac).
-3. In the right-hand panel:
-   - **Input → + Add Input → Datasets → Your Datasets**: choose `moving-racks-code`.
-   - **Session options → Accelerator**: **GPU T4 x2**.
-   - **Session options → Internet**: **on** (the notebook installs four packages).
+1. **+ Create → New Notebook** (or open the existing one: **Your Work → train → Edit**).
+2. **File → Import Notebook**, and choose `v3-centrifuge-loading/moving-racks/kaggle/train.ipynb` (on the
+   Mac). This replaces the notebook's cells with the newest ones.
+3. In the right-hand panel, **Session options**: **Accelerator: GPU T4 x2**, **Internet: on** (it clones the
+   code and installs four packages). No input needs to be attached.
 
-## First: a check (about 15 minutes)
+## The check (once, done 21 Dec)
 
-The settings cell has `TRAIN = False`: the notebook then only checks things and does not train. Click
-**Run All** and watch:
+With `TRAIN = False` the notebook only checks things (the code, the packages, both GPUs, the tests) and runs
+the speed test, then stops. It was done on 21 Dec: both T4s, tests passed.
 
-- **Cell 1** (after the settings cell) prints `code from the dataset: ...` and the folder's files.
-- **Cell 2** installs the packages (2 to 3 minutes; red warnings about other packages are fine).
-- **Cell 3** prints two GPU devices (`CudaDevice(id=0), CudaDevice(id=1)`) and `4 passed`.
-- **Cell 4**, the speed test, prints how fast the training scene runs and how long the full training would
-  take on this GPU. **Please send me these lines** (or a screenshot).
+## The full training
 
-If any cell shows an error, send me a screenshot of it.
+1. The settings cell: `TRAIN = True`, `SCALE = 1.0`, `NAME = "full2"` (already so in the notebook).
+2. **Save Version → Save & Run All (Commit) → Save**. It runs in the background; the browser can be closed.
+   Progress: the version's page, **Logs**.
 
-## The full training (only after the check)
+**What the log should show:**
 
-1. In the settings cell set `TRAIN = True` (and `SCALE = 1.0`).
-2. Click **Save Version** (top right) **→ Save & Run All (Commit) → Save**. The notebook now runs in the
-   background on Kaggle; you can close the browser. Its progress is on the version's page (**Logs**).
-3. When it finishes, or after 12 hours, everything in `/kaggle/working` is kept as the version's **Output**.
+- within 2 minutes: `code from GitHub: v3-moving-racks-plan <commit>` and `code version: 2`;
+- a few minutes later: two GPU devices and the tests passed;
+- `starting fresh`, then `insertion code version 2; devices: ...`;
+- about every 45 minutes, a line with `"stage": 1, "step": ...` (the score of 256 tries) and `saved ...`. In
+  it, `eval/episode_seated` (the share of tries seated) should rise, and `eval/avg_episode_length` (decisions
+  per try) should stay well above 20.
 
-Training saves the model every 10 million steps:
+**It stops by itself** (the log says `NOT LEARNING, stopped: ...`) if the tries become very short (under 20
+decisions on average: the model ends them on purpose, as the first run did) or if under 5 % of the tries
+are seated when stage 1 ends (30 M steps, about 2 hours). Then nothing needs doing on Kaggle: send me the log.
 
-- `runs/first/policy.npz`: the model, ready for v3
-- `runs/first/progress.json`: how far each stage got
-- `runs/first/log.jsonl`: one line per check, with the success rate
+Training saves the model every 10 million steps (about 45 minutes):
+
+- `runs/full2/policy.npz`: the model, ready for v3
+- `runs/full2/progress.json`: how far each stage got (and `"finished": true` at the end)
+- `runs/full2/log.jsonl`: one line per save, with the score
 
 ### If one session was not enough
 
-Kaggle stops a session at 12 hours, so training stops by itself before 11 (`HOURS = 11`), right after a save.
-The log's last lines then say `NOT FINISHED: run again ... to go on`. To go on:
+The full training takes about 11 hours on the GPU, so it may need a second, short session. Kaggle stops a
+session at 12 hours, so training stops by itself before 11 hours (`HOURS`), right after a save, and the log's
+last lines say `NOT FINISHED: run again ... to go on`. (The scoring against the baseline then waits for the
+end: it runs only once training has finished, with 45 minutes of the session left.) To go on:
 
 1. Open the notebook again (**Your Work → the notebook → Edit**).
 2. In the right-hand panel: **+ Add Input → Your Work → Notebooks**, and choose this same notebook. That
-   attaches its last version's output (the saves in `runs/first`).
+   attaches its last version's output (the saves in `runs/full2`). Keep `NAME = "full2"`.
 3. **Save Version → Save & Run All (Commit) → Save** again.
 
-Cell 5 copies the earlier session's `runs/first` into this session, and training goes on from its last save.
-Repeat until the log ends with `finished:`. Kaggle gives about 30 GPU hours a week.
+Cell 5 copies the earlier session's `runs/full2` into this session, and training goes on from its last save.
+When the log ends with `finished:`, the notebook scores the model and the baseline (about 30 minutes) and
+packs the results. Kaggle gives about 30 GPU hours a week.
 
 ## When it is done
 
-1. Open the finished version, **Output** tab, and download **`results_first.zip`** (the model `policy.npz`,
+1. Open the finished version, **Output** tab, and download **`results_full2.zip`** (the model `policy.npz`,
    the training log, the scores of the model and of the baseline).
-2. Unpack it into `v3-centrifuge-loading/moving-racks/runs/first/` on the Mac.
+2. Unpack it into `v3-centrifuge-loading/moving-racks/runs/full2/` on the Mac.
 3. Run the trained model in v3 (on the Mac, no GPU needed):
 
 ```bash
 cd v3-centrifuge-loading/moving-racks
-make v3-step1 POLICY=runs/first/policy.npz SEEDS="0 1 2 3"   # Step 1 with the moving rack
-make v3-whole POLICY=runs/first/policy.npz SEEDS="0 1 2 3"   # the whole job
+make v3-step1 POLICY=runs/full2/policy.npz SEEDS="0 1 2 3"   # Step 1 with the moving rack
+make v3-whole POLICY=runs/full2/policy.npz SEEDS="0 1 2 3"   # the whole job
 ```
 
 The same commands with `POLICY=baseline` run the programmed baseline, for comparison.

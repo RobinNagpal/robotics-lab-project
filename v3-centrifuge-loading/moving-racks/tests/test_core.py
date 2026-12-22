@@ -54,3 +54,18 @@ def test_samplers_draw_the_same_kinds():
         assert np.shape(jm[k]) == np.shape(nm[k]), k
     for k in je:
         assert np.shape(je[k]) == np.shape(ne[k]), k
+
+
+def test_let_go_only_near_the_bottom():
+    """The fingers ignore "let go" until the tip is within RELEASE_GATE of resting (NumPy and JAX alike)."""
+    from insertion.geometry import PINCH_TO_TIP, REST_Z
+
+    heights = np.array([0.08, 0.01, 0.0041, 0.0039, 0.0, -0.001])
+    pinch = np.stack([np.zeros(6), np.zeros(6), heights + PINCH_TO_TIP + REST_Z], axis=-1)
+    a = np.tile([0.0, 0.0, 0.0, 0.0, 1.0], (6, 1))
+    z = np.zeros((6, 3))
+    want = [False, False, False, True, True, True]
+    assert core.controller(np, a, z, pinch, pinch, z)[3].tolist() == want
+    assert np.asarray(core.controller(jnp, *map(jnp.array, (a, z, pinch, pinch, z)))[3]).tolist() == want
+    a[:, 4] = 0.4  # under RELEASE_AT: never
+    assert not core.controller(np, a, z, pinch, pinch, z)[3].any()

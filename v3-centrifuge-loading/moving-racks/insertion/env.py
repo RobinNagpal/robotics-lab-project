@@ -13,21 +13,30 @@ One decision (50 a second):
 
 The points (reward), per decision:
 
-    + 10 per metre the tip goes down (about +0.9 over a whole insertion)
-    - 0.1 per 2 mm the tip is off the slot's centre, while it is above the top plate (line up first)
-    - 0.05 per newton of push over 1 N
-    - 0.1 per 0.05 rad (3 degrees) the tube leans
-    - 0.01 every decision (finish)
+    + 30 per metre the tip goes down (+0.03 per mm; about +2.4 over a whole insertion)
+    - 0.01 per 2 mm the tip is off the slot's centre (at most 3 times that), while it is above the top
+      plate (line up first)
+    - 0.01 per newton of push over 1 N
+    - 0.01 per 0.05 rad (3 degrees) the tube leans
+    - 0.005 every decision (finish)
 
 and once, when it ends:
 
-    + 10   let go, and 0.5 s later the tube rests in its seat (tip within 3 mm of resting, within 2.5 mm of
+    + 20   let go, and 0.5 s later the tube rests in its seat (tip within 3 mm of resting, within 2.5 mm of
            the cell's centre, leaning under 3 degrees)
     - 3    let go, and it does not
-    - 5    let go more than 5 mm above resting (dropped), or the push passed the hard limit
-           (core.FORCE_LIMIT), or the push along the tube passed the grip's limit (it would slip in v3's
-           fingers), or the tube leans over 8 degrees, or it went far off
-    - 2    8 s and not let go
+    - 10   let go more than 5 mm above resting (dropped: the controller's RELEASE_GATE now prevents it), or
+           the push passed the hard limit (core.FORCE_LIMIT), or the push along the tube passed the grip's
+           limit (it would slip in v3's fingers), or the tube leans over 8 degrees, or it went far off
+    - 5    8 s and not let go
+
+Why these sizes (the first ones failed: Kaggle, 22 Dec). Training values points with a discount
+(train.DISCOUNT, 0.995: a point 1 s later is worth 0.9 now). The ending must outweigh what the small points
+add up to over a whole try: with the first sizes (per decision 10 times these, + 10 / - 5 / - 2 at the end,
+discount 0.99), even the programmed baseline, seating 64 of 64, scored -2.3 with the discount, a model that
+hovered -4.2, and letting go at once -5.1: hardly worse than a perfect insertion, so the model took it.
+Now: ending in a failure is the worst thing a model can do, hovering is next, and seating is far ahead
+(measured: see docs/moving-racks/built.md).
 
 The rack's motion, the tracker's errors and the sensor's noise are drawn afresh for every try (info), and
 the physics per copy of the environment (randomize): friction, the tube's weight, the hand's stiffness, lag
@@ -62,8 +71,8 @@ TILT_LIMIT = math.radians(8.0)
 GRIP_LIMIT = (3.0, 5.0)  # N: the push along the tube that would make it slip in v3's fingers
 BASE = 0.2  # m: the hand's slides start at this height (scene.build)
 
-W_PROGRESS, W_ALIGN, W_FORCE, W_TILT, W_TIME = 10.0, 0.1, 0.05, 0.1, 0.01
-R_SEATED, R_NOT_SEATED, R_FAIL, R_TIMEOUT = 10.0, -3.0, -5.0, -2.0
+W_PROGRESS, W_ALIGN, W_FORCE, W_TILT, W_TIME = 30.0, 0.01, 0.01, 0.01, 0.005
+R_SEATED, R_NOT_SEATED, R_FAIL, R_TIMEOUT = 20.0, -3.0, -10.0, -5.0
 
 METRICS = (
     "seated",
@@ -366,6 +375,7 @@ class Insertion(Env):
                 (jnp.linalg.norm(push) / core.PUSH_SCALE)[None],
                 (info["motion"]["phase"] / 3.0)[None],
                 info["released"].astype(jnp.float32)[None],
+                (info["t"] / EPISODE)[None],  # the time used: the critic can then foresee the 8 s timeout
             ]
         )
         return {"state": state, "privileged_state": jnp.concatenate([state, extra])}

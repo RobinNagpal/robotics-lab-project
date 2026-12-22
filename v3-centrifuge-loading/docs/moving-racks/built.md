@@ -61,21 +61,39 @@ far the hand is behind its aim; its own last action. 22 numbers.
 
 **Gives:** sideways speed (2), up or down speed, how soft to be sideways, and let go. The controller turns
 these into the arm's aim: it aims 0.2 s ahead (the arm's lag), changes speed at most 0.5 m/s² (a sudden change
-jolts the hand), and moves the hand with the push as much as the softness says.
+jolts the hand), and moves the hand with the push as much as the softness says. "Let go" works only with the
+tip within 4 mm of resting; higher up the fingers ignore it (a fixed rule, like the 8 N limit).
 
 ## The points (what training rewards)
 
-| | Points |
-|---|---|
-| Each mm the tip goes down | + 0.01 |
-| Off the cell's centre while above the rack | − 0.1 per 2 mm, each decision |
-| Push over 1 N | − 0.05 per N, each decision |
-| Leaning | − 0.1 per 3°, each decision |
-| Each decision | − 0.01 |
-| Let go, and the tube rests in its seat 0.5 s later | **+ 10** |
-| Let go, and it does not | − 3 |
-| Let go more than 5 mm up (dropped); over 8 N; slipped in the grip; leaning over 8°; far off | − 5, the try ends |
-| 8 s and not let go | − 2 |
+| | Points (since 22 Dec) | First run (21 Dec) |
+|---|---|---|
+| Each mm the tip goes down | + 0.03 | + 0.01 |
+| Off the cell's centre while above the rack | − 0.01 per 2 mm (at most − 0.03), each decision | − 0.1 per 2 mm |
+| Push over 1 N | − 0.01 per N, each decision | − 0.05 |
+| Leaning | − 0.01 per 3°, each decision | − 0.1 |
+| Each decision | − 0.005 | − 0.01 |
+| Let go, and the tube rests in its seat 0.5 s later | **+ 20** | + 10 |
+| Let go, and it does not | − 3 | − 3 |
+| Over 8 N; slipped in the grip; leaning over 8°; far off; (dropped: now prevented) | − 10, the try ends | − 5 |
+| 8 s and not let go | − 5 | − 2 |
+
+Training values a point by when it comes: one 1 s later counts 0.995^50 = 0.78 as much (the *discount*, 0.995;
+the first run had 0.99, which made a point 1 s later count 0.6). What each simple behaviour earns, with the
+discount (64 tries each, stage 1's rack):
+
+| Behaviour | Ends | First run's points | Now |
+|---|---|---|---|
+| The programmed baseline | 64 seated | − 2.3 | **+ 5.2** |
+| Straight down at full speed, never lining up | 35 seated, 16 not seated, 13 failed | (not measured) | + 3.7 |
+| Hover: follow the cell, never go down | 64 timeouts | − 4.2 | − 2.1 |
+| Random moves (a new model) | first run: 64 dropped within 5 decisions; now: 57 timeouts, 7 failed, 0 dropped | − 5.3 | − 6.3 |
+| Let go at once | first run: dropped; now: the fingers wait until 4 mm, then 64 seated | − 5.1 | + 5.3 |
+
+With the first points, letting go at once (− 5.1) was hardly worse than a perfect insertion (− 2.3) and better
+than anything clumsy, and a new model let go by chance within 5 decisions anyway: the first Kaggle run learned
+to let go at the very first decision (10 M steps, every try 1 decision long). Now going down pays at every
+stage, even done crudely, and failing is the worst outcome.
 
 ## Problems found while building, and what was done
 
@@ -89,6 +107,7 @@ jolts the hand), and moves the hand with the push as much as the softness says.
 | A sleeping tube does not notice its rack move (MuJoCo cannot wake it) | in a moving rack, the tubes and their balls never sleep (the simulation then runs at about 1.4 s per simulated second) |
 | Picking from the moving rack: the fingers closed on the cap while the rack moved, off-centre (the open fingers have 5 mm each side; the tracker can be 4 mm behind). The tube came up, then fell out on the way to the balance (seeds 2 and 4: a tube on the table, balls spilled) | before going down to pick, the arm waits over the cell, following it, until the tracker sees the rack still (at most 10 s; it pauses between moves). Seeds 2 and 4 then: every tube seated, nothing spilled |
 | Brax 0.14.2 does not run with the newest JAX (0.12) | JAX pinned to 0.9.2, the version of Brax's time |
+| The first Kaggle run (22 Dec) learned to let go at once: after 10 M steps every try ended at its first decision, dropped (the points, above) | "let go" works only near the bottom; new points; discount 0.995; training stops by itself if the tries get very short, or if under 5 % are seated at the end of stage 1; the notebook gets the code from GitHub and checks its version |
 
 ## Changes to v3 (all optional: nothing changes when they are not used)
 
@@ -115,7 +134,8 @@ how often it works. The full tests come with the trained model, next to the base
 ## Not done yet
 
 - **Train the model** on Kaggle ([kaggle/README.md](../../moving-racks/kaggle/README.md)), then run it in v3
-  (Step 1 and the whole job) next to the baseline.
+  (Step 1 and the whole job) next to the baseline. The first run (22 Dec) failed (above); the second has the
+  fixes.
 - **The camera tracker.** The stand-in gives the true place with a camera's delay and errors.
 - **The rack moves only in Step 1.** In Steps 3 and 4 it stands still (their picks do not follow a moving rack).
 - **In training, the grip does not slip.** A push that would make it slip ends the try instead.

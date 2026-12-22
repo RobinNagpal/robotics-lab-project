@@ -11,6 +11,14 @@ actor-critic": the truth speeds up learning, and nothing of it is needed afterwa
 **Stages** (core.motion_ranges): 1, the rack slow and smooth; 2, everything. Each stage starts from the last
 one's model.
 
+**Discount.** A point earned 1 s (50 decisions) later is worth 0.995^50 = 0.78 now. A good insertion takes
+3 to 6 s, so the +20 for a seated tube still counts from the first decision (at 0.99, the first value, it
+had shrunk to a twentieth).
+
+**Stopping by itself.** After each save it looks at the latest score: if the tries have become very short
+(the model ends them on purpose, as the first run did) or almost nothing is seated at the end of stage 1,
+it stops ("NOT LEARNING" in the log) instead of using the session's GPU hours for nothing.
+
 **Saving and going on.** Kaggle stops a session after 12 hours. Every few million steps the model is saved
 (``runs/<name>/stage<k>/from<step>/``) and exported for v3 (``runs/<name>/policy.npz``), and
 ``runs/<name>/progress.json`` says how far each stage got. Run the same command again (in a new session) and
@@ -31,6 +39,7 @@ from brax.envs.wrappers import training as wrappers
 from brax.training.agents.ppo import networks as ppo_networks
 from brax.training.agents.ppo import train as ppo
 
+from . import VERSION
 from .env import EPISODE, Insertion, randomize
 from .policy import export
 
@@ -43,6 +52,12 @@ STAGES = (
 )
 POLICY_LAYERS = (128, 128, 128)
 CRITIC_LAYERS = (256, 256, 256, 256)
+DISCOUNT = 0.995
+# The checks after each save (on the latest score, 256 tries): stop if the tries average fewer decisions than
+# SHORTEST (the first run: 1.0), or if under SEATED_AFTER_STAGE1 of them are seated when stage 1 ends (a
+# model that just rams straight down seats 55 % at stage 1's level; the programmed baseline 100 %).
+SHORTEST = 20
+SEATED_AFTER_STAGE1 = 0.05
 
 
 class FreshAutoReset(wrappers.Wrapper):
@@ -93,15 +108,33 @@ def wrap(env, episode_length, action_repeat, randomization_fn=None):
 def settings(smoke: bool) -> dict:
     if smoke:
         return dict(
-            num_envs=8, batch_size=8, num_minibatches=2, unroll_length=10, num_evals=2, num_eval_envs=8
+            num_envs=8, batch_size=8, num_minibatches=2, unroll_length=10, num_evals=1, num_eval_envs=8
         )
+    # num_evals=1: one score per save, at its end (2 would score at the start too: the last save's again)
     return dict(
-        num_envs=2048, batch_size=512, num_minibatches=32, unroll_length=20, num_evals=2, num_eval_envs=256
+        num_envs=2048, batch_size=512, num_minibatches=32, unroll_length=20, num_evals=1, num_eval_envs=256
     )
 
 
 class OutOfTime(Exception):
     """The session's time is nearly up: stop after the last save (run again to go on)."""
+
+
+class NotLearning(Exception):
+    """The latest score shows the model is not learning the task: stop (see SHORTEST, SEATED_AFTER_STAGE1)."""
+
+
+def check_learning(k: int, done: int, steps: int, score: dict) -> None:
+    """Raise NotLearning if the latest score (the eval/ numbers of the last save) is hopeless."""
+    length = score.get("eval/avg_episode_length")
+    seated = score.get("eval/episode_seated")
+    if length is not None and length < SHORTEST:
+        raise NotLearning(f"the tries end after {length:.1f} decisions on average (under {SHORTEST})")
+    # (A short trial run, --scale 0.02, is too short to judge.)
+    if k == 1 and done >= steps >= 10_000_000 and seated is not None and seated < SEATED_AFTER_STAGE1:
+        raise NotLearning(
+            f"stage 1 ended with {seated:.0%} of the tries seated (under {SEATED_AFTER_STAGE1:.0%})"
+        )
 
 
 def train_stage(
@@ -131,6 +164,7 @@ def train_stage(
     log = run / "log.jsonl"
     done = progress.get(f"stage{k}", 0)
     longest = 0.0
+    score: dict = {}
     while done < steps:
         n = min(chunk, steps - done)
         t0 = time.time()
@@ -142,6 +176,8 @@ def train_stage(
             line.update(
                 {m: round(float(v), 4) for m, v in metrics.items() if "episode" in m or m.startswith("eval/")}
             )
+            score.clear()
+            score.update(line)
             with log.open("a") as f:
                 f.write(json.dumps(line) + "\n")
             print(json.dumps(line), flush=True)
@@ -159,7 +195,7 @@ def train_stage(
             normalize_observations=True,
             learning_rate=3e-4,
             entropy_cost=1e-2,
-            discounting=0.99,
+            discounting=DISCOUNT,
             gae_lambda=0.95,
             num_updates_per_batch=4,
             reward_scaling=1.0,
@@ -180,6 +216,8 @@ def train_stage(
         progress["latest"] = str(Path(restore).relative_to(run)) if restore else None
         progress_file.write_text(json.dumps(progress, indent=1))
         print(f"stage {k}: {done:,} of {steps:,} steps; saved {restore} and policy.npz", flush=True)
+        if not smoke:
+            check_learning(k, done, steps, score)
     return restore
 
 
@@ -208,7 +246,7 @@ def main() -> None:
     deadline = time.time() + a.hours * 3600 if a.hours else None
     run = RUNS / a.name
     run.mkdir(parents=True, exist_ok=True)
-    print("devices:", jax.devices(), flush=True)
+    print(f"insertion code version {VERSION}; devices:", jax.devices(), flush=True)
     stages = [{**s, "steps": int(s["steps"] * a.scale)} for s in STAGES]
     if a.smoke:
         stages = [{**s, "steps": 2_000} for s in STAGES]
@@ -225,7 +263,15 @@ def main() -> None:
             print(f"out of time for this session, stopped after the last save: {progress_file.read_text()}")
             print("NOT FINISHED: run again (attach this version's output) to go on", flush=True)
             return
+        except NotLearning as e:
+            progress = json.loads(progress_file.read_text())
+            progress["stopped"] = str(e)
+            progress_file.write_text(json.dumps(progress, indent=1))
+            print(f"NOT LEARNING, stopped: {e}. Send the log (runs/{a.name}/log.jsonl).", flush=True)
+            return
         progress = json.loads(progress_file.read_text())
+    progress["finished"] = True
+    progress_file.write_text(json.dumps(progress, indent=1))
     print("finished:", json.dumps(progress), flush=True)
 
 

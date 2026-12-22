@@ -47,6 +47,12 @@ WINDUP = (
 # accelerating). At 0.5 m/s^2 a change to 3 cm/s takes 60 ms, and the false push stays under about 0.6 N.
 ACCEL = 0.5
 RELEASE_AT = 0.5  # the release output above this: let go
+# "Let go" works only with the tip this low (its height from the pinch point, which the arm knows); higher up
+# the fingers ignore it. Not learned, like the force limit. Without it a fresh model, whose outputs are
+# random at first, let go 1 decision in 5 and dropped the tube within 5 decisions of every try (dropping =
+# letting go more than 5 mm up, env.RELEASE_MAX_H): it never got low enough to learn anything, and learned
+# to let go at once (Kaggle, 22 Dec: every try 1 decision long after 10 M steps).
+RELEASE_GATE = 0.004
 FORCE_LIMIT = 8.0  # N: the hard limit. Over it the insertion stops at once. Not learned.
 
 # --- observation scales ----------------------------------------------------------------------------------
@@ -58,7 +64,7 @@ OFFSET_SCALE = 0.005  # m
 SPEED_SCALE = 0.03  # m/s
 ACTION_SIZE = 5  # side x, side y, up/down, softness, release
 OBS_SIZE = 22
-PRIVILEGED_EXTRA = 10
+PRIVILEGED_EXTRA = 11
 
 # --- the rack's motion --------------------------------------------------------------------------------------
 
@@ -80,7 +86,8 @@ def controller(xp, action, push, pinch, wanted, last_speed):
     ``push``: the push on the hand (N, world). ``pinch``: where the pinch point is. ``wanted``: where the
     controller wanted it last time (it starts at ``pinch``). ``last_speed``: the speed it asked for last time
     (it starts at the hand's speed).
-    Returns (wanted, aim, speed, release): aim is what the arm is told (``wanted`` plus the lead).
+    Returns (wanted, aim, speed, release): aim is what the arm is told (``wanted`` plus the lead); release
+    only with the tip within RELEASE_GATE of resting.
     """
     side = action[..., 0:2] * MAX_SIDE_SPEED
     soft = (action[..., 3:4] + 1.0) / 2.0
@@ -90,7 +97,7 @@ def controller(xp, action, push, pinch, wanted, last_speed):
     wanted = wanted + speed * CONTROL_DT
     wanted = pinch + xp.clip(wanted - pinch, -WINDUP, WINDUP)
     aim = wanted + LEAD * speed
-    release = action[..., 4] > RELEASE_AT
+    release = (action[..., 4] > RELEASE_AT) & (tip_height(xp, pinch) <= RELEASE_GATE)
     return wanted, aim, speed, release
 
 

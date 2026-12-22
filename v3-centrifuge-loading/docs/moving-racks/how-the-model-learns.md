@@ -114,30 +114,62 @@ with numbers of similar size.
 | 2 | sideways speed (x, y), up to 4 cm/s |
 | 1 | up or down speed, up to 3 cm/s |
 | 1 | softness: how much the hand gives way sideways when pushed (helps the tube slide into the hole instead of jamming) |
-| 1 | let go (above 0.5 = open the fingers) |
+| 1 | let go (above 0.5 = open the fingers; works only with the tip within 4 mm of the bottom) |
 
 The model does **not** move the arm's joints itself. A fixed (programmed) **controller** turns these 5 numbers
 into where the hand should go next: it aims 0.2 s ahead to make up for the arm's lag, avoids sudden jolts, and
-**stops everything over 8 N**. That safety limit is not learned, so the model cannot learn to break it.
+**stops everything over 8 N**. That safety limit is not learned, so the model cannot learn to break it. In
+the same way, the fingers ignore "let go" until the tube's tip is within 4 mm of the bottom (section 6 says
+why).
 
 ## 5. The points (reward)
 
 | What happened | Points |
 |---|---|
-| Each mm the tube goes down | + 0.01 |
+| Each mm the tube goes down | + 0.03 |
 | Off the cell's centre while above the rack | small minus, each step |
 | Pushing over 1 N | small minus, each step |
 | Tube leaning | small minus, each step |
-| Each step (so it does not dawdle) | − 0.01 |
-| Let go and the tube sits in its seat 0.5 s later | **+ 10** |
+| Each step (so it does not dawdle) | − 0.005 |
+| Let go and the tube sits in its seat 0.5 s later | **+ 20** |
 | Let go and it does not | − 3 |
-| Dropped from over 5 mm, over 8 N, slipped in the fingers, leaning over 8°, far off | − 5, the try ends |
-| 8 s and still not let go | − 2 |
+| Over 8 N, slipped in the fingers, leaning over 8°, far off | − 10, the try ends |
+| 8 s and still not let go | − 5 |
 
-The big +10 is what it is really after. The small points along the way steer it, for example to push gently.
+The big +20 is what it is really after. The small points along the way steer it, for example to push gently.
 Exact values: [built.md](built.md).
 
-## 6. How the training runs
+**Points later count less** (the *discount*). Training values a point by when it comes: a point 1 s later
+counts 0.78 of a point now (the discount is 0.995 per step, and 0.995^50 = 0.78). This makes the model
+prefer quick success, and it is why the sizes above matter: the ending (+20, −10) must still be big after the
+discount, compared with the small points that pile up on the way.
+
+## 6. What went wrong in the first run, and the lesson
+
+The first Kaggle run (22 Dec) had smaller endings (+10 for seated, −5 for a failure), bigger per-step
+penalties, a shorter-sighted discount (0.99), and no 4 mm rule for letting go. After 10 million steps the model
+let go of the tube **at the very first step of every try**: it had learned to give up.
+
+Two things together caused it:
+
+1. **Giving up was a good deal.** Measured: with those points, a perfect insertion (the programmed baseline,
+   64 of 64 seated) was worth −2.3 points after the discount, and letting go at once −5.1. Anything clumsy
+   (which every model is at first) was worse than −5.1, because the small per-step penalties piled up. So
+   the quickest way to stop losing points was to end the try at once.
+2. **It never saw success.** A new model's moves are random, and its "let go" fired by chance about 1 step
+   in 5, so almost every try ended with the tube dropped within 5 steps, long before reaching the bottom.
+   The +10 for a seated tube was almost never seen, so nothing pulled the model towards it.
+
+This is a well-known trap in reinforcement learning: when staying in a try costs more than leaving it, the
+model learns to leave. The fixes: "let go" only works near the bottom (accidental drops are impossible), the
+small penalties are 5 to 10 times smaller, the endings bigger, and the discount longer-sighted. Measured
+again: the baseline is now worth +5.2, crudely ramming straight down +3.7, hovering −2.1, random moves −6.3,
+and any failure −10. Going down now pays at every stage, and giving up never does.
+
+The training also checks itself now: it stops on its own if the tries become very short, or if almost
+nothing is seated after the first stage.
+
+## 7. How the training runs
 
 1. **2048 simulations run side by side** on the GPU, each with its own random settings (section 3).
 2. Each one plays **20 steps** with the current model. Its moves are a little random at first (this is
@@ -159,11 +191,11 @@ Stage 2 starts from the stage 1 model.
 critic has 4 layers of 256 (bigger, since it has the harder job of guessing points).
 
 **Saves and time:** the model is saved every 10 million steps (`runs/NAME/policy.npz`), and a log line records
-how well it does (`log.jsonl`: average points, how many tries seated). The full training takes about 10 hours
-on Kaggle's two T4 GPUs. Kaggle stops a session at 12 hours, so the training stops cleanly before 11 hours and
+how well it does (`log.jsonl`: average points, how many tries seated). The full training takes about 11 hours
+on Kaggle's two T4 GPUs (measured in the first run: about 45 minutes per 10 million steps). Kaggle stops a session at 12 hours, so the training stops cleanly before 11 hours and
 the next session goes on from the last save ([kaggle/README.md](../../moving-racks/kaggle/README.md)).
 
-## 7. How we know it worked
+## 8. How we know it worked
 
 1. **The test grid** (`insertion/evaluate.py`): thousands of tries the model has not seen, scored by each case
    (when the rack started moving, smooth or jerky, how fast). The same test runs the programmed baseline, so
