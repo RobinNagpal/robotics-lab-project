@@ -2,8 +2,8 @@
 
 v1 is a simulated lab task. Two robot arms pour "liquid" (small balls) from one test tube into another until the
 second tube is 50% full, then put both tubes back in racks. Over Steps 0 to 3 we built many things that stop
-failures **before** they happen. This page collects them in one place, step by step, and then says what
-Phase 1 of the failure work adds to prevention.
+failures **before** they happen. This page collects them in one place, step by step, then says what the
+failure work (Phases 1 and 2) adds to prevention, and which of v1's gaps are now covered.
 
 **Prevention or recovery?** If the pour carries on as normal, it is prevention (this page). If the robot must
 stop the pour, or decide what to do with a wrong result, it is recovery
@@ -143,9 +143,9 @@ Drops, and liquid running down the outside of the tube, cannot happen with balls
 
 ### 7. The arm stops in the middle of the pour
 
-v1 has no safety stop, so it does nothing here yet. Only two things help by chance: with these balls the flow
-stops by itself at a fixed tilt (real water would not), and the pour ends after 90 s. This is failure 7 in the
-[plan](../failure-recovery/plan.md).
+Before the failure work, v1 had no safety stop and did nothing here. Only two things helped by chance: with
+these balls the flow stops by itself at a fixed tilt (real water would not), and the pour ends after 90 s. This
+is failure 7 in the [plan](../failure-recovery/plan.md). Phase 1 now handles it as recovery (Part 4).
 
 ### Putting the tubes back (Step 3)
 
@@ -177,12 +177,16 @@ These are honest shortcuts. A real robot would need a sensor or a model for each
 
 The Step 5 check also counts balls in the simulator, but it only grades the run; the arms never see it.
 
+Phase 2 replaced some of these shortcuts with real sensors: the finger opening and two cameras. Part 4 says which.
+
 ---
 
-## Part 3: What Phase 1 adds to prevention
+## Part 3: What the failure work adds to prevention
 
-Phase 1 is the first part of the failure work (`step-4-failure-recovery/`, the [plan](../failure-recovery/plan.md)).
-Most of it is recovery. These parts are prevention, because the pour simply goes on as normal:
+The failure work is in `step-4-failure-recovery/` (the [plan](../failure-recovery/plan.md)). Most of it is
+recovery. These parts are prevention, because the pour simply goes on as normal.
+
+**Phase 1:**
 
 | What Phase 1 adds | What it stops |
 |---|---|
@@ -191,37 +195,51 @@ Most of it is recovery. These parts are prevention, because the pour simply goes
 | **Never pour blind:** if the pour camera stops sending pictures, the rest of the pour uses the scale alone, at half speed | pouring on with no idea of the level |
 | After the source is picked again, the **way in comes a few mm higher** if Step 2's height would touch Arm A's fingers | Arm B's gripper hitting Arm A's on the way in |
 
-**Phase 2 so far** ([tube in the fingers](../failure-recovery/phase-2/tube-in-fingers/tube-in-fingers.md)):
+**Phase 2** ([tube in the fingers](../failure-recovery/phase-2/tube-in-fingers/tube-in-fingers.md)):
 
 | What Phase 2 found | What it means for prevention |
 |---|---|
-| Medium tubes pour as well **without** reading the tube's true place in the fingers (6 of 7 in 48 to 52%, none spilled; 7 of 7 with it) | the "source in Arm B's fingers" shortcut below is not needed for medium tubes |
+| Medium tubes pour as well **without** reading the tube's true place in the fingers (6 of 7 in 48 to 52%, none spilled; 7 of 7 with it) | the "source in Arm B's fingers" shortcut in Part 2 is not needed for medium tubes |
 | The **normal pattern**: the arm angle at which the first ball comes, for each fill (92° at 10% full to 85° at 80%) | a pour knows how far to tip before anything should flow |
 | **Large tubes** held 3 cm below the rim turn 14 to 37° once half full, without the shortcut | to prevent it: grip lower, or pads with grip against turning (as v3). Not done |
 
-What is recovery in Phase 1 (on the [failure recovery](../failure-recovery/phase-1/phase-1.md) page): making each
-of the 8 failures happen on purpose; the watchers that notice them; the boss and its rule book; making it safe;
-lining up again; gripping and picking again; pouring extra balls off into the waste beaker; the check rack for
-tubes with a problem; and what happens after a safety stop.
+**What is recovery** (the robot stops the pour, or decides what to do with a wrong result):
+
+- **Phase 1** ([phase-1.md](../failure-recovery/phase-1/phase-1.md)): each of the 8 failures made on purpose;
+  the watchers that notice them; the boss and its rule book; making it safe; lining up again; gripping and
+  picking again; pouring extra balls off into the waste beaker; the check rack for tubes with a problem; and
+  what happens after a safety stop.
+- **Phase 2** (real sensors instead of the simulator's truth): the
+  [spill watcher](../failure-recovery/phase-2/spill-watcher/spill-watcher.md) (tray camera), the
+  [tube-in-the-fingers watcher](../failure-recovery/phase-2/tube-in-fingers/tube-in-fingers.md) (finger
+  opening), the [lip watcher](../failure-recovery/phase-2/lip-watcher/lip-watcher.md) (pour and lip cameras),
+  the [pick check](../failure-recovery/phase-2/pick-check/pick-check.md) and the
+  [put-back check](../failure-recovery/phase-2/put-back-check/put-back-check.md).
+- **The whole job** runs all of it in one go: [whole-job.md](../failure-recovery/phase-2/whole-job/whole-job.md).
 
 ---
 
-## Part 4: What v1 does not prevent
+## Part 4: v1's gaps, and where they stand now
 
-| Gap | What can happen | Plan failure |
-|---|---|---|
-| **No check of the grip after picking**, and a failed pick is not retried | the arm cannot notice its fingers are empty | 4, 8 |
-| **No scale.** The CNN is the only measurement; its final reading is off by about 1 point on average, up to 2.4 | too much or too little: 12 of 17 pours in the window, 4 of 6 whole runs | 1, 2 |
-| **No maximum fill outside the pour's own rule** | the learned pours overfilled to 54 to 60%; one emptied the source | 1 |
-| **Top-ups can overshoot**: the 0.6 s rule is tuned for the first pour | 6 of 236 programmed pours | 1 |
-| **The tipping is not checked for collisions**, only the way in | with medium tubes the two grippers end the pour touching lightly (under 0.1 mm) | 5 |
-| **Tube-in-fingers and rim from the simulator** | a real turn or shift would not be seen | 4, 5 |
-| **Nothing watches for a spill** during the pour (no tray, no spill reading) | a spill is found only by the final count | 3 |
-| **No check that the pour camera works** | a frozen or black picture would be read as a level | 6 |
-| **No safety stop handling** | an arm stopped while tipped | 7 |
-| **Fingers pass neighbouring tubes with almost no room** | 5 of 60 Step 1b runs touched, or nearly touched, a neighbour | before the pour |
-| **Tubes are carried over other tubes** (4 cm above the tallest rim) | a spill would land on them | before / after the pour |
-| **Small tubes** are not covered | Step 1b falls back to another size | |
+The first two columns are what v1 did not prevent before the failure work. The last column says what the failure
+work does about each gap now. The rule numbers (R1, R2, ...) are the boss's rules
+([boss.py](../../step-4-failure-recovery/recovery/boss.py)).
 
-Phase 1 closes some of these with prevention (Part 3); the rest are what the failure recovery work covers:
-making each failure happen on purpose, noticing it, and fixing it. See [plan.md](../failure-recovery/plan.md) (the 8 failures and the phases) and [failure recovery](../failure-recovery/phase-1/phase-1.md).
+| Gap | What can happen | Plan failure | Now |
+|---|---|---|---|
+| **No check of the grip after picking**, and a failed pick is not retried | the arm cannot notice its fingers are empty | 4, 8 | **Noticed.** The [pick check](../failure-recovery/phase-2/pick-check/pick-check.md) feels an empty grip by the finger opening and stops the job (R27). Not retried yet: one retry is planned ([where we are](../failure-recovery/where-we-are.md)) |
+| **No check by the robot that the tubes are back in place** (Step 5 counts in the simulator) | a tube left in the wrong cell, leaning or fallen, and nobody told | after the pour | **Noticed.** The [put-back check](../failure-recovery/phase-2/put-back-check/put-back-check.md): one overhead picture, then stop and call a person (R28) |
+| **No scale.** The CNN is the only measurement; its final reading is off by about 1 point on average, up to 2.4 | too much or too little: 12 of 17 pours in the window, 4 of 6 whole runs | 1, 2 | **Covered in the simulator only.** The recovery work uses the simulator's true count as the scale: to check the camera (R6, R7), for top-ups, and when the camera fails. A real robot needs a real scale |
+| **No maximum fill outside the pour's own rule** | the learned pours overfilled to 54 to 60%; one emptied the source | 1 | **Closed for the programmed pour.** 80% maximum checked every 0.1 s (R12); over the hard maximum the receiver is held and a person called (R20). The learned pours do not run with the watchers |
+| **Top-ups can overshoot**: the 0.6 s rule is tuned for the first pour | 6 of 236 programmed pours | 1 | **Fixed by recovery.** Top-ups read the scale; too much is poured off into the waste beaker by Arm A (R18), or the receiver is marked "too much" (R19) |
+| **The tipping is not checked for collisions**, only the way in | with medium tubes the two grippers end the pour touching lightly (under 0.1 mm) | 5 | Still open |
+| **Tube-in-fingers and rim from the simulator** | a real turn or shift would not be seen | 4, 5 | **Mostly closed.** A tube moving in the fingers is felt by the finger opening (R8); a tube gone, by the fingers opening wide or closing on nothing (R2). The lip is found by the pour and lip cameras every 0.1 s (R10, R25, R26). Still from the simulator: the receiver's opening when the source first moves in, and the tube's place for large tubes |
+| **Nothing watches for a spill** during the pour (no tray, no spill reading) | a spill is found only by the final count | 3 | **Closed.** The tray (Part 3) and the [spill watcher](../failure-recovery/phase-2/spill-watcher/spill-watcher.md): balls missing now, line up again (R11); a small spill, written down (R21); a big spill, stop (R22) |
+| **No check that the pour camera works** | a frozen or black picture would be read as a level | 6 | **Closed.** An all-dark picture or none is "no picture": make safe, wait 3 s (R3); still dead, finish slowly with the scale (R5) |
+| **No safety stop handling** | an arm stopped while tipped | 7 | **Closed** (Phase 1). Hold; when released, make it safe, measure, go on (R1) |
+| **Fingers pass neighbouring tubes with almost no room** | 5 of 60 Step 1b runs touched, or nearly touched, a neighbour | before the pour | Still open. A tube knocked out of its cell is noticed at the end by the put-back check (R28) |
+| **Tubes are carried over other tubes** (4 cm above the tallest rim) | a spill would land on them | before / after the pour | Still open |
+| **Small tubes** are not covered | Step 1b falls back to another size | | Still open |
+
+The plan's 8 failures and the phases: [plan.md](../failure-recovery/plan.md). What is done and what is left:
+[where-we-are.md](../failure-recovery/where-we-are.md).
