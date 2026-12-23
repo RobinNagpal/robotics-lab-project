@@ -5,20 +5,31 @@ python -m insertion.result_pictures
 
 from __future__ import annotations
 
+import json
+
 import numpy as np
 
 from .geometry import PINCH_TO_TIP, REST_Z
 from .reward_pictures import GRID, INK, MINUS, OUT, PLUS, SOFT, Canvas, side_view
+from .train import RUNS
 
 MODEL, BASELINE = "#257de0", "#f47230"
-# The final test on Kaggle (23 Dec 2026, run full2, the same tries for both), by where the tube was when
-# the rack started to move, smooth and jerky moves together: (tries, the model's failures, the baseline's).
-FAILURES = {
-    "Above the rack": (523, 5, 6),
-    "At the hole": (863, 2, 16),
-    "Going down inside the cell": (901, 9, 34),
-    "At the bottom": (675, 10, 49),
+RESULTS = RUNS / "full2"  # the final test on Kaggle (23 Dec 2026): eval_model.json, eval_baseline.json
+GROUPS = {  # by where the tube was when the rack started to move: evaluate's names
+    "never moves": "The rack never moves",
+    "moving at the start": "Already moving at the start",
+    "above the rack": "Above the rack",
+    "tip at the top plate": "At the hole",
+    "inside": "Going down inside the cell",
+    "at the bottom": "At the bottom",
 }
+
+
+def failed(who: str) -> dict:
+    """For each group: (tries, how many failed), smooth and jerky moves together."""
+    tries = json.loads((RESULTS / f"eval_{who}.json").read_text())["tries"]
+    rows = {g: [t["outcome"] != "seated" for t in tries if t["when"] == g] for g in GROUPS}
+    return {g: (len(r), sum(r)) for g, r in rows.items()}
 
 
 def test() -> None:
@@ -60,7 +71,7 @@ def test() -> None:
 
 def failures() -> None:
     """Failures in 100 tries, by where the tube was when the rack started to move."""
-    c = Canvas(900, 420)
+    c = Canvas(900, 552)
     c.text(24, 16, "Failed tries out of 100 (shorter is better)", 18, bold=True)
     c.text(24, 42, "By where the tube was when the rack started to move", 14, SOFT)
     for x, color, name in ((24, MODEL, "Our model"), (130, BASELINE, "The baseline")):
@@ -69,9 +80,11 @@ def failures() -> None:
     left, right = 270, 820
     for v in range(0, 9, 2):
         x = left + (right - left) * v / 8
-        c.line([(x, 104), (x, 372)], SOFT if v == 0 else GRID, 1)
-        c.text(x, 380, str(v), 12, SOFT, anchor="ma")
-    for j, (name, (tries, model, base)) in enumerate(FAILURES.items()):
+        c.line([(x, 104), (x, 504)], SOFT if v == 0 else GRID, 1)
+        c.text(x, 512, str(v), 12, SOFT, anchor="ma")
+    model_failed, base_failed = failed("model"), failed("baseline")
+    for j, (group, name) in enumerate(GROUPS.items()):
+        (tries, model), (_, base) = model_failed[group], base_failed[group]
         y = 116 + j * 66
         c.text(24, y + 6, name, 14, bold=True)
         c.text(24, y + 26, f"{tries} tries", 13, SOFT)

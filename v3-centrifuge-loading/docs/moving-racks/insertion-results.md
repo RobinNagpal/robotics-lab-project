@@ -8,20 +8,21 @@ This page answers three questions in simple words:
 
 ## 1. The result
 
-Our model and the baseline did the same insertions in the simulation, with the rack moving. (An *insertion* is
-putting one tube into its cell in the rack.)
+Our model and the baseline did the same 4,096 insertions in the simulation. In most of them the rack moves. (An
+*insertion* is putting one tube into its cell in the rack.)
 
 | | Our model | Programmed baseline |
 |---|---|---|
-| Tubes put in correctly | **99.1 %** | 96.5 % |
-| Failed | **26** of 2,962 | 105 of 2,962 |
+| Tubes put in correctly | **99.3 %** | 97.3 % |
+| Failed | **28** of 4,096 | 109 of 4,096 |
 | Time for one insertion (the middle try) | **3.2 seconds** | 5.6 seconds |
 | Hardest push on the tube (the middle try) | 2.1 N | **1.3 N** |
 
 **The model fails about 4 times less often, and it is faster. But it pushes the tube harder.** (N is explained in
 section 6.)
 
-This is in the simple training simulation. The test in v3, with the full robot arm, is not done yet.
+This is in the simple training simulation. **In v3, with the full robot arm, it is the other way round: the model
+did worse than the baseline** (section 7). So for now, v3 keeps using the baseline.
 
 ## 2. How do we know if a try was right?
 
@@ -63,7 +64,7 @@ It is a small program we wrote, with fixed rules. There is no learning in it:
 
 It reads the same sensors as the model and controls the same hand.
 
-**The baseline is not the correct answer.** It is only another player, and it can fail too: it failed 105 times.
+**The baseline is not the correct answer.** It is only another player, and it can fail too: it failed 109 times.
 The model never copies it and never sees it.
 
 There are three different sets of rules here, and they are easy to mix up:
@@ -91,20 +92,20 @@ try to try:
 - how wrong and how late the sensors are;
 - how heavy the tube is, and how much it rubs against the rack.
 
-For the results we put the tries into groups, by where the tube was when the rack started to move. The numbers on
-this page are from the 4 groups below, 2,962 tries. The other 1,134 tries (the rack never moves, or it is
-already moving at the start) are in the results file and will be added here.
+For the results we put the tries into 6 groups, by where the tube was when the rack started to move (section 5).
+In one group the rack never moves.
 
 ## 5. If we can write rules, why do we need a model?
 
-It is a fair question. The rules alone already get 96.5 %. If that had been good enough, or if the model had not
+It is a fair question. The rules alone already get 97.3 %. If that had been good enough, or if the model had not
 been better, we would use the rules: they are simpler. That is why we test the baseline at all. **It tells us
 whether the model is worth having.**
 
 ![Failed tries out of 100, by group](images/results-failures.png)
 
-- **Above the rack**, both are equally good. This part is easy: follow the rack. Rules are enough.
-- **At the hole, inside the cell and at the bottom**, the rules fail much more often. The worst case is the rack
+- **When the rack stands still, or starts to move while the tube is still above it**, both are about equally good.
+  This part is easy: follow the rack. Rules are enough.
+- **When it starts to move with the tube at the hole, inside the cell or at the bottom**, the rules fail much more often. The worst case is the rack
   moving when the tube is at the bottom: the rules fail 7 times in 100, the model 1 or 2 times.
 
 Why is it hard to write rules for this? Many things happen at the same moment: the rack slides, the tube touches
@@ -112,10 +113,23 @@ the wall, the camera's information is a little late, the arm reacts a little lat
 someone has to think of a rule and choose its numbers. The model finds out by itself what works, by trying
 hundreds of thousands of times.
 
+How the failed tries failed:
+
+| | Our model | Programmed baseline |
+|---|---|---|
+| The tube slipped in the fingers (pushed too hard from below) | **1** | 49 |
+| The tube leaned too much | **10** | 33 |
+| Let go, but the tube was not right in its place | 17 | 17 |
+| 8 seconds ran out | **0** | 10 |
+| All failed tries | **28** | 109 |
+
+So the model learned to avoid pushing the tube until it slips. What is left for it is mostly the last moment:
+letting go when the tube is not quite in place.
+
 Two honest points:
 
 - Someone could spend more time on the rules and make them better. We did not test how far that goes.
-- We have not yet looked at each failed try to see exactly why the rules, or the model, failed.
+- We know how each try failed, but we have not yet looked at them one by one to see why.
 
 ## 6. What does "push" and "N" mean?
 
@@ -135,9 +149,32 @@ the tube is inside, its wall pushes the tube sideways. A sensor in the robot's w
 
 The model probably pushes harder because it moves faster. This is still far below 8 N, but we should watch it in v3.
 
-## 7. What is not tested yet
+## 7. The test in v3, with the full robot arm
 
-- **v3 with the full robot arm.** This is the next test. There the baseline put in 16 of 16 tubes. The model will do
-  the same runs.
+Both did the same runs (23 Dec):
+
+| | Our model | Programmed baseline |
+|---|---|---|
+| Step 1 with a moving rack, tubes put in correctly | 13 of 16 | **16 of 16** |
+| The whole job, everything right | 0 of 3 | **2 of 3** |
+
+In the whole job, two of the model's three bad runs came from a bad insertion. In the third, all tubes were loaded
+and balanced, but one ball of water was spilled. The baseline spills in that same run too.
+
+We followed the 3 bad insertions of Step 1 moment by moment:
+
+- **Two times, it let go too early.** The tube was 3 to 4 mm above its seat and 2 to 3 mm off the centre. Its tip
+  landed on the small wall around the seat, and the moving rack tipped it over.
+- **One time, the tube got caught on the edge of the hole.** The rack moved just as the tube went in, and the hand was
+  2 to 3 mm behind. The model kept pushing, until the 8 N safety stop.
+
+Why did training not show this? Probably because v3 is different in two ways: the tube hangs 1 to 2° crooked in
+the fingers (in training it starts straight), and the fingers need time to open (in training they let go at once).
+
+16 tubes is a small test. A larger one is running now (`moving-racks/v3/put_backs.py`). It also tries a stricter rule
+for letting go.
+
+## 8. What is not tested yet
+
 - **A real camera tracker.** Now the rack's place comes from the simulation, with errors added on purpose.
 - **A real robot.**
