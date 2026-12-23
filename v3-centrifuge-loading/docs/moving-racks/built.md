@@ -1,7 +1,8 @@
 # Moving Racks in v3: What Is Built (21 Dec 2026)
 
 **Status: everything is built and runs in v3's whole job, with the programmed baseline where the model will
-go. The insertion model itself is not trained yet: it trains on Kaggle's free GPU.** The plan:
+go. The insertion model is trained (23 Dec, on Kaggle) and beats the baseline in the training scene; it has not
+run in v3 yet.** How it is tested and the results: [insertion-results.md](insertion-results.md). The plan:
 [plan.md](plan.md). How the model learns, in plain words (for newcomers to ML):
 [how-the-model-learns.md](how-the-model-learns.md). The code: [moving-racks/](../../moving-racks/README.md).
 
@@ -135,9 +136,8 @@ how often it works. The full tests come with the trained model, next to the base
 
 ## Not done yet
 
-- **Train the model** on Kaggle ([kaggle/README.md](../../moving-racks/kaggle/README.md)), then run it in v3
-  (Step 1 and the whole job) next to the baseline. The first run (22 Dec) failed (above); the second has the
-  fixes.
+- **Run the trained model in v3** (Step 1 and the whole job) next to the baseline. The training is done: the first
+  run (22 Dec) failed (above), the second finished on 23 Dec ([results](insertion-results.md)).
 - **The camera tracker.** The stand-in gives the true place with a camera's delay and errors.
 - **The rack moves only in Step 1.** In Steps 3 and 4 it stands still (their picks do not follow a moving rack).
 - **In training, the grip does not slip.** A push that would make it slip ends the try instead.
