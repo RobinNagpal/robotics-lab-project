@@ -66,6 +66,8 @@ tip within 4 mm of resting; higher up the fingers ignore it (a fixed rule, like 
 
 ## The points (what training rewards)
 
+In plain words, with pictures and short clips: [reward-system.md](reward-system.md).
+
 | | Points (since 22 Dec) | First run (21 Dec) |
 |---|---|---|
 | Each mm the tip goes down | + 0.03 | + 0.01 |

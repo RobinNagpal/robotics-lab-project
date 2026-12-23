@@ -137,7 +137,8 @@ why).
 | 8 s and still not let go | − 5 |
 
 The big +20 is what it is really after. The small points along the way steer it, for example to push gently.
-Exact values: [built.md](built.md).
+When each point is given, with pictures and short clips: [reward-system.md](reward-system.md). Exact values:
+[built.md](built.md).
 
 **Points later count less** (the *discount*). Training values a point by when it comes: a point 1 s later
 counts 0.78 of a point now (the discount is 0.995 per step, and 0.995^50 = 0.78). This makes the model
