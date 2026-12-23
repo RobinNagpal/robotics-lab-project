@@ -121,8 +121,12 @@ def find_tubes(seeds: list[int]) -> dict[int, dict]:
 # --- Steps 1 to 5 -----------------------------------------------------------------------------------------
 
 
-def run_seed(job: tuple[int, dict]) -> dict:
-    seed, step0 = job
+def run_seed(job: tuple) -> dict:
+    """``job``: (seed, Step 0's answer), or (seed, Step 0's answer, moving) for the moving-racks work
+    (../moving-racks/v3/whole_run.py): ``moving`` = {"rack": ..., "policy": ...} slides that rack during
+    Step 1 and puts its tubes back with the insertion model. Without it, nothing here changes."""
+    seed, step0 = job[0], job[1]
+    moving = job[2] if len(job) > 2 else None
     import solver
     import test_scenes
     from centrifuge_scene import grading, liquid, scene
@@ -136,7 +140,9 @@ def run_seed(job: tuple[int, dict]) -> dict:
 
     step3 = step3_module()
     t0 = time.time()
-    model, data, truth = test_scenes.build(seed, changed=False)
+    model, data, truth = test_scenes.build(
+        seed, changed=False, moving_racks=(moving["rack"],) if moving else ()
+    )
     cells = step0["cells"]
     out: dict = {
         "seed": seed,
@@ -158,13 +164,20 @@ def run_seed(job: tuple[int, dict]) -> dict:
     )
     spilled_before = liquid.spilled(model, data, truth.tubes)
     arm = Arm(model, data)
+    extra = None
+    if moving:
+        from v3.whole_run import MovingRack
+
+        extra = MovingRack(arm, truth, seed, moving["policy"], moving["rack"])
     loaded: dict[int, float] = {}
     capped_of: dict[int, bool] = {}
     planned = 0
     try:
         # Step 1: weigh each sample.
-        weigher = Weigher(arm)
+        weigher = extra.weigher() if extra else Weigher(arm)
         weighings = weigher.weigh_all([split(k) for k in samples])
+        if extra:
+            extra.after_step1()  # the rack comes to rest; the bench layout learns where (the tracker)
         if any(w.error for w in weighings) or len(weighings) < len(samples):
             raise Blocked("Step 1: " + "; ".join(w.error for w in weighings if w.error))
         readings = {k: w.grams for k, w in zip(samples, weighings, strict=True)}
@@ -239,6 +252,10 @@ def run_seed(job: tuple[int, dict]) -> dict:
         loader.return_home()
     except Blocked as e:
         out["error"] = str(e)
+    finally:
+        if extra:
+            out["moving"] = extra.report()
+            extra.restore_layout()
     scene.settle(model, data, 0.5)
     # Step 5: the rotor camera checks every loaded tube is seated; the report; the examiner.
     # (Not after an error: the arm may be in the camera's view.)

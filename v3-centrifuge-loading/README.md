@@ -37,6 +37,7 @@ the strict "no ball spilled" rule. What is done and what is left: **[docs/where-
 | [Steps](docs/solutions/steps.md) | the whole job step by step, as first planned |
 | [Models](docs/libraries/models.md) | the AI models: which one is used, which were tried, which are waiting, and why |
 | [Simulation environment](simulation-environment/README.md) | the scene, how to run it, the four jobs |
+| [Moving racks](docs/moving-racks/plan.md) | plan only: putting a tube into a rack cell while the rack moves (what is done, the insertion model, data and time) |
 
 ## Folders
 
@@ -54,6 +55,7 @@ Each step folder holds its code and a `docs/` folder with `approach.md` (how it 
 | `step-4-load-rotor/` | each tube into its 35° hole, guided by the wrist force sensor | programmed |
 | `step-5-close-and-report/` | check every tube is seated (rotor camera), report the balance; the lid stays open | programmed |
 | `step-6-whole-run/` | Steps 0 to 5 in a row on 20 scenes | fixed order |
+| `moving-racks/` | putting a tube into a moving rack: the insertion model (training on Kaggle) and its use in Step 1 and the whole job | MJX + Brax PPO; programmed baseline |
 
 ## Quick start
 

@@ -100,12 +100,18 @@ class Truth:
         return list(self.cells)
 
 
-def build(seed: int, scenario: str | None = None, awake: bool = False) -> tuple[mujoco.MjModel, Truth]:
+def build(
+    seed: int, scenario: str | None = None, awake: bool = False, moving_racks: tuple[str, ...] = ()
+) -> tuple[mujoco.MjModel, Truth]:
     """The scene for ``seed``. The job is SCENARIOS[seed % 4] unless ``scenario`` names one.
 
     Normally the racks, tubes and balls start asleep, already at rest, and wake when touched. With ``awake``
     they start awake and fall asleep once still: for tests that move tubes by hand (``move_tube``), since
     MuJoCo has no call to wake a body that is moved while asleep.
+
+    ``moving_racks`` (the moving-racks work, ../moving-racks): these racks are mocap bodies a script slides
+    over the table. A sleeping tube would not notice its rack move (nothing wakes it), so the tubes standing
+    in a moving rack, and the balls in them, never sleep. Nothing changes when it is empty.
     """
     rng = np.random.default_rng(seed)
     truth = Truth(seed=seed, scenario=scenario or SCENARIOS[seed % len(SCENARIOS)])
@@ -150,7 +156,7 @@ def build(seed: int, scenario: str | None = None, awake: bool = False) -> tuple[
     add_scale(spec, LAYOUT.scale)
     add_cap_stand(spec)
     for rack in RACKS:
-        add_rack(spec, rack, getattr(LAYOUT, rack))
+        add_rack(spec, rack, getattr(LAYOUT, rack), moving=rack in moving_racks)
 
     _choose_samples(truth, rng)
     names = list(truth.samples)
@@ -164,6 +170,7 @@ def build(seed: int, scenario: str | None = None, awake: bool = False) -> tuple[
     truth.water_balls = int(round(liquid.capacity() * WATER_LEVEL))
 
     start = 0
+    never_sleep: set[str] = set()  # tubes in a moving rack, and their balls
     placements = [("sample_rack", n, int(c)) for n, c in zip(names, sample_cells, strict=True)]
     placements += [("supply_rack", n, int(c)) for n, c in zip(supply, supply_cells, strict=True)]
     for rack, name, cell in placements:
@@ -190,15 +197,21 @@ def build(seed: int, scenario: str | None = None, awake: bool = False) -> tuple[
         truth.cells[name] = (rack, cell)
         truth.capped[name] = capped
         balls = sample.balls if sample else truth.water_balls if name in WATER_TUBES else 0
+        if rack in moving_racks:
+            never_sleep.add(name)
         if balls:
             centres = liquid.settled_liquid(TUBE, balls, rng) + pos
             liquid.add_balls(spec, centres, start, sample.colour if sample else WATER_COLOUR)
+            if rack in moving_racks:
+                never_sleep.update(f"{liquid.BALL_PREFIX}{i}" for i in range(start, start + len(centres)))
             start += len(centres)
 
     # Everything but the arm starts asleep and costs nothing until the arm touches it.
     free = set(truth.cells)  # the racks are part of the world (racks.add_rack)
     for body in spec.bodies:
-        if body.name in free or body.name.startswith(liquid.BALL_PREFIX):
+        if body.name in never_sleep:
+            body.sleep = mujoco.mjtSleepPolicy.mjSLEEP_NEVER
+        elif body.name in free or body.name.startswith(liquid.BALL_PREFIX):
             body.sleep = (
                 mujoco.mjtSleepPolicy.mjSLEEP_AUTO_ALLOWED if awake else mujoco.mjtSleepPolicy.mjSLEEP_INIT
             )
