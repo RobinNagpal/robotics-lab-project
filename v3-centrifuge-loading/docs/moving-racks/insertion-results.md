@@ -171,8 +171,28 @@ We followed the 3 bad insertions of Step 1 moment by moment:
 Why did training not show this? Probably because v3 is different in two ways: the tube hangs 1 to 2° crooked in
 the fingers (in training it starts straight), and the fingers need time to open (in training they let go at once).
 
-16 tubes is a small test. A larger one is running now (`moving-racks/v3/put_backs.py`). It also tries a stricter rule
-for letting go.
+### A larger test in v3
+
+16 tubes is a small test, so we did a larger one (`moving-racks/v3/put_backs.py`). It takes 9 moments from v3 where a
+tube is about to go into the rack, and tries each with 4 different rack motions: 36 tries, the same for each
+player. A third player is our model with a **stricter rule**: it may let go only within 2.5 mm of the seat, not 4 mm.
+
+| | Baseline | Our model | Our model, stricter rule |
+|---|---|---|---|
+| Tubes put in correctly | **36 of 36** | 29 of 36 | 30 of 36 |
+| Let go, but the tube was not right in its place | **0** | 5 | **0** |
+| Stopped by the 8 N safety limit, still holding the tube | **0** | 2 | 6 |
+| Hardest push (the middle try) | **1.4 N** | 1.8 N | 1.9 N |
+| Time (the middle try) | 4.8 s | **2.7 s** | **2.7 s** |
+
+What this tells us:
+
+- **The baseline is clearly better in v3.** There was no try where the model succeeded and the baseline failed.
+- **The stricter rule does not solve the problem.** It makes the failures safer: the robot stops and still holds the
+  tube. But it fails almost as often, because the model pushes the badly placed tube down until the safety stop.
+- **It is not only about the moving rack.** Two of the model's 7 failures happened while the rack stood still.
+
+So a rule on top is not enough. The training must look more like v3.
 
 ## 8. What is not tested yet
 
