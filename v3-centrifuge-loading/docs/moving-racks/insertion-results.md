@@ -168,8 +168,8 @@ We followed the 3 bad insertions of Step 1 moment by moment:
 - **One time, the tube got caught on the edge of the hole.** The rack moved just as the tube went in, and the hand was
   2 to 3 mm behind. The model kept pushing, until the 8 N safety stop.
 
-Why did training not show this? Probably because v3 is different in two ways: the tube hangs 1 to 2° crooked in
-the fingers (in training it starts straight), and the fingers need time to open (in training they let go at once).
+Why did training not show this? Because the tube in training was too simple. See "Why the model did worse in v3"
+below.
 
 ### A larger test in v3
 
@@ -193,6 +193,37 @@ What this tells us:
 - **It is not only about the moving rack.** Two of the model's 7 failures happened while the rack stood still.
 
 So a rule on top is not enough. The training must look more like v3.
+
+### Why the model did worse in v3
+
+To make training fast, we did not use the whole v3 scene. We kept only a simple hand, one tube and one rack cell. That
+was fine. **The mistake was that we made the tube too simple as well.** We checked this on 24 Dec. Two things about
+the tube were different:
+
+| | In training | In v3 |
+|---|---|---|
+| **The tube's shape** (the bigger cause) | perfectly smooth | built from small boxes, with a tiny step near the bottom. The step can catch on the edge of the hole |
+| **How the tube hangs** | straight | a little crooked, about 0.5 to 2° |
+
+So the model never met these two things while it was learning. With the easy tube, it learned habits that are not
+safe in v3: it goes down at full speed, moves a little to the side near the bottom, and lets go as early as it can.
+
+The baseline does not know about the step or the crooked tube either. But its rules are careful: it lines up first,
+goes down slowly, and keeps moving back to the centre. So these two things do not hurt it much.
+
+**How we know this is the cause:** we put v3's tube into the training scene, and the model got worse there too.
+
+| Tubes put in correctly | Our model | Baseline |
+|---|---|---|
+| Training scene, as it was | **99.5 %** | 97.8 % |
+| With v3's tube shape, and a grip that can slip as in v3 | 84.5 % | **99.0 %** |
+| The same, and the tube also hangs crooked | 72.8 % | **99.2 %** |
+
+(The first row is 4,096 tries for each, the other two are 400. This is a quick copy of the training scene on the Mac,
+so the first row is slightly different from section 1.)
+
+**What is next:** train the model again with v3's tube shape, a crooked tube and a grip that can slip. We expect it to
+get close to the baseline, or to beat it again. But we will only know after the new training and a new test in v3.
 
 ## 8. What is not tested yet
 
